@@ -68,7 +68,7 @@ wget -O SIS_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e
 To account for updated version of the atmosphere:
 1. Rename `wetdep_nml` to `atmos_tracer_utilities_nml` in `input.nml`
 
-If you need 2026 version of ocean code, find `MOM_input`/`SIS_input`, for example, in this [commit](https://github.com/NOAA-GFDL/MOM6-examples/tree/9a184555c56817e24e474c8cfcb107b5a009c4f6/src) of `MOM6-examples` and update CM4/src with corresponding versions of [MOM6](https://github.com/NOAA-GFDL/MOM6/tree/e5a1d72ad987a292295463d139a1779f8603cf27) and [SIS2](https://github.com/NOAA-GFDL/SIS2/tree/2702e0f70c74af5d9bc896b4058d5ecc89e61b24). 
+If you need 2026 version of ocean code, find `MOM_input`/`SIS_input`, for example, in this [commit](https://github.com/NOAA-GFDL/MOM6-examples/tree/9a184555c56817e24e474c8cfcb107b5a009c4f6/src) of `MOM6-examples` and update `CM4/src` with corresponding versions of [MOM6](https://github.com/NOAA-GFDL/MOM6/tree/e5a1d72ad987a292295463d139a1779f8603cf27) and [SIS2](https://github.com/NOAA-GFDL/SIS2/tree/2702e0f70c74af5d9bc896b4058d5ecc89e61b24). 
 
 ## Parallel configuration
 Ask your AI agent to create masktable if needed and update the parallel configuration in the following files:
