@@ -58,6 +58,11 @@ wget -O SIS_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e
 #override CHL_FILE = "seawifs_1998-2006_smoothed_2X.v20140616.nc"
 #override CHL_VARNAME = "CHL_A"                                  
 #override DIAG_COORD_DEF_RHO2 = "RFNC1:35,999.5,1028,1028.5,8.,1038.,0.0078125"
+#override TEMP_SALT_Z_INIT_FILE = "WOA05_pottemp_salt.nc"
+#override TEMP_Z_INIT_FILE = ""
+#override SALT_Z_INIT_FILE = ""
+#override Z_INIT_FILE_PTEMP_VAR = "PTEMP"
+#override Z_INIT_FILE_SALT_VAR = "SALT"
 ```
 
 A newer version of [MOM6](https://github.com/NOAA-GFDL/MOM6/commit/e5a1d72ad987a292295463d139a1779f8603cf27)/[SIS2](https://github.com/NOAA-GFDL/SIS2/commit/2702e0f70c74af5d9bc896b4058d5ecc89e61b24)/[MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/commit/9a184555c56817e24e474c8cfcb107b5a009c4f6) can be used if needed. 
