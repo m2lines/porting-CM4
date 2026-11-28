@@ -78,3 +78,10 @@ Ask your AI agent to generate a Slurm script matching the parallel configuration
 2. Ask Mitch or any GFDL person for a restart files (~28 GB) at 01540101 year.
 3. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`
 4. Copy restart files to INPUT
+
+# Automatization with AI
+As explained above, AI agent can create:
+1. Script `make_rundir.sh`, which creates a rundir specific for a particular machine
+3. Submit Slurm jobs
+4. Perform a sweep of various CPU configurations and identify the fastest and the most efficient one
+5. Update the restart file saving frequency in `input.nml` and create a schedule of long simulations that are performed in multiple Slurm jobs
