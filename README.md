@@ -86,7 +86,7 @@ Ask your AI agent to generate a Slurm script matching the parallel configuration
 2. Add `#override RESTART_CHECKSUMS_REQUIRED = False` to SIS_override
 3. Ask Mitch or any GFDL person for a restart files (~28 GB) at `01540101` time stamp (154 year).
 4. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`
-5. Copy restart files to INPUT
+5. Put restart files in `INPUT`
 
 # Automatization with AI
 As explained above, AI agent can help with:
