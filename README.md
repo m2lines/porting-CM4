@@ -50,8 +50,8 @@ cd runDir
 2. Use updated set of parameters for MOM6 and SIS2 which reproduces 2018 simulation using 2022 code by copying parameters from `MOM6-examples`, in OM4 configuration, corresponding to the version of `MOM6` code used by Niki Zadeh:
 ```
 cd INPUT
-wget https://github.com/NOAA-GFDL/MOM6-examples/blob/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/MOM_input
-wget https://github.com/NOAA-GFDL/MOM6-examples/blob/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/SIS_input
+wget -O MOM_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/MOM_input
+wget -O SIS_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/SIS_input
 ```
 3. Update `MOM_override` to restore CM4 parameters which were overwritten by `OM4` parameters:
 ```
