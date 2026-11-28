@@ -43,18 +43,17 @@ tar -xzf CM4_runDir.tar.gz --exclude=mom6.tar
 Note: here is the best place to ask the AI agent. Below, I will modify `runDir` directly to explain how to reproduce the GFDL simulation performed in 2018 with a newer version of the code (2022). Modifying `runDir` directly is not disk-space friendly. AI agent should not touch runDir. Instead, it should write a script `make_rundir.sh`, which creates a new folder, sets symbolic links to unmodified files, and copies and modifies other files according to my instructions below; unused files can be skipped.
 
 ## Reproducing GFDL simulation performed in 2018 using code version of 2022
-Because the ocean component (`MOM6`) has been under active development since 2018, many answer-changing edits to the source code have been made. In order to reproduce ol behaviour, it is essential to identify `MOM6-examples` repository which points to the source code. In our case, the relevant commit is 
 ```
 cd runDir
 ```
-1. Rename `wetdep_nml` to `atmos_tracer_utilities_nml` in `input.nml`
-2. Use updated set of parameters for MOM6 and SIS2 which reproduces 2018 simulation using 2022 code by copying parameters from `MOM6-examples`, in OM4 configuration, corresponding to the version of `MOM6` code used by Niki Zadeh:
+The latest update of `runDir` was on Jan 7 2020. Since that time, the ocean component (`MOM6`) has been under active development, with many answer-changing edits to the source code. In order to reproduce 2018 behaviour, it is essential to identify `MOM6-examples` repository with `OM4` configuration (ocean-ice component of CM4), which points to the 2022 source code. We found that the following [commit](https://github.com/NOAA-GFDL/MOM6-examples/tree/d91e000d467dfa8d475836dd9a88382f0ddd159b) of `MOM6-examples` points to the `MOM6` and `SIS2` commits used in CM4 repository prepared by Niki Zadeh. We use this `MOM6-examples` to update the ocean and ice parameter lists:
+1. Update `MOM_input` and `SIS_input`:
 ```
 cd INPUT
 wget -O MOM_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/MOM_input
 wget -O SIS_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/SIS_input
 ```
-3. Append to `MOM_override` to restore CM4 parameters which were overwritten by `OM4` parameters:
+2. Append to `MOM_override` to restore `CM4` parameters which were overwritten by `OM4` parameters:
 ```
 #override CHL_FILE = "seawifs_1998-2006_smoothed_2X.v20140616.nc"
 #override CHL_VARNAME = "CHL_A"                                  
@@ -65,6 +64,9 @@ wget -O SIS_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e
 #override Z_INIT_FILE_PTEMP_VAR = "PTEMP"
 #override Z_INIT_FILE_SALT_VAR = "SALT"
 ```
+
+To account for updated version of the atmosphere:
+1. Rename `wetdep_nml` to `atmos_tracer_utilities_nml` in `input.nml`
 
 A newer version of [MOM6](https://github.com/NOAA-GFDL/MOM6/commit/e5a1d72ad987a292295463d139a1779f8603cf27)/[SIS2](https://github.com/NOAA-GFDL/SIS2/commit/2702e0f70c74af5d9bc896b4058d5ecc89e61b24)/[MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/commit/9a184555c56817e24e474c8cfcb107b5a009c4f6) can be used if needed. 
 
