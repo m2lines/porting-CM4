@@ -100,3 +100,6 @@ As explained above, AI agent can help with:
 3. Submit Slurm jobs
 4. Perform a sweep of various CPU configurations and identify the fastest and the most efficient one
 5. Set simulation length, update the restart file saving frequency in `input.nml` and create a schedule of long simulations that are performed in multiple successive Slurm jobs
+
+# Validation
+In order to test whether your setup is similar to GFDL (2018 year) or to those compiled by me on Derecho (2022 and 2026 years), please see logs in [validation](https://github.com/m2lines/porting-CM4/tree/main/validation). These are the logs of a simulation starting at `01540101` for 1 year.
