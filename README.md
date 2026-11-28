@@ -74,8 +74,8 @@ I use 576 CPU cores for atmosphere (atmos_nthreads=1) and 1472 CPU cores for oce
 Ask your AI agent to generate a Slurm script matching the parallel configuration in the run folder using the executable `cm4.x`. At this time, you should be able to run CM4 from an initial non-spun-up state.
 
 ## Restart from a spun-up state
-1. Rename `input_filename` from `n` to `r` in `input.nml'
-2. Ask Mitch or any GFDL person for a restart files (~28 GB) at 01540101 year.
+1. Rename `input_filename` from 'n' to 'r' in `input.nml`
+2. Ask Mitch or any GFDL person for a restart files (~28 GB) at `01540101` time stamp (154 year).
 3. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`
 4. Copy restart files to INPUT
 
@@ -84,4 +84,4 @@ As explained above, AI agent can help with:
 1. Script `make_rundir.sh`, which creates a run directory specific for a particular machine
 3. Submit Slurm jobs
 4. Perform a sweep of various CPU configurations and identify the fastest and the most efficient one
-5. Update the restart file saving frequency in `input.nml` and create a schedule of long simulations that are performed in multiple successive Slurm jobs
+5. Set simulation length, update the restart file saving frequency in `input.nml` and create a schedule of long simulations that are performed in multiple successive Slurm jobs
