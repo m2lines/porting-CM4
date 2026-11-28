@@ -59,6 +59,9 @@ wget https://github.com/NOAA-GFDL/MOM6-examples/blob/d91e000d467dfa8d475836dd9a8
 #override CHL_VARNAME = "CHL_A"                                  
 #override DIAG_COORD_DEF_RHO2 = "RFNC1:35,999.5,1028,1028.5,8.,1038.,0.0078125"
 ```
+
+A newer version of [MOM6](https://github.com/NOAA-GFDL/MOM6/commit/e5a1d72ad987a292295463d139a1779f8603cf27)/[SIS2](https://github.com/NOAA-GFDL/SIS2/commit/2702e0f70c74af5d9bc896b4058d5ecc89e61b24)/[MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/commit/9a184555c56817e24e474c8cfcb107b5a009c4f6) can be used if needed. 
+
 ## Parallel configuration
 Ask your AI agent to create masktable if needed and update the parallel configuration in the following files:
 ```
@@ -74,3 +77,4 @@ Ask your AI agent to generate a Slurm script matching the parallel configuration
 1. Rename `input_filename` from `n` to `r` in `input.nml'
 2. Ask Mitch or any GFDL person for a restart files (~28 GB) at 01540101 year.
 3. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`
+4. Copy restart files to INPUT
