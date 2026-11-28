@@ -29,3 +29,13 @@ The resulting executable will be here (in case of derecho):
 ```
 CM4/exec.derecho-intel2023_craympich.prod-openmp/cm4.x
 ```
+
+# Creating run directory
+Download required data (about 5 minutes):
+```
+wget ftp://data1.gfdl.noaa.gov/users/GFDL-CM4.0/inputData/CM4_runDir.tar.gz
+```
+Unpack data into folder `runDir`:
+```
+tar -xzf CM4_runDir.tar.gz --exclude=mom6.tar
+```
