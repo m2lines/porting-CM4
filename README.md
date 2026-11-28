@@ -25,7 +25,7 @@ and use one of these commands depending on the cluster (~50 mins):
 gcc=on ./linux-build.bash -m skipjack -p gnu9.3_openmpi4.1.6 -t prod-openmp -f cm4 # on skipjack
 ./linux-build.bash -m derecho -p intel2023_craympich -t prod-openmp -f cm4         # on derecho
 ```
-The resulting executable will be here (in case of derecho):
+The resulting executable will be here (in case of `derecho`):
 ```
 CM4/exec.derecho-intel2023_craympich.prod-openmp/cm4.x
 ```
