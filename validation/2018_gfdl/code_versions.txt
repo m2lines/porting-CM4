@@ -1,0 +1,22 @@
+GFDL CM4 piControl (CM4_piControl_C), year 154, built and run by GFDL on Gaea (January 2018).
+Sources: "ref:" lines printed at start-up in logfile.000000.out / logfile.001152.out, and the FRE experiment XML
+CM4Bling_am4p0c96L33_OM4p25_piControl_C.xml (both in this folder).
+
+Exact commits (printed by the model at start-up):
+ a3acfedf3c2a79e7552fff0baa07093acc1f3ea2 MOM6                     (2017-11-01; logfile.001152.out)
+ d57d2762339896233d0deee9f5bdbeb618f99fe5 SIS2                     (2017-09-08; logfile.001152.out)
+ 0571552b8b95266b9d971333b7345d5133abd6a9 icebergs                 (2017-10-19; logfile.001152.out)
+ 34097d072ca2913668350ebd1a04957516c8fb67 FMS (shared)             (2017-10-13, warsaw_201710 release; logfile.001152.out)
+ 7ec0356a6df28c73562983139851ab012f1c78fa atmos_cubed_sphere (FV3) (logfile.000000.out, FV_CONTROL_MOD; not in the public
+                                                                    GFDL_atmos_cubed_sphere repository)
+ MOM6, SIS2 and icebergs are exactly the submodule commits of MOM6-examples tag om4/v1.0.1
+ (6a2f1fb455dc08c67154657f7fcf41c5d3a8e03c, 2017-11-03), from which the XML builds the ocean and takes
+ ice_ocean_SIS2/OM4_025/MOM_input and SIS_input.
+
+Tag or branch only (from the XML; GFDL-internal repositories, exact commits not recorded):
+ atmos_shared, atmos_drivers, ice_param, coupler   tag    warsaw_201710
+ atmos_param                                       branch user/bw/conserve_order1_20171206
+ land_lad2                                         branch snow_on_glacier_20171224_slm
+ ocean_shared (generic tracers, BLING)             branch user/h1g/add_senddata_phyp_20171103
+
+Build: FRE bronx-12, platform ncrc4.intel16 (Intel compiler 16.0.3.210), target prod-openmp.
