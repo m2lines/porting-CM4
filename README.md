@@ -53,7 +53,7 @@ cd INPUT
 wget -O MOM_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/MOM_input
 wget -O SIS_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/SIS_input
 ```
-3. Update `MOM_override` to restore CM4 parameters which were overwritten by `OM4` parameters:
+3. Append to `MOM_override` to restore CM4 parameters which were overwritten by `OM4` parameters:
 ```
 #override CHL_FILE = "seawifs_1998-2006_smoothed_2X.v20140616.nc"
 #override CHL_VARNAME = "CHL_A"                                  
@@ -79,7 +79,7 @@ I use 576 CPU cores for atmosphere (atmos_nthreads=1) and 1472 CPU cores for oce
 Ask your AI agent to generate a Slurm script matching the parallel configuration in the run folder using the executable `cm4.x`. At this time, you should be able to run CM4 from an initial non-spun-up state.
 
 ## Restart from a spun-up state
-1. Rename `input_filename` from 'n' to 'r' in `input.nml`
+1. Rename both `input_filename` from 'n' to 'r' in `input.nml`
 2. Add `#override RESTART_CHECKSUMS_REQUIRED = False` to SIS_override
 3. Ask Mitch or any GFDL person for a restart files (~28 GB) at `01540101` time stamp (154 year).
 4. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`
