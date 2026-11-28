@@ -67,4 +67,10 @@ INPUT/MOM_layout: IO_LAYOUT, LAYOUT, MASKTABLE
 input.nml: nxblocks, nyblocks, ocean_npes, atmos_npes, atmos_nthreads, ncores_per_node, use_hyper_thread, nblocks, layout, io_layout
 ```
 I use 576 CPU cores for atmosphere (atmos_nthreads=1) and 1472 CPU cores for ocean, in total 2048 CPU cores of 16 nodes on Derecho. 16 nodes on skipjack also works fine. Typical performance: 5-7 SYPD, 7000-10000 CPU-core-hours per model year.
+## Running simulation
+Ask your AI agent to generate a Slurm script matching the parallel configuration in the run folder using the executable `cm4.x`. At this time, you should be able to run CM4 from an initial non-spun-up state.
+
 ## Restart from a spun-up state
+1. Rename `input_filename` from `n` to `r` in `input.nml'
+2. Ask Mitch or any GFDL person for a restart files (~28 GB) at 01540101 year.
+3. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`
