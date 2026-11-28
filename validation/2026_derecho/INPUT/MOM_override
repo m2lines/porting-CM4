@@ -1,0 +1,20 @@
+! BLING parameters
+! Note defaults DT = 900.0 , DT_THERM = 3600.0
+#override DT_THERM = 7200.0
+#override USE_generic_tracer = True
+#override USE_RIVER_HEAT_CONTENT = False
+#override USE_CALVING_HEAT_CONTENT = False
+#override ENERGYSAVEDAYS = 0.25  ! ocean.stats every 6 h (GFDL runDir: 30 days)
+
+
+! ---- CM4 (coupled) on top of MOM_input and SIS_input from MOM6-examples ice_ocean_SIS2/OM4_025 at commit d91e000d
+! ---- (2022-12-21; its src/MOM6 is 053752d88, the MOM6 we build CM4 with), as A. Adcroft advised: CM4 takes its ocean
+! ---- parameters from the contemporary OM4_025. GFDL's CM4 MOM_override lines above (DT_THERM, BLING, river/calving heat,
+! ---- ENERGYSAVEDAYS) are kept. OM4_025 settings that belong to the forced ice-ocean model only:
+!   - salinity restoring and net fresh-water adjustment live in OM4_025/MOM_saltrestore, which CM4's input.nml does not list;
+!   - ADD_DIURNAL_SW = True lives in OM4_025/SIS_override ("ONLY in the ice-ocean mode"), which is not used;
+!   - initial-condition files (woa13, temp_salt_z) are not read when starting from a restart.
+! The lines below replace OM4_025 MOM_input values that would point to files CM4 does not have:
+#override CHL_FILE = "seawifs_1998-2006_smoothed_2X.v20140616.nc"  ! CM4 chlorophyll (GFDL CM4 piControl); OM4_025: seawifs-clim-1997-2010
+#override CHL_VARNAME = "CHL_A"                                     ! variable name in that file (OM4_025: chlor_a)
+#override DIAG_COORD_DEF_RHO2 = "RFNC1:35,999.5,1028,1028.5,8.,1038.,0.0078125"  ! diagnostics only; OM4_025 uses diag_rho2.nc

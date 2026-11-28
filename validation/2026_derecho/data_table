@@ -1,0 +1,24 @@
+# jgj 2017/01/30 BLING data table
+# h1g 2017/08/09 use fixed CO2 concentration at Jan.,1 1850 from CMIP6, i.e., 284.262e-6
+# no atmos co2 tracer - so no co2_bot override 
+# land: co2_to_use_for_photosynthesis is prescribed
+# ocn: override co2_flux_pcair_atm 
+#
+"ATM", "c14o2_flux_pcair_atm",         "",  "", "none",  284.262e-06
+"ATM", "co2_flux_pcair_atm",           "",  "", "none",  284.262e-06
+"ATM", "co2_sat_flux_pcair_atm",       "",  "", "none",  284.262e-06
+#
+# note scale factor for o2 gas exchange
+"ATM", "o2_flux_pcair_atm",            "",     "",                                             "none",      0.21
+#
+# Composition of runoff includes 0.1 PgC for CaCO3 burial (0.48 Alk, 0.24DIC)
+# plus 0.3 Pg C for Org burial (0.72 DIC, 0.72/106 PO4, 0.72/106*16 Alk ) 
+"OCN", "runoff_alk_flux_ice_ocn",      "",      "",                                             "none",      0.5932e-3
+"OCN", "runoff_dic_flux_ice_ocn",      "",      "",                                             "none",      0.96e-3
+"OCN", "runoff_po4_flux_ice_ocn",      "",      "",                                             "none",      0.006792e-3
+"OCN", "dry_dep_fed_flux_ice_ocn",     "FLUX",  "./INPUT/Soluble_Fe_Flux_PI.nc",                "bilinear",  -1.0
+#
+## JGJ: add cfcs later - check scale factor
+# "ATM", "cfc_11_flux_pcair_atm","CFC_11","INPUT/cfc.bc.nc","bilinear", 1.0e-12
+# "ATM", "cfc_12_flux_pcair_atm","CFC_12","INPUT/cfc.bc.nc","bilinear", 1.0e-12
+#

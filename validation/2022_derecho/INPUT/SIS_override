@@ -1,0 +1,2 @@
+! restart from GFDL 2018 files: checksum convention for symmetric fields differs (see make_rundir.sh)
+RESTART_CHECKSUMS_REQUIRED = False

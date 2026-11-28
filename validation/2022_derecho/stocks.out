@@ -1,0 +1,61 @@
+ ================Stocks Report Guide=====================================
+  
+ S(t) = Total amount     of a tracer in the component model at time t.
+        Calculated via the component model itself.
+  
+ F(t) = Cumulative input of a tracer to the component model at time t.
+        Calculated via interchange of fluxes with other component models.
+  
+ S(t) - S(0) = Cumulative increase of the component stocks at time t
+               Calculated by the component itself.
+  
+ In a conserving component F(t)=S(t)-S(0) to within numerical accuracy.
+  
+ Component Model refers to one of OCN, ATM, LND or ICE
+ 
+ NOTE: When use_lag_fluxes=.true. is used in coupler, the ocean stocks 
+       calculations are in error by an order which scales as the inverse
+       of the number of time steps.
+  
+ =======================================================================
+ ======================Initial Stock S(0)===============================
+     water[Kg]                heat[Joules]             salt[Kg]
+ATM  1.007419974592572E+16    0.000000000000000E+00    0.000000000000000E+00
+LND  5.108120025820002E+17    0.000000000000000E+00    0.000000000000000E+00
+ICE  1.560675836998913E+18   -5.214569403133086E+23    5.513100310965361E+13
+OCN  1.381796804682166E+21    2.007526824677034E+25    4.797783087589596E+19
+ ========================================================================
+ 
+ ===============================================
+t = TimeSinceStart[days]=      365.000
+ ===============================================
+Stocks of water                                        ATM                    LND                    ICE                    OCN
+Total =S(t)               [Kg]           1.024549719153442E+16   5.104671097719693E+17   1.560314855935589E+18   1.381797336315302E+21
+Change=S(t)-S(0)          [Kg]           1.712974456086980E+14  -3.448928100309120E+14  -3.609810633236480E+14   5.316331364679680E+14
+Input =F(t)               [Kg]           1.727790918544660E+14  -3.447089331989630E+14  -3.614444599815678E+14   5.316331363127560E+14
+Diff  =F(t) - (S(t)-S(0)) [Kg]           1.481646245768000E+12   1.838768319490000E+11  -4.633966579197500E+11  -1.552120000000000E+05
+Error =Diff/S(0)          [NonDim]       1.470733441003309E-04   3.599696777279277E-07  -2.969205051645025E-07  -1.123262114039272E-16
+ 
+Lost Stocks in the exchange between Ice and Ocean water[Kg]       1.741165013360000E+12
+ 
+ 
+Stocks of heat                                        ATM                    LND                    ICE                    OCN
+Total =S(t)               [Joules]       0.000000000000000E+00   0.000000000000000E+00  -5.213899216891819E+23   2.007914558551387E+25
+Change=S(t)-S(0)          [Joules]       0.000000000000000E+00   0.000000000000000E+00   6.701862412671045E+19   3.877338743533539E+21
+Input =F(t)               [Joules]      -5.920431020204431E+21  -1.015059098936839E+21   4.130412944221795E+21   2.796245321541382E+21
+Diff  =F(t) - (S(t)-S(0)) [Joules]      -5.920431020204431E+21  -1.015059098936839E+21   4.063394320095084E+21  -1.081093421992157E+21
+Error =Diff/S(0)          [NonDim]      -5.920431020204431E+21  -1.015059098936839E+21  -7.792387071603002E-03  -5.385200380403789E-05
+ 
+Lost Stocks in the exchange between Ice and Ocean heat[Joules]       8.831853377436516E+18
+ 
+ 
+Stocks of salt                                        ATM                    LND                    ICE                    OCN
+Total =S(t)               [Kg]           0.000000000000000E+00   0.000000000000000E+00   5.378784682280483E+13   4.797783230129530E+19
+Change=S(t)-S(0)          [Kg]           0.000000000000000E+00   0.000000000000000E+00  -1.343156286848781E+12   1.425399341056000E+12
+Input =F(t)               [Kg]           0.000000000000000E+00   0.000000000000000E+00  -1.343156286849018E+12   1.342931298326438E+12
+Diff  =F(t) - (S(t)-S(0)) [Kg]           0.000000000000000E+00   0.000000000000000E+00  -2.363281250000000E-01  -8.246804272956201E+10
+Error =Diff/S(0)          [NonDim]       0.000000000000000E+00   0.000000000000000E+00  -4.286664701709625E-15  -1.718878098988713E-09
+ 
+Lost Stocks in the exchange between Ice and Ocean salt[Kg]       2.249885225795898E+08
+ 
+ 

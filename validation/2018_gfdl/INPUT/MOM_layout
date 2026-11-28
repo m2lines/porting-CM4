@@ -1,0 +1,3 @@
+#override IO_LAYOUT = 1,5
+#override LAYOUT    = 90,90
+#override MASKTABLE = mask_table.2309.90x90

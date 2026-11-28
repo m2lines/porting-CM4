@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N val154_best2026_n016_a576_o1472_1yr
+#PBS -A UOSC0036
+#PBS -q main
+#PBS -l select=16:ncpus=128:mpiprocs=128:ompthreads=1
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o /glade/derecho/scratch/pavelp/CM4_work/val154_best2026_n016_a576_o1472_1yr/
+# CM4 test: atmosphere 576 ranks (layout 8,12 x 6 tiles; ice 32 x 18),
+#           ocean 1472 ranks (layout 50,38, mask_table.428.50x38), 0 model days, no OpenMP.
+source $MODULESHOME/init/bash
+source /glade/work/pavelp/CM4/exec/templates/derecho/intel2023_craympich.env
+ulimit -s unlimited
+export OMP_NUM_THREADS=1
+cd /glade/derecho/scratch/pavelp/CM4_work/val154_best2026_n016_a576_o1472_1yr
+lscpu | grep "Model name"; ls -l $(readlink -f cm4.x)
+mpiexec -n 2048 -ppn 128 --cpu-bind core ./cm4.x

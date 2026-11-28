@@ -1,0 +1,37 @@
+GFDL CM4 piControl (CM4_piControl_C), model year 154 (0154-01-01 to 0155-01-01), run by GFDL on Gaea in January 2018.
+Files provided by Mitch (GFDL). Where each file in this folder comes from
+(M = Mitch_Control_validation; runDir = GFDL's public CM4_runDir.tar.gz):
+
+01540101.atmos_global_cmip.nc       M/history/01540101/01540101.atmos_global_cmip.nc
+01540101.atmos_scalar.nc            M/history/01540101/01540101.atmos_scalar.nc
+01540101.ocean_scalar_annual.nc     M/history/01540101/01540101.ocean_scalar_annual.nc
+01540101.ocean_scalar_month.nc      M/history/01540101/01540101.ocean_scalar_month.nc
+diag_integral.out                   M/ascii/01540101/01540101.diag_integral.out
+logfile.000000.out                  M/ascii/01540101/01540101.logfile.000000.out   (atmosphere root PE)
+logfile.001152.out                  M/ascii/01540101/01540101.logfile.001152.out   (ocean root PE; GFDL ran 1152 atmosphere ranks)
+ocean.stats.nc                      M/ascii/01540101/01540101.ocean.stats.nc       (every 15 days; our runs: every 6 h)
+stocks.out                          M/ascii/01540101/01540101.stocks.out
+fms.out                             M/ascii/01540101/01540101.fms.out              (job standard output; counterpart of our *.OU)
+ocean.stats                         M/ascii/01540101/01540101.extra.results/ocean.stats
+seaice.stats                        M/ascii/01540101/01540101.extra.results/seaice.stats
+MOM_parameter_doc.all               M/ascii/01540101/01540101.extra.results/MOM_parameter_doc.all
+MOM_parameter_doc.layout            M/ascii/01540101/01540101.extra.results/MOM_parameter_doc.layout
+SIS_parameter_doc.all               M/ascii/01540101/01540101.extra.results/SIS_parameter_doc.all
+data_table, diag_table,
+field_table, input.nml              M/restart/01540101/
+CM4_piControl_C                     M/restart/01540101/CM4_piControl_C   (FRE run script; counterpart of our run.pbs)
+CM4Bling_am4p0c96L33_OM4p25_piControl_C.xml
+                                    M/restart/01540101/   (FRE experiment XML: source code tags and compile settings)
+
+INPUT/ is not in GFDL's output; it is rebuilt from documented sources:
+INPUT/MOM_input, INPUT/SIS_input    runDir/INPUT. The XML builds MOM6 from MOM6-examples tag om4/v1.0.1 and the run script
+                                    copies ice_ocean_SIS2/OM4_025/MOM_input and SIS_input from it; both files are
+                                    byte-identical to MOM6-examples om4/v1.0.1 OM4_025 and to runDir/INPUT.
+INPUT/MOM_override                  written by CM4_piControl_C (heredoc MOM_OVERRIDE_EOF); identical to runDir/INPUT/MOM_override.
+INPUT/SIS_override                  empty (CM4_piControl_C only touches it); same as runDir/INPUT/SIS_override.
+INPUT/MOM_layout, INPUT/SIS_layout  written by CM4_piControl_C from ocn_layout = 90,90, ocn_io_layout = 1,5,
+                                    ocn_mask_table = mask_table.2309.90x90, ice_layout = 144,8, ice_io_layout = 1,4;
+                                    values confirmed by MOM_parameter_doc.layout and GFDL's SIS_parameter_doc.layout.
+INPUT/mask_table.2309.90x90         runDir/INPUT/mask_table.2309.90x90 (the table named in MOM_parameter_doc.layout).
+
+Not available for the GFDL run: time_stamp.out, MOM_parameter_doc.debugging (not written by the 2017 MOM6).
