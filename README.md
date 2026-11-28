@@ -68,7 +68,13 @@ wget -O SIS_input https://raw.githubusercontent.com/NOAA-GFDL/MOM6-examples/d91e
 To account for updated version of the atmosphere:
 1. Rename `wetdep_nml` to `atmos_tracer_utilities_nml` in `input.nml`
 
-If you need 2026 version of ocean code instead, find `MOM_input`/`SIS_input` in this [MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/tree/9a184555c56817e24e474c8cfcb107b5a009c4f6/src) and update `CM4/src` with corresponding versions of [MOM6](https://github.com/NOAA-GFDL/MOM6/tree/e5a1d72ad987a292295463d139a1779f8603cf27) and [SIS2](https://github.com/NOAA-GFDL/SIS2/tree/2702e0f70c74af5d9bc896b4058d5ecc89e61b24). 
+## Switching to 2026 source code (optional)
+This requires some work. Ask AI agent:
+
+1. Find `MOM_input`/`SIS_input` for runDir in this [MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/tree/9a184555c56817e24e474c8cfcb107b5a009c4f6/src)
+2.  Update `CM4/src` with corresponding versions of [MOM6](https://github.com/NOAA-GFDL/MOM6/tree/e5a1d72ad987a292295463d139a1779f8603cf27) and [SIS2](https://github.com/NOAA-GFDL/SIS2/tree/2702e0f70c74af5d9bc896b4058d5ecc89e61b24).
+3.  Further, because some source code from `MOM6` was moved to `ocean_BGC`, update [CM4/src/ocean_BGC](https://github.com/NOAA-GFDL/ocean_BGC/tree/2025.04).
+4.  Once source code of `MOM6/SIS2/ocean_BGC` was update, the makefiles must be regenerated. Ask AI agent to regenerate them directly, or use `mkmf` (can be found in `MOM6-examples`.
 
 ## Parallel configuration
 Ask your AI agent to create masktable if needed and update the parallel configuration in the following files:
