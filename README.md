@@ -21,7 +21,7 @@ cd CM4/exec
 ```
 and use one of these commands depending on the cluster (~50 mins):
 ```
-./linux-build.bash -m torch -p intel2023_openmpi4.1.8 -t prod-openmp -f cm4.       # on torch
+./linux-build.bash -m torch -p intel2023_openmpi4.1.8 -t prod-openmp -f cm4        # on torch
 gcc=on ./linux-build.bash -m skipjack -p gnu9.3_openmpi4.1.6 -t prod-openmp -f cm4 # on skipjack
 ./linux-build.bash -m derecho -p intel2023_craympich -t prod-openmp -f cm4         # on derecho
 ```
