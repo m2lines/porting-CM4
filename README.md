@@ -40,7 +40,7 @@ Unpack data into folder `runDir`:
 tar -xzf CM4_runDir.tar.gz --exclude=mom6.tar
 ```
 
-Note: here is the best place to ask the AI agent. I will modify runDir directly to explain how to reproduce the GFDL simulation performed in 2018. However, this approach is not disk-space friendly. AI agent should not touch runDir. Instead, it should write a script `make_rundir.sh`, which creates a new folder, sets symbolic links to unmodified files, and copies and modifies other files according to my instructions below, not used files can be skipped.
+Note: here is the best place to ask the AI agent. Below, I will modify `runDir` directly to explain how to reproduce the GFDL simulation performed in 2018 with a newer version of the code (2022). Modifying `runDir` directly is not disk-space friendly. AI agent should not touch runDir. Instead, it should write a script `make_rundir.sh`, which creates a new folder, sets symbolic links to unmodified files, and copies and modifies other files according to my instructions below, not used files can be skipped.
 
 ## Reproducing GFDL simulation performed in 2018 using code version of 2022 (default in this repository)
 ```
