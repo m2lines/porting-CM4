@@ -46,7 +46,7 @@ Note: here is the best place to ask the AI agent. Below, I will modify `runDir` 
 ```
 cd runDir
 ```
-The latest update of `runDir` was on Jan 7 2020. Since that time, the ocean component (`MOM6`) has been under active development, with many answer-changing edits to the source code. In order to reproduce 2018 behaviour, it is essential to identify `MOM6-examples` repository with `OM4` configuration (ocean-ice component of CM4), which points to the 2022 source code. We found that the following [commit](https://github.com/NOAA-GFDL/MOM6-examples/tree/d91e000d467dfa8d475836dd9a88382f0ddd159b) of `MOM6-examples` points to the `MOM6` and `SIS2` commits used in CM4 repository prepared by Niki Zadeh. We use this `MOM6-examples` to update the ocean and ice parameter lists:
+The latest update of `runDir` was on Jan 7 2020. Since that time, the ocean component (`MOM6`) has been under active development, with many answer-changing edits to the source code. In order to reproduce 2018 behaviour, it is essential to identify `MOM6-examples` repository with `OM4` configuration (ocean-ice component of CM4), which points to the 2022 source code. We found that the following [commit](https://github.com/NOAA-GFDL/MOM6-examples/tree/d91e000d467dfa8d475836dd9a88382f0ddd159b/src) of `MOM6-examples` points to the `MOM6` and `SIS2` commits used in [CM4](https://github.com/nikizadehgfdl/CM4/tree/codebase_2022.03/src) repository prepared by Niki Zadeh. We use this `MOM6-examples` to update the ocean and ice parameter lists:
 1. Update `MOM_input` and `SIS_input`:
 ```
 cd INPUT
