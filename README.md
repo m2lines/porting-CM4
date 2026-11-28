@@ -43,6 +43,7 @@ tar -xzf CM4_runDir.tar.gz --exclude=mom6.tar
 Note: here is the best place to ask the AI agent. Below, I will modify `runDir` directly to explain how to reproduce the GFDL simulation performed in 2018 with a newer version of the code (2022). Modifying `runDir` directly is not disk-space friendly. AI agent should not touch runDir. Instead, it should write a script `make_rundir.sh`, which creates a new folder, sets symbolic links to unmodified files, and copies and modifies other files according to my instructions below; unused files can be skipped.
 
 ## Reproducing GFDL simulation performed in 2018 using code version of 2022
+Because the ocean component (`MOM6`) has been under active development since 2018, many answer-changing edits to the source code have been made. In order to reproduce ol behaviour, it is essential to identify `MOM6-examples` repository which points to the source code. In our case, the relevant commit is 
 ```
 cd runDir
 ```
