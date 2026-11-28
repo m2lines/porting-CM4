@@ -39,3 +39,32 @@ Unpack data into folder `runDir`:
 ```
 tar -xzf CM4_runDir.tar.gz --exclude=mom6.tar
 ```
+
+Note: here is the best place to ask the AI agent. I will modify runDir directly to explain how to reproduce the GFDL simulation performed in 2018. However, this approach is not disk-space friendly. AI agent should not touch runDir. Instead, it should write a script `make_rundir.sh`, which creates a new folder, sets symbolic links to unmodified files, and copies and modifies other files according to my instructions below, not used files can be skipped.
+
+## Reproducing GFDL simulation performed in 2018 using code version of 2022 (default in this repository)
+```
+cd runDir
+```
+1. Rename `wetdep_nml` to `atmos_tracer_utilities_nml` in `input.nml`
+2. Use updated set of parameters for MOM6 and SIS2 which reproduces 2018 simulation using 2022 code by copying parameters from `MOM6-examples`, in OM4 configuration, corresponding to the version of `MOM6` code used by Niki Zadeh:
+```
+cd INPUT
+wget https://github.com/NOAA-GFDL/MOM6-examples/blob/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/MOM_input
+wget https://github.com/NOAA-GFDL/MOM6-examples/blob/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025/SIS_input
+```
+3. Update `MOM_override` to restore CM4 parameters which were overwritten by `OM4` parameters:
+```
+#override CHL_FILE = "seawifs_1998-2006_smoothed_2X.v20140616.nc"
+#override CHL_VARNAME = "CHL_A"                                  
+#override DIAG_COORD_DEF_RHO2 = "RFNC1:35,999.5,1028,1028.5,8.,1038.,0.0078125"
+```
+## Parallel configuration
+Ask your AI agent to create masktable if needed and update the parallel configuration in the following files:
+```
+INPUT/SIS_layout: IO_LAYOUT, LAYOUT
+INPUT/MOM_layout: IO_LAYOUT, LAYOUT, MASKTABLE
+input.nml: nxblocks, nyblocks, ocean_npes, atmos_npes, atmos_nthreads, ncores_per_node, use_hyper_thread, nblocks, layout, io_layout
+```
+I use 576 CPU cores for atmosphere (atmos_nthreads=1) and 1472 CPU cores for ocean, in total 2048 CPU cores of 16 nodes on Derecho. 16 nodes on skipjack also works fine. Typical performance: 5-7 SYPD, 7000-10000 CPU-core-hours per model year.
+## Restart from a spun-up state
