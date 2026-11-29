@@ -1,0 +1,93 @@
+# MOM6 ocean diagnostics files
+
+"ocean_5daily_ave",       5, "days",   1, "days", "time"
+"ocean_5daily_snap",      5, "days",   1, "days", "time"
+"ocean_static",          -1, "months", 1, "days", "time" # ocean_static is a protected name. Do not change this line.
+
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table G1: static information
+ "ocean_model",   "areacello",        "areacello",       "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "deptho",           "deptho",          "ocean_static", "all", "none", "none", 2
+#"ocean_model",   "basin",            "basin",           "ocean_static", "all", "none", "none", 2  # in /archive/gold/datasets/OM4_025/
+ "ocean_model",   "hfgeou",           "hfgeou",          "ocean_static", "all", "none", "none", 2  # for static geothermal heat
+ "ocean_model",   "sftof",            "sftof",           "ocean_static", "all", "none", "none", 2
+
+# Extra static   geometry data beyond CMIP6/OMIP Table 2.1
+ "ocean_model",   "Coriolis",         "Coriolis",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolon",           "geolon",          "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolat",           "geolat",          "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolon_c",         "geolon_c",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolat_c",         "geolat_c",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolon_u",         "geolon_u",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolat_u",         "geolat_u",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolon_v",         "geolon_v",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolat_v",         "geolat_v",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "wet",              "wet",             "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "wet_c",            "wet_c",           "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "wet_u",            "wet_u",           "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "wet_v",            "wet_v",           "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dxt",              "dxt",             "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dyt",              "dyt",             "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dxCu",             "dxCu",            "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dyCu",             "dyCu",            "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dxCv",             "dxCv",            "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dyCv",             "dyCv",            "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "areacello_cu",     "areacello_cu",    "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "areacello_cv",     "areacello_cv",    "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "areacello_bu",     "areacello_bu",    "ocean_static", "all", "none", "none", 2
+
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table H1: scalar fields such as tracers, cell mass/volume, sea level, MLD
+# Generally save annuals, and sometimes monthly and daily.
+ "ocean_model",   "zos",              "zos",             "ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model_z", "volcello",         "volcello",        "ocean_5daily_ave", "all", "mean", "none",2  # cell measure required by FMS for 3D z fields
+ "ocean_model_z", "thetao",           "thetao",          "ocean_5daily_ave", "all", "mean", "none",2
+ "ocean_model_z", "so",               "so",              "ocean_5daily_ave", "all", "mean", "none",2
+ "ocean_model_z", "uo",               "uo",              "ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model_z", "vo",               "vo",              "ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model_z", "ZB2020u",          "ZB2020u",         "ocean_5daily_ave", "all", "mean", "none",2  # ZB2020 momentum tendency (needs USE_ZB2020, 2026 code)
+ "ocean_model_z", "ZB2020v",          "ZB2020v",         "ocean_5daily_ave", "all", "mean", "none",2
+ "ocean_model_z", "uhGM",             "uhGM",            "ocean_5daily_ave", "all", "mean", "none",2  # GM eddy-induced transport (zero unless GM/KHTH on)
+ "ocean_model_z", "vhGM",             "vhGM",            "ocean_5daily_ave", "all", "mean", "none",2
+ "ocean_model",   "zos",              "zos",             "ocean_5daily_snap", "all", "none", "none",1
+ "ocean_model_z", "volcello",         "volcello",        "ocean_5daily_snap", "all", "none", "none",2  # cell measure required by FMS for 3D z fields
+ "ocean_model_z", "thetao",           "thetao",          "ocean_5daily_snap", "all", "none", "none",2
+ "ocean_model_z", "so",               "so",              "ocean_5daily_snap", "all", "none", "none",2
+ "ocean_model_z", "uo",               "uo",              "ocean_5daily_snap", "all", "none", "none",1
+ "ocean_model_z", "vo",               "vo",              "ocean_5daily_snap", "all", "none", "none",1
+
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table K1: surface mass fluxes
+ "ocean_model",   "prlq",             "prlq",            "ocean_5daily_ave", "all", "mean", "none",1  # MOM6 has ice melt/form added to prlq
+ "ocean_model",   "prsn",             "prsn",            "ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model",   "evs",              "evs",             "ocean_5daily_ave", "all", "mean", "none",1
+#"ocean_model",   "friver",           "friver",          "ocean_5daily_ave", "all", "mean", "none",1
+#"ocean_model",   "ficeberg",         "ficeberg",        "ocean_5daily_ave", "all", "mean", "none",1
+#"ocean_model",   "fsitherm",         "fsitherm",        "ocean_5daily_ave", "all", "mean", "none",1  # need code to split ice melt from prlq
+ "ocean_model",   "wfo",              "wfo",             "ocean_5daily_ave", "all", "mean", "none",1
+
+# CMIP6/OMIP Table K2: surface salt fluxes
+ "ocean_model",   "sfdsi",           "sfdsi",            "ocean_5daily_ave", "all", "mean", "none",1
+
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table K3: boundary heat fluxes
+#"ocean_model",   "hfgeou",          "hfgeou",           "ocean_5daily_ave", "all", "mean", "none",1  # geothermal heat flux is static
+#"ocean_model",   "hfrainds",        "hfrainds",         "ocean_5daily_ave", "all", "mean", "none",1  # heat content of lprec fprec condensate
+#"ocean_model",   "hfevapds",        "hfevapds",         "ocean_5daily_ave", "all", "mean", "none",1  # heat content of mass leaving ocean
+#"ocean_model",   "hfrunoffds",      "hfrunoffds",       "ocean_5daily_ave", "all", "mean", "none",1  # heat content of lrunoff frunoff
+#"ocean_model",   "hfsnthermds",     "hfsnthermds",      "ocean_5daily_ave", "all", "mean", "none",1  # latent heat to melt snow
+ "ocean_model",   "hfsifrazil",      "hfsifrazil",       "ocean_5daily_ave", "all", "mean", "none",1  # frazil formation
+#"ocean_model",   "hfsithermds",     "hfsithermds",      "ocean_5daily_ave", "all", "mean", "none",1  # computed in SIS2
+#"ocean_model",   "hfibthermds",     "hfibthermds",      "ocean_5daily_ave", "all", "mean", "none",1  # latent heat to melt icebergs
+#"ocean_model",   "hfsolidrunoffds", "hfsolidrunoffds",  "ocean_5daily_ave", "all", "mean", "none",1  # ne 0 since ice has SST
+ "ocean_model",   "rlntds",          "rlntds",           "ocean_5daily_ave", "all", "mean", "none",1  # longwave down
+ "ocean_model",   "hflso",           "hflso",            "ocean_5daily_ave", "all", "mean", "none",1  # latent heat for evap+melt
+ "ocean_model",   "hfsso",           "hfsso",            "ocean_5daily_ave", "all", "mean", "none",1  # sensible from air-sea and ice-sea
+ "ocean_model",   "rsntds",          "rsntds",           "ocean_5daily_ave", "all", "mean", "none",1  # shortwave
+#"ocean_model",   "rsdo",            "rsdo",             "ocean_5daily_ave", "all", "mean", "none",1  # penetrative shortwave flux at interface
+ "ocean_model",   "hfds",            "hfds",             "ocean_5daily_ave", "all", "mean", "none",1  # total heat entering ocean surface
+
+ "ocean_model",   "tauuo",           "tauuo",            "ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model",   "tauvo",           "tauvo",            "ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model",   "ustar",           "ustar",            "ocean_5daily_ave", "all", "mean", "none",1
+#"ocean_model",   "ePBL_h_ML",       "omld",             "ocean_5daily_ave", "all", "mean", "none",1

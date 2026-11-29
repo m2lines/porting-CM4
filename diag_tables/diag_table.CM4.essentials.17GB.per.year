@@ -175,6 +175,7 @@ CM4_piControl_C
 "ocean_model_z",  "volcello",    "volcello",    "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "thetao",      "thetao",      "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "so",          "so",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "rhopot2",     "rhopot2",     "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "uo",          "uo",          "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "vo",          "vo",          "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "umo",         "umo",         "ocean_annual_z",  "all",  "mean",  "none",  2

@@ -1,0 +1,366 @@
+CM4_piControl_C
+1 1 1 0 0 0
+# ########################################################################################################
+# CM4 diag_table for production runs = PART 1 (ESSENTIALS) + PART 2 (SamudrACE TRAINING DATA). ~390 GB per model year.
+#
+#  PART 1  ESSENTIALS (~17 GB/yr): analysis in m2lines-CESM3-diagnostics/notebooks and parameterization diagnostics.
+#          Files: grid_spec, atmos_month, atmos_month_cmip, atmos_scalar, atmos_global_cmip, ocean_static, ocean_daily,
+#                 ocean_month, ocean_annual, ocean_annual_z, ocean_annual_rho2, ocean_scalar_month, ocean_scalar_annual,
+#                 ocean_Drake_Passage, ice_month, ice_static
+#  PART 2  SamudrACE TRAINING (~373 GB/yr): inputs/outputs of the released SamudrACE checkpoint (ACE2 + SamudraI),
+#          regridded offline to 1 deg, 8 atmosphere layers, 19 ocean layers.
+#          Files (all start with samudrace_): samudrace_ocean_5daily_ave, samudrace_ocean_5daily_snap (5-day),
+#                 samudrace_atmos_6h_snap, samudrace_atmos_6h_ave (6-hourly), samudrace_atmos_static. Static land/lake/glacier fractions: take once from any run's land_static output (time-invariant).
+#          Output: YYYYMMDD.samudrace_*.nc -> move them with e.g.  mkdir samudrace && mv *.samudrace_*.nc* samudrace/
+#          Also needed for training, shared with PART 1: ocean_static (protected name, cannot be renamed).
+# ########################################################################################################
+# Subset of GFDL's year-154 diag_table (diag_table.gfdl154_derecho) for the analysis in m2lines-CESM3-diagnostics/notebooks:
+# ocean 3D annual (z and rho2, with volcello), ocean surface daily, ocean/ice 2D monthly (incl. MLD), atmosphere 3D and
+# air-sea fluxes monthly, global integrals, parameterization diagnostics. No land, river, BLING, aerosol or CMIP-daily output.
+#
+# ========================================================================================================
+# PART 1: ESSENTIALS  (analysis + parameterization diagnostics; ~17 GB/yr)
+# ========================================================================================================
+# ---------------- files ----------------
+"grid_spec",            -1,  "months",  1,  "days",  "time"
+"atmos_month",          1,   "months",  1,  "days",  "time"
+"atmos_month_cmip",     1,   "months",  1,  "days",  "time"
+"atmos_scalar",         1,   "months",  1,  "days",  "time"
+"atmos_global_cmip",    1,   "months",  1,  "days",  "time"
+"ocean_static",         -1,  "months",  1,  "days",  "time" # ocean_static is a protected name. Do not change this line.
+"ocean_daily",          1,   "days",    1,  "days",  "time"
+"ocean_month",          1,   "months",  1,  "days",  "time"
+"ocean_annual",         12,  "months",  1,  "days",  "time"
+"ocean_annual_z",       12,  "months",  1,  "days",  "time"
+"ocean_annual_rho2",    12,  "months",  1,  "days",  "time"
+"ocean_scalar_month",   1,   "months",  1,  "days",  "time"
+"ocean_scalar_annual",  12,  "months",  1,  "days",  "time"
+"ocean_Drake_Passage",  1,   "days",    1,  "days",  "time"
+"ice_month",            1,   "months",  1,  "days",  "time"
+"ice_static",           -1,  "months",  1,  "days",  "time"
+#
+# ---------------- atmosphere: grid ----------------
+"dynamics",  "grid_lon",   "grid_lon",   "grid_spec",  "all",  .false.,  "none",  2
+"dynamics",  "grid_lat",   "grid_lat",   "grid_spec",  "all",  .false.,  "none",  2
+"dynamics",  "grid_lont",  "grid_lont",  "grid_spec",  "all",  .false.,  "none",  2
+"dynamics",  "grid_latt",  "grid_latt",  "grid_spec",  "all",  .false.,  "none",  2
+"dynamics",  "area",       "area",       "grid_spec",  "all",  .false.,  "none",  2
+"dynamics",  "bk",         "bk",         "grid_spec",  "all",  .false.,  "none",  2
+"dynamics",  "pk",         "pk",         "grid_spec",  "all",  .false.,  "none",  2
+"flux",      "sftlf",      "sftlf",      "grid_spec",  "all",  .false.,  "none",  2
+"atmos",     "orog",       "orog",       "grid_spec",  "all",  .false.,  "none",  2
+# ---------------- atmosphere: monthly 3D (model levels) ----------------
+"dynamics",  "bk",         "bk",         "atmos_month",  "all",  .false.,  "none",  2
+"dynamics",  "pk",         "pk",         "atmos_month",  "all",  .false.,  "none",  2
+"flux",      "land_mask",  "land_mask",  "atmos_month",  "all",  .false.,  "none",  2
+"dynamics",  "zsurf",      "zsurf",      "atmos_month",  "all",  .false.,  "none",  2
+"dynamics",  "ps",         "ps",         "atmos_month",  "all",  .true.,   "none",  2
+"dynamics",  "temp",       "temp",       "atmos_month",  "all",  .true.,   "none",  2
+"dynamics",  "ucomp",      "ucomp",      "atmos_month",  "all",  .true.,   "none",  2
+"dynamics",  "vcomp",      "vcomp",      "atmos_month",  "all",  .true.,   "none",  2
+"dynamics",  "sphum",      "sphum",      "atmos_month",  "all",  .true.,   "none",  2
+"dynamics",  "omega",      "omega",      "atmos_month",  "all",  .true.,   "none",  2
+"flux",      "ice_mask",   "ice_mask",   "atmos_month",  "all",  .true.,   "none",  2
+# ---------------- atmosphere: monthly 2D surface, air-sea fluxes, TOA ----------------
+"flux",       "tas",        "tas",        "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "ts",         "ts",         "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "psl",        "psl",        "atmos_month_cmip",  "all",  .true.,   "none",  2
+"atmos",      "ps",         "ps",         "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "uas",        "uas",        "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "vas",        "vas",        "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "height10m",  "height10m",  "atmos_month_cmip",  "all",  .false.,  "none",  1
+"flux",       "height2m",   "height2m",   "atmos_month_cmip",  "all",  .false.,  "none",  1
+"moist",      "pr",         "pr",         "atmos_month_cmip",  "all",  .true.,   "none",  2
+"moist",      "prsn",       "prsn",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "evspsbl",    "evspsbl",    "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "tauu",       "tauu",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "tauv",       "tauv",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "hfls",       "hfls",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",       "hfss",       "hfss",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rlds",       "rlds",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rlus",       "rlus",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rsds",       "rsds",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rsus",       "rsus",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rsdt",       "rsdt",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rsut",       "rsut",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rlut",       "rlut",       "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rsutcs",     "rsutcs",     "atmos_month_cmip",  "all",  .true.,   "none",  2
+"radiation",  "rlutcs",     "rlutcs",     "atmos_month_cmip",  "all",  .true.,   "none",  2
+"moist",      "clt",        "clt",        "atmos_month_cmip",  "all",  .true.,   "none",  2
+"moist",      "clwvi",      "clwvi",      "atmos_month_cmip",  "all",  .true.,   "none",  2
+"moist",      "prw",        "prw",        "atmos_month_cmip",  "all",  .true.,   "none",  2
+# ---------------- atmosphere: global integrals (as in validation/) ----------------
+"radiation",     "rrvco2",          "rrvco2",          "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "solar_constant",  "solar_constant",  "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "co2mass",         "co2mass",         "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "ch4global",       "ch4global",       "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "n2oglobal",       "n2oglobal",       "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "cfc11global",     "cfc11global",     "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "cfc12global",     "cfc12global",     "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "hcfc22global",    "hcfc22global",    "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "cfc113global",    "cfc113global",    "atmos_scalar",       "all",  .true.,   "none",  2
+"atmos_global",  "pr",              "pr",              "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "prc",             "prc",             "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "prsn",            "prsn",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "rlut",            "rlut",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "rsut",            "rsut",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "rsdt",            "rsdt",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "rss",             "rss",             "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "rls",             "rls",             "atmos_global_cmip",  "all",  .true.,   "none",  2
+"flux",          "height2m",        "height2m",        "atmos_global_cmip",  "all",  .false.,  "none",  1
+"atmos_global",  "hfls",            "hfls",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "hfss",            "hfss",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "ts",              "ts",              "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "tas",             "tas",             "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "tasl",            "tasl",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+#
+# ---------------- ocean: static ----------------
+"ocean_model",  "areacello",     "areacello",     "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "deptho",        "deptho",        "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "sftof",         "sftof",         "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "Coriolis",      "Coriolis",      "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolon",        "geolon",        "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolat",        "geolat",        "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolon_c",      "geolon_c",      "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolat_c",      "geolat_c",      "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolon_u",      "geolon_u",      "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolat_u",      "geolat_u",      "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolon_v",      "geolon_v",      "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolat_v",      "geolat_v",      "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "wet",           "wet",           "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "wet_c",         "wet_c",         "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "wet_u",         "wet_u",         "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "wet_v",         "wet_v",         "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "dxt",           "dxt",           "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "dyt",           "dyt",           "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "dxCu",          "dxCu",          "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "dyCu",          "dyCu",          "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "dxCv",          "dxCv",          "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "dyCv",          "dyCv",          "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "areacello_cu",  "areacello_cu",  "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "areacello_cv",  "areacello_cv",  "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "areacello_bu",  "areacello_bu",  "ocean_static",  "all",  "none",  "none",  2
+# ---------------- ocean: global scalars ----------------
+"ocean_model",  "masso",     "masso",     "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "volo",      "volo",      "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "thetaoga",  "thetaoga",  "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "soga",      "soga",      "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "tosga",     "tosga",     "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "sosga",     "sosga",     "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "ave_hfds",  "ave_hfds",  "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "ssh_ga",    "ssh_ga",    "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "masso",     "masso",     "ocean_scalar_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "volo",      "volo",      "ocean_scalar_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "thetaoga",  "thetaoga",  "ocean_scalar_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "soga",      "soga",      "ocean_scalar_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "tosga",     "tosga",     "ocean_scalar_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "sosga",     "sosga",     "ocean_scalar_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "ave_hfds",  "ave_hfds",  "ocean_scalar_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "ssh_ga",    "ssh_ga",    "ocean_scalar_annual",  "all",  "mean",  "none",  2
+# ---------------- ocean: daily surface ----------------
+"ocean_model",  "tos",  "tos",  "ocean_daily",  "all",  "mean",  "none",  2
+"ocean_model",  "sos",  "sos",  "ocean_daily",  "all",  "mean",  "none",  2
+"ocean_model",  "zos",  "zos",  "ocean_daily",  "all",  "mean",  "none",  2
+# ---------------- ocean: monthly 2D (MLD, SSH, surface fluxes, heat transport, parameterization sources) ----------------
+"ocean_model",  "mlotst",        "mlotst",        "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "mlotst",        "mlotstmin",     "ocean_month",  "all",  "min",   "none",  2
+"ocean_model",  "mlotst",        "mlotstmax",     "ocean_month",  "all",  "max",   "none",  2
+"ocean_model",  "MLD_003",       "MLD_003",       "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "zos",           "zos",           "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "zossq",         "zossq",         "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "tos",           "tos",           "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "sos",           "sos",           "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "hfds",          "hfds",          "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "wfo",           "wfo",           "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "tauuo",         "tauuo",         "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "tauvo",         "tauvo",         "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "opottempmint",  "opottempmint",  "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "somint",        "somint",        "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "T_adx_2d",      "T_adx_2d",      "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "T_ady_2d",      "T_ady_2d",      "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "T_diffy_2d",    "T_diffy_2d",    "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "umo_2d",        "umo_2d",        "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "vmo_2d",        "vmo_2d",        "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "MEKE_GM_src",   "MEKE_GM_src",   "ocean_month",  "all",  "mean",  "none",  2
+#---------------- ocean: annual 3D on native layers ----------------
+"ocean_model",  "volcello",       "volcello",       "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "thkcello",       "thkcello",       "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "e",              "e",              "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "FrictWorkIntz",  "FrictWorkIntz",  "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "GMwork",         "GMwork",         "ocean_annual",  "all",  "mean",  "none",  2
+# ---------------- ocean: annual 3D on z levels ----------------
+"ocean_model_z",  "volcello",    "volcello",    "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "thetao",      "thetao",      "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "so",          "so",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "rhopot2",     "rhopot2",     "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uo",          "uo",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "vo",          "vo",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "umo",         "umo",         "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "vmo",         "vmo",         "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uh",          "uh",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "vh",          "vh",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uhml",        "uhml",        "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "vhml",        "vhml",        "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uhGM",        "uhGM",        "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "vhGM",        "vhGM",        "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "obvfsq",      "obvfsq",      "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "T_ady",       "T_ady",       "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "FrictWork",   "FrictWork",   "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "KE",          "KE",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "KE_horvisc",  "KE_horvisc",  "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "KE_ZB2020",   "KE_ZB2020",   "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "ZB2020u",     "ZB2020u",     "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "ZB2020v",     "ZB2020v",     "ocean_annual_z",  "all",  "mean",  "none",  2
+# ---------------- ocean: annual 3D in density (sigma2) ----------------
+"ocean_model_rho2",  "volcello",  "volcello",  "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "thkcello",  "thkcello",  "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "umo",       "umo",       "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "vmo",       "vmo",       "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "uhml",      "uhml",      "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "vhml",      "vhml",      "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "uhGM",      "uhGM",      "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "vhGM",      "vhGM",      "ocean_annual_rho2",  "all",  "mean",  "none",  2
+# ---------------- ocean: Drake Passage section ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
+"ocean_model_z",  "so",        "so",        "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
+"ocean_model_z",  "umo",       "umo",       "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
+"ocean_model_z",  "uo",        "uo",        "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
+#
+# ---------------- sea ice ----------------
+"ice_model",  "CELL_AREA",  "CELL_AREA",  "ice_static",  "all",  "none",  "none",  2
+"ice_model",  "COSROT",     "COSROT",     "ice_static",  "all",  "none",  "none",  2
+"ice_model",  "SINROT",     "SINROT",     "ice_static",  "all",  "none",  "none",  2
+"ice_model",  "GEOLAT",     "GEOLAT",     "ice_static",  "all",  "none",  "none",  2
+"ice_model",  "GEOLON",     "GEOLON",     "ice_static",  "all",  "none",  "none",  2
+"ice_model",  "siconc",     "siconc",     "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "sithick",    "sithick",    "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "sivol",      "sivol",      "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "simass",     "simass",     "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "sisnthick",  "sisnthick",  "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "siu",        "siu",        "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "siv",        "siv",        "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "EXT",        "EXT",        "ice_month",   "all",  "mean",  "none",  2
+#
+# ====================================================================================================
+# PART 2: SamudrACE TRAINING DATA  (ocean 5-day means/snapshots, ACE2 atmosphere 6-hourly; ~373 GB/yr)
+#   The fields below are NOT needed by PART 1 analysis; delete this part for runs not used for emulator training.
+# ====================================================================================================
+"samudrace_ocean_5daily_ave",       5, "days",   1, "days", "time"
+"samudrace_ocean_5daily_snap",      5, "days",   1, "days", "time"
+
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table G1: static information
+#"ocean_model",   "basin",            "basin",           "ocean_static", "all", "none", "none", 2  # in /archive/gold/datasets/OM4_025/
+ "ocean_model",   "hfgeou",           "hfgeou",          "ocean_static", "all", "none", "none", 2  # for static geothermal heat
+
+# Extra static   geometry data beyond CMIP6/OMIP Table 2.1
+
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table H1: scalar fields such as tracers, cell mass/volume, sea level, MLD
+# Generally save annuals, and sometimes monthly and daily.
+ "ocean_model",   "zos",              "zos",             "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model_z", "volcello",         "volcello",        "samudrace_ocean_5daily_ave", "all", "mean", "none",2  # cell measure required by FMS for 3D z fields
+ "ocean_model_z", "thetao",           "thetao",          "samudrace_ocean_5daily_ave", "all", "mean", "none",2
+ "ocean_model_z", "so",               "so",              "samudrace_ocean_5daily_ave", "all", "mean", "none",2
+ "ocean_model_z", "uo",               "uo",              "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model_z", "vo",               "vo",              "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model_z", "ZB2020u",          "ZB2020u",         "samudrace_ocean_5daily_ave", "all", "mean", "none",2  # ZB2020 momentum tendency (needs USE_ZB2020, 2026 code)
+ "ocean_model_z", "ZB2020v",          "ZB2020v",         "samudrace_ocean_5daily_ave", "all", "mean", "none",2
+ "ocean_model_z", "uhGM",             "uhGM",            "samudrace_ocean_5daily_ave", "all", "mean", "none",2  # GM eddy-induced transport (zero unless GM/KHTH on)
+ "ocean_model_z", "vhGM",             "vhGM",            "samudrace_ocean_5daily_ave", "all", "mean", "none",2
+ "ocean_model",   "zos",              "zos",             "samudrace_ocean_5daily_snap", "all", "none", "none",1
+ "ocean_model_z", "volcello",         "volcello",        "samudrace_ocean_5daily_snap", "all", "none", "none",2  # cell measure required by FMS for 3D z fields
+ "ocean_model_z", "thetao",           "thetao",          "samudrace_ocean_5daily_snap", "all", "none", "none",2
+ "ocean_model_z", "so",               "so",              "samudrace_ocean_5daily_snap", "all", "none", "none",2
+ "ocean_model_z", "uo",               "uo",              "samudrace_ocean_5daily_snap", "all", "none", "none",1
+ "ocean_model_z", "vo",               "vo",              "samudrace_ocean_5daily_snap", "all", "none", "none",1
+
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table K1: surface mass fluxes
+ "ocean_model",   "prlq",             "prlq",            "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # MOM6 has ice melt/form added to prlq
+ "ocean_model",   "prsn",             "prsn",            "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model",   "evs",              "evs",             "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+#"ocean_model",   "friver",           "friver",          "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+#"ocean_model",   "ficeberg",         "ficeberg",        "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+#"ocean_model",   "fsitherm",         "fsitherm",        "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # need code to split ice melt from prlq
+ "ocean_model",   "wfo",              "wfo",             "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+
+# CMIP6/OMIP Table K2: surface salt fluxes
+ "ocean_model",   "sfdsi",           "sfdsi",            "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table K3: boundary heat fluxes
+#"ocean_model",   "hfgeou",          "hfgeou",           "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # geothermal heat flux is static
+#"ocean_model",   "hfrainds",        "hfrainds",         "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # heat content of lprec fprec condensate
+#"ocean_model",   "hfevapds",        "hfevapds",         "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # heat content of mass leaving ocean
+#"ocean_model",   "hfrunoffds",      "hfrunoffds",       "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # heat content of lrunoff frunoff
+#"ocean_model",   "hfsnthermds",     "hfsnthermds",      "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # latent heat to melt snow
+ "ocean_model",   "hfsifrazil",      "hfsifrazil",       "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # frazil formation
+#"ocean_model",   "hfsithermds",     "hfsithermds",      "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # computed in SIS2
+#"ocean_model",   "hfibthermds",     "hfibthermds",      "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # latent heat to melt icebergs
+#"ocean_model",   "hfsolidrunoffds", "hfsolidrunoffds",  "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # ne 0 since ice has SST
+ "ocean_model",   "rlntds",          "rlntds",           "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # longwave down
+ "ocean_model",   "hflso",           "hflso",            "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # latent heat for evap+melt
+ "ocean_model",   "hfsso",           "hfsso",            "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # sensible from air-sea and ice-sea
+ "ocean_model",   "rsntds",          "rsntds",           "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # shortwave
+#"ocean_model",   "rsdo",            "rsdo",             "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # penetrative shortwave flux at interface
+ "ocean_model",   "hfds",            "hfds",             "samudrace_ocean_5daily_ave", "all", "mean", "none",1  # total heat entering ocean surface
+
+ "ocean_model",   "tauuo",           "tauuo",            "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model",   "tauvo",           "tauvo",            "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+ "ocean_model",   "ustar",           "ustar",            "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+#"ocean_model",   "ePBL_h_ML",       "omld",             "samudrace_ocean_5daily_ave", "all", "mean", "none",1
+#
+# =====================================================================================================================
+# ACE2 atmosphere (SamudrACE checkpoint in_names/out_names). Regridded/coarse-grained offline to the 1-degree grid and
+# 8 layers (ak/bk of the checkpoint); instantaneous snapshots every 6 h, fluxes as 6-h averages between snapshots.
+#   PRESsfc=ps  surface_temperature=t_surf  TMP2m=t_ref  Q2m=q_ref  UGRD10m/VGRD10m=u_ref/v_ref
+#   air_temperature_k=temp  eastward/northward_wind_k=ucomp/vcomp  specific_total_water_k=sphum+liq_wat+ice_wat
+#   LHTFLsfc=hfls  SHTFLsfc=hfss  PRATEsfc=precip  ULWRFsfc/DLWRFsfc=lwup_sfc/lwdn_sfc  DSWRFsfc/USWRFsfc=swdn_sfc/swup_sfc
+#   ULWRFtoa=olr  USWRFtoa=swup_toa  DSWRFtoa=swdn_toa  eastward/northward_surface_wind_stress=tau_x/tau_y
+#   sea_ice_fraction/ocean_fraction from ice_mask and land_frac; HGTsfc=zsurf; land/lake fractions from land_static
+#   computed offline: TMP850, h500 (from snapshots), tendency_of_total_water_path_due_to_advection (TWP budget with precip, evap)
+# =====================================================================================================================
+"samudrace_atmos_static",      -1, "months", 1, "days", "time",
+"samudrace_atmos_6h_snap",          6, "hours",  1, "days", "time",
+"samudrace_atmos_6h_ave",           6, "hours",  1, "days", "time",
+# static
+"dynamics", "bk",        "bk",        "samudrace_atmos_static", "all", .false., "none", 2
+"dynamics", "pk",        "pk",        "samudrace_atmos_static", "all", .false., "none", 2
+"dynamics", "zsurf",     "zsurf",     "samudrace_atmos_static", "all", .false., "none", 2
+"dynamics", "area",      "area",      "samudrace_atmos_static", "all", .false., "none", 2
+"flux",     "land_mask", "land_mask", "samudrace_atmos_static", "all", .false., "none", 2
+# 6-hourly instantaneous snapshots (prognostic state)
+"dynamics", "bk",        "bk",        "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"dynamics", "pk",        "pk",        "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"dynamics", "ps",        "ps",        "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"dynamics", "temp",      "temp",      "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"dynamics", "ucomp",     "ucomp",     "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"dynamics", "vcomp",     "vcomp",     "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"dynamics", "sphum",     "sphum",     "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"dynamics", "liq_wat",   "liq_wat",   "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"dynamics", "ice_wat",   "ice_wat",   "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"flux",     "t_surf",    "t_surf",    "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"flux",     "t_ref",     "t_ref",     "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"flux",     "q_ref",     "q_ref",     "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"flux",     "u_ref",     "u_ref",     "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"flux",     "v_ref",     "v_ref",     "samudrace_atmos_6h_snap", "all", .false., "none", 2
+"flux",     "ice_mask",  "ice_mask",  "samudrace_atmos_6h_snap", "all", .false., "none", 2
+# 6-hourly averages (fluxes between snapshots)
+"flux",      "hfls",     "hfls",      "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"flux",      "hfss",     "hfss",      "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"flux",      "evap",     "evap",      "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"moist",     "precip",   "precip",    "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"flux",      "tau_x",    "tau_x",     "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"flux",      "tau_y",    "tau_y",     "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"radiation", "lwup_sfc", "lwup_sfc",  "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"radiation", "lwdn_sfc", "lwdn_sfc",  "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"radiation", "swup_sfc", "swup_sfc",  "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"radiation", "swdn_sfc", "swdn_sfc",  "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"radiation", "olr",      "olr",       "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"radiation", "swup_toa", "swup_toa",  "samudrace_atmos_6h_ave", "all", .true., "none", 2
+"radiation", "swdn_toa", "swdn_toa",  "samudrace_atmos_6h_ave", "all", .true., "none", 2
+# ========================================================================================================
+# END OF PART 2 (SamudrACE TRAINING DATA)
+# ========================================================================================================
