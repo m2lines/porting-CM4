@@ -102,3 +102,11 @@ In order to test whether your setup is similar to GFDL (2018 year) or to those c
 Humans can look at monthly means, which can be reproduced only statistically (bitwise answers are different on a different machine and for a different version of source code):
 ![validation/monthly_means.png](validation/monthly_means.png)
 The figure was created from logs using [validation/plot_monthly_means.py](validation/plot_monthly_means.py).
+
+# Diagnostics
+In folder [diag_tables](diag_tables), we provide various options for saving diagnostics:
+* `diag_table.CM4.full.227GB.per.year` is the diag table used by CM4 by default (227 GB per model year)
+* `diag_table.CM4.essentials.17GB.per.year` is the diag table with minimal necessary output (17 GB per model year)
+* `diag_table.Samudra.269GB.per.year` is the training data for Samudra ocean model
+* `diag_table.SamudraACE.341GB.per.year` is the training data for SamudraACE coupled ocean-atmosphere model
+* `diag_table.CM4.essentials.SamudraACE.390GB.per.year` is the training data for SamudraACE plus essential model output
