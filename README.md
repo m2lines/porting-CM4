@@ -92,7 +92,7 @@ Ask your AI agent to generate a Slurm script matching the parallel configuration
 2. Add `#override RESTART_CHECKSUMS_REQUIRED = False` to SIS_override
 3. Ask Mitch or any GFDL person for a restart files (~28 GB) at `01540101` time stamp (154 year).
 4. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`. In `ocean_bling_airsea_flux.res.nc`, replace the fill values (9.97e36) with zeros and drop the checksum for `co2/o2_flux_sc_no_ocn`. In `ice_bling.res.nc`, add `co2_flux_flux0_ice` and `o2_flux_flux0_ice` filled with zeros.
-7. Put restart files in `INPUT`
+5. Put restart files in `INPUT`
 
 # Automatization with AI
 As explained above, AI agent can help with:
@@ -105,5 +105,5 @@ As explained above, AI agent can help with:
 In order to test whether your setup is similar to GFDL (2018 year) or to those compiled by me on Derecho (2022 and 2026 years), please see logs in [validation](https://github.com/m2lines/porting-CM4/tree/main/validation). These are the logs of a simulation starting at `01540101` for 1 year. It is best to ask AI agents to compare logs of different simulations (as there is way too much information). 
 
 Humans can look at monthly means, which can be reproduced only statistically (bitwise answers are different on a different machine and for a different version of source code):
-![validation/monthly_means.png](https://github.com/m2lines/porting-CM4/blob/main/validation/monthly_means.png)
-The figure was created from logs using [validation/plot_monthly_means.py](https://github.com/m2lines/porting-CM4/blob/main/validation/plot_monthly_means.py).
+![validation/monthly_means.png](validation/monthly_means.png)
+The figure was created from logs using [validation/plot_monthly_means.py](validation/plot_monthly_means.py).
