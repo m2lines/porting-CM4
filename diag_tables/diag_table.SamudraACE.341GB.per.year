@@ -103,17 +103,12 @@
 "atmos_static_ace",      -1, "months", 1, "days", "time",
 "atmos_6h_snap",          6, "hours",  1, "days", "time",
 "atmos_6h_ave",           6, "hours",  1, "days", "time",
-"land_static",           -1, "months", 1, "days", "time"
 # static
 "dynamics", "bk",        "bk",        "atmos_static_ace", "all", .false., "none", 2
 "dynamics", "pk",        "pk",        "atmos_static_ace", "all", .false., "none", 2
 "dynamics", "zsurf",     "zsurf",     "atmos_static_ace", "all", .false., "none", 2
 "dynamics", "area",      "area",      "atmos_static_ace", "all", .false., "none", 2
 "flux",     "land_mask", "land_mask", "atmos_static_ace", "all", .false., "none", 2
-"land",     "land_frac", "land_frac", "land_static",      "all", .false., "none", 2
-"land",     "area_land", "land_area", "land_static",      "all", .false., "none", 2
-"land",     "area_lake", "lake_area", "land_static",      "all", .false., "none", 2
-"land",     "area_glac", "glac_area", "land_static",      "all", .false., "none", 2
 # 6-hourly instantaneous snapshots (prognostic state)
 "dynamics", "bk",        "bk",        "atmos_6h_snap", "all", .false., "none", 2
 "dynamics", "pk",        "pk",        "atmos_6h_snap", "all", .false., "none", 2
