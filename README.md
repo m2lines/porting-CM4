@@ -91,8 +91,8 @@ Ask your AI agent to generate a Slurm script matching the parallel configuration
 1. Rename both `input_filename` from 'n' to 'r' in `input.nml`
 2. Add `#override RESTART_CHECKSUMS_REQUIRED = False` to SIS_override
 3. Ask Mitch or any GFDL person for a restart files (~28 GB) at `01540101` time stamp (154 year).
-4. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`. In `co2/o2_flux_sc_no_ocn` set land values with zeros and drop checksum for `co2/o2_flux_sc_no_ocn`. In `ice_bling.res.nc`: add `co2_flux_flux0_ice` and `o2_flux_flux0_ice` filled with zeros.
-5. Put restart files in `INPUT`
+4. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`. In `ocean_bling_airsea_flux.res.nc`, replace the fill values (9.97e36) with zeros and drop the checksum for `co2/o2_flux_sc_no_ocn`. In `ice_bling.res.nc`, add `co2_flux_flux0_ice` and `o2_flux_flux0_ice` filled with zeros.
+7. Put restart files in `INPUT`
 
 # Automatization with AI
 As explained above, AI agent can help with:
