@@ -90,8 +90,8 @@ Ask your AI agent to generate a Slurm script matching the parallel configuration
 5. Put restart files in `INPUT`
 
 # Automatization with AI
-As explained above, AI agent can help with:
-1. Script `make_rundir.sh`, which builds a run directory from runDir: links, overrides, layout files, mask table, restart, batch script
+As explained above, AI agent can help with (see [scripts](scripts)):
+1. Script `make_rundir.sh`, which builds a run directory from runDir: links, overrides, layout files, mask table (`make_mask_table.py`), restart, batch script
 2. Submit Slurm jobs
 3. Perform a sweep of various CPU configurations and identify the fastest and the most efficient one
 4. Set simulation length, restart file saving frequency, and create a schedule of long simulations that are performed in multiple successive batch jobs
