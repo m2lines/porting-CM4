@@ -81,7 +81,7 @@ Ask your AI agent to create masktable if needed and update the parallel configur
 ```
 INPUT/SIS_layout: IO_LAYOUT, LAYOUT
 INPUT/MOM_layout: IO_LAYOUT, LAYOUT, MASKTABLE
-input.nml: nxblocks, nyblocks, ocean_npes, atmos_npes, atmos_nthreads, ncores_per_node, use_hyper_thread, nblocks, layout, io_layout
+input.nml: nxblocks, nyblocks, ocean_npes, atmos_npes, atmos_nthreads, use_hyper_thread, nblocks, layout, io_layout; remove ncores_per_node
 ```
 I use 576 CPU cores for atmosphere (atmos_nthreads=1) and 1472 CPU cores for ocean, in total 2048 CPU cores of 16 nodes on Derecho. 16 nodes on skipjack also works fine. Typical performance: 5-7 SYPD, 7000-10000 CPU-core-hours per model year.
 ## Running simulation
