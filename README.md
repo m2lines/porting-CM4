@@ -96,10 +96,10 @@ Ask your AI agent to generate a Slurm script matching the parallel configuration
 
 # Automatization with AI
 As explained above, AI agent can help with:
-1. Script `make_rundir.sh`, which creates a run directory specific for a particular machine
+1. Script `make_rundir.sh`, which builds a run directory from runDir: links, overrides, layout files, mask table, restart, batch script
 2. Submit Slurm jobs
 3. Perform a sweep of various CPU configurations and identify the fastest and the most efficient one
-4. Set simulation length, update the restart file saving frequency in `input.nml` and create a schedule of long simulations that are performed in multiple successive Slurm jobs
+4. Set simulation length, restart file saving frequency, and create a schedule of long simulations that are performed in multiple successive batch jobs
 
 # Validation
 In order to test whether your setup is similar to GFDL (2018 year) or to those compiled by me on Derecho (2022 and 2026 years), please see logs in [validation](https://github.com/m2lines/porting-CM4/tree/main/validation). These are the logs of a simulation starting at `01540101` for 1 year. It is best to ask AI agents to compare logs of different simulations (as there is way too much information). 
