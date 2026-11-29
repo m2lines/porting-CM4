@@ -77,7 +77,7 @@ This requires some work. Ask AI agent:
 4.  Once source code of `MOM6`, `SIS2`, `ocean_BGC` was updated, the makefiles must be regenerated. Ask AI agent to regenerate them directly, or use `mkmf` (can be found in `MOM6-examples`).
 
 ## Parallel configuration
-Ask your AI agent to create masktable if needed and update the parallel configuration in the following files:
+Ask your AI agent to create `mask_table` if needed and update the parallel configuration in the following files:
 ```
 INPUT/SIS_layout: IO_LAYOUT, LAYOUT
 INPUT/MOM_layout: IO_LAYOUT, LAYOUT, MASKTABLE
