@@ -102,4 +102,8 @@ As explained above, AI agent can help with:
 5. Set simulation length, update the restart file saving frequency in `input.nml` and create a schedule of long simulations that are performed in multiple successive Slurm jobs
 
 # Validation
-In order to test whether your setup is similar to GFDL (2018 year) or to those compiled by me on Derecho (2022 and 2026 years), please see logs in [validation](https://github.com/m2lines/porting-CM4/tree/main/validation). These are the logs of a simulation starting at `01540101` for 1 year. This data is provided mostly for AI agent to compare.
+In order to test whether your setup is similar to GFDL (2018 year) or to those compiled by me on Derecho (2022 and 2026 years), please see logs in [validation](https://github.com/m2lines/porting-CM4/tree/main/validation). These are the logs of a simulation starting at `01540101` for 1 year. It is best to ask AI agents to compare logs of different simulations (as there is way too much information). 
+
+Humans can look at monthly means, which can be reproduced only statistically (bitwise answers are different on a different machine and for a different version of source code):
+![validation/monthly_means.png](https://github.com/m2lines/porting-CM4/blob/main/validation/monthly_means.png)
+The figure was created from logs using [validation/plot_monthly_means.py](https://github.com/m2lines/porting-CM4/blob/main/validation/plot_monthly_means.py).
