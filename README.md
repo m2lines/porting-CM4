@@ -105,8 +105,12 @@ The figure was created from logs using [validation/plot_monthly_means.py](valida
 
 # Diagnostics
 In folder [diag_tables](diag_tables), we provide various options for saving diagnostics:
-* `diag_table.CM4.full.227GB.per.year` is the diag table used by CM4 by default (227 GB per model year)
-* `diag_table.CM4.essentials.17GB.per.year` is the diag table with minimal necessary output (17 GB per model year)
-* `diag_table.Samudra.269GB.per.year` is the training data for Samudra ocean model
-* `diag_table.SamudraACE.341GB.per.year` is the training data for SamudraACE coupled ocean-atmosphere model
-* `diag_table.CM4.essentials.SamudraACE.390GB.per.year` is the training data for SamudraACE plus essential model output
+| file | content | output size per model year |
+|---|---|---|
+| `diag_table.CM4.full` | diag table used by CM4 by default (GFDL's piControl) | ~227 GB |
+| `diag_table.CM4.essentials` | minimal necessary output (analysis + parameterization diagnostics) | ~17 GB |
+| `diag_table.Samudra` | training data for the Samudra ocean emulator | ~269 GB |
+| `diag_table.SamudraACE` | training data for the SamudrACE coupled ocean-atmosphere emulator | ~341 GB |
+| `diag_table.CM4.essentials.SamudraACE` | training data for SamudrACE plus essential model output | ~390 GB |
+
+Sizes are estimates for CM4 at C96/0.25 degree, assuming all listed fields are available (e.g., a run with ZB2020 and GM parameterizations).
