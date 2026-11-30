@@ -10,7 +10,7 @@ CM4_piControl_C
 #  PART 2  SamudrACE TRAINING (~373 GB/yr): inputs/outputs of the released SamudrACE checkpoint (ACE2 + SamudraI),
 #          regridded offline to 1 deg, 8 atmosphere layers, 19 ocean layers.
 #          Files (all start with samudrace_): samudrace_ocean_5daily_ave, samudrace_ocean_5daily_snap (5-day),
-#                 samudrace_atmos_6h_snap, samudrace_atmos_6h_ave (6-hourly), samudrace_atmos_static. Static land/lake/glacier fractions: take once from any run's land_static output (time-invariant).
+#                 samudrace_atmos_6h_snap, samudrace_atmos_6h_ave (6-hourly), samudrace_atmos_static, samudrace_land_static(_sg), samudrace_land_month (land/lake fractions).
 #          Output: YYYYMMDD.samudrace_*.nc -> move them with e.g.  mkdir samudrace && mv *.samudrace_*.nc* samudrace/
 #          Also needed for training, shared with PART 1: ocean_static (protected name, cannot be renamed).
 # ########################################################################################################
@@ -364,3 +364,17 @@ CM4_piControl_C
 # ========================================================================================================
 # END OF PART 2 (SamudrACE TRAINING DATA)
 # ========================================================================================================
+#
+# ---------------- ACE2 static land/lake/glacier fractions (land_fraction, lake_fraction) ----------------
+# Cell measures required by FMS: land_sg/cell_area (for land_frac) and land/area (for lake/glacier/land area).
+"samudrace_land_static_sg",  -1, "months", 1, "days", "time"
+"samudrace_land_static",     -1, "months", 1, "days", "time"
+"samudrace_land_month",       1, "months", 1, "days", "time"
+"land_sg", "cell_area",  "cell_area",  "samudrace_land_static_sg", "all", .false., "none", 2
+"land",    "geolon_t",   "geolon_t",   "samudrace_land_static",    "all", .false., "none", 1
+"land",    "geolat_t",   "geolat_t",   "samudrace_land_static",    "all", .false., "none", 1
+"land",    "land_frac",  "land_frac",  "samudrace_land_static",    "all", .false., "none", 2
+"land",    "area_land",  "land_area",  "samudrace_land_static",    "all", .false., "none", 2
+"land",    "area_lake",  "lake_area",  "samudrace_land_static",    "all", .false., "none", 2
+"land",    "area_glac",  "glac_area",  "samudrace_land_static",    "all", .false., "none", 2
+"land",    "area",       "area",       "samudrace_land_month",     "all", .true.,  "none", 2

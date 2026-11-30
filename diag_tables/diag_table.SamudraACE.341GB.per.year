@@ -139,3 +139,17 @@
 "radiation", "olr",      "olr",       "atmos_6h_ave", "all", .true., "none", 2
 "radiation", "swup_toa", "swup_toa",  "atmos_6h_ave", "all", .true., "none", 2
 "radiation", "swdn_toa", "swdn_toa",  "atmos_6h_ave", "all", .true., "none", 2
+#
+# ---------------- ACE2 static land/lake/glacier fractions (land_fraction, lake_fraction) ----------------
+# Cell measures required by FMS: land_sg/cell_area (for land_frac) and land/area (for lake/glacier/land area).
+"land_static_sg",  -1, "months", 1, "days", "time"
+"land_static",     -1, "months", 1, "days", "time"
+"land_month",       1, "months", 1, "days", "time"
+"land_sg", "cell_area",  "cell_area",  "land_static_sg", "all", .false., "none", 2
+"land",    "geolon_t",   "geolon_t",   "land_static",    "all", .false., "none", 1
+"land",    "geolat_t",   "geolat_t",   "land_static",    "all", .false., "none", 1
+"land",    "land_frac",  "land_frac",  "land_static",    "all", .false., "none", 2
+"land",    "area_land",  "land_area",  "land_static",    "all", .false., "none", 2
+"land",    "area_lake",  "lake_area",  "land_static",    "all", .false., "none", 2
+"land",    "area_glac",  "glac_area",  "land_static",    "all", .false., "none", 2
+"land",    "area",       "area",       "land_month",     "all", .true.,  "none", 2
