@@ -107,64 +107,67 @@
 
 ###################################  ICE (for FloeNet)  ###################################
 # -----------------------------------------------------------------------------------------
-"ice_model", "EXT",          "EXT",                               "ice_6hourly_snap", "all", "none", "none", 2
-"ice_model", "HI",           "HI",                                "ice_6hourly_snap", "all", "none", "none", 2
-"ice_model", "HS",           "HS",                                "ice_6hourly_snap", "all", "none", "none", 2
-"ice_model", "UI",           "UI",                                "ice_6hourly_snap", "all", "none", "none", 2
-"ice_model", "VI",           "VI",                                "ice_6hourly_snap", "all", "none", "none", 2
-"ice_model", "siconc",       "sea_ice_fraction",                  "ice_5daily",       "all", "none", "none", 2
-"ice_model", "siconc",       "interval_average_sea_ice_fraction", "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "EVAP",         "EVAP",                              "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "EXT",          "EXT",                               "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "FA_X",         "FA_X",                              "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "FA_Y",         "FA_Y",                              "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "LH",           "LH",                                "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "LW",           "LW",                                "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "RAIN",         "RAIN",                              "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "RUNOFF",       "RUNOFF",                            "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "calving",      "calving",                           "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "RUNOFF_HFLX",  "RUNOFF_HFLX",                       "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "CALVING_HFLX", "CALVING_HFLX",                      "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "SH",           "SH",                                "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "SNOWFL",       "SNOWFL",                            "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "SSH",          "SSH",                               "ice_6hourly_snap", "all", "none", "none", 2  # Sea surface height is a state variable, not a flux, so we output it as a snapshot.
-"ice_model", "SST",          "SST",                               "ice_6hourly_snap", "all", "none", "none", 2  # Surface temperature is a state variable, not a flux, so we output it as a snapshot.
-"ice_model", "SSS",          "SSS",                               "ice_6hourly_snap", "all", "none", "none", 2  # Surface salinity is a state variable, not a flux, so we output it as a snapshot.
-"ice_model", "SW",           "SW",                                "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "SWDN",         "SWDN",                              "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "SSS",          "SSS",                               "ice_6hourly",      "all", "mean", "none", 2  # sea surface salinity (psu)
-"ice_model", "SSH",          "SSH",                               "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "SST",          "SST",                               "ice_6hourly",      "all", "mean", "none", 2
+# Prognostic variables (ice state)
+"ice_model", "HI",        "HI",                                "ice_6hourly_snap", "all", "none", "none", 2
+"ice_model", "HS",        "HS",                                "ice_6hourly_snap", "all", "none", "none", 2
+"ice_model", "UI",        "UI",                                "ice_6hourly_snap", "all", "none", "none", 2
+"ice_model", "VI",        "VI",                                "ice_6hourly_snap", "all", "none", "none", 2
+"ice_model", "siconc",    "sea_ice_fraction",                  "ice_5daily",       "all", "none", "none", 2
+"ice_model", "siconc",    "interval_average_sea_ice_fraction", "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "siconc",    "sea_ice_fraction",                  "ice_6hourly_snap", "all", "none", "none", 2  # ice concentration (nondim)
+"ice_model", "simass",    "simass",                            "ice_6hourly_snap", "all", "none", "none", 2  # ice mass (kgm-2)
+"ice_model", "sisnmass",  "sisnmass",                          "ice_6hourly_snap", "all", "none", "none", 2  # snow mass (kgm-2)
+"ice_model", "TS",        "TS",                                "ice_6hourly",      "all", "mean", "none", 2  # ice/snow skin temp (degC); Will would also like an interval-average version of this.
+"ice_model", "TS",        "TS",                                "ice_6hourly_snap", "all", "none", "none", 2  # ice/snow skin temp (degC); skin temperature is a state variable, not a flux, so we output it as a snapshot.
+"ice_model", "TSN",       "TSN",                               "ice_6hourly_snap", "all", "none", "none", 2  # snow layer temp (degC); snow layer temperature is a state variable, not a flux, so we output it as a snapshot.
+"ice_model", "TSN",       "TSN",                               "ice_6hourly",      "all", "none", "none", 2  # snow layer temp (degC); Will would also like an interval-average version of this.
+"ice_model", "T_bulkice", "T_bulkice",                         "ice_6hourly_snap", "all", "mean", "none", 2  # volume-averaged ice temp (degC); temperature is a state variable not a flux, so we output it as a snapshot.
+"ice_model", "T_bulkice", "T_bulkice",                         "ice_6hourly",      "all", "mean", "none", 2  # volume-averaged ice temp (degC); Will would also like an interval-average version of this.
+"ice_model", "T1",        "T1",                                "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "T2",        "T2",                                "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "T3",        "T3",                                "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "T4",        "T4",                                "ice_6hourly",      "all", "mean", "none", 2
 
-# [ICE PROGNOSTIC VARIABLES]
-"ice_model", "siconc",    "sea_ice_fraction", "ice_6hourly_snap", "all", "none", "none", 2  # ice concentration (nondim)
-"ice_model", "simass",    "simass",           "ice_6hourly_snap", "all", "none", "none", 2  # ice mass (kgm-2)
-"ice_model", "sisnmass",  "sisnmass",         "ice_6hourly_snap", "all", "none", "none", 2  # snow mass (kgm-2)
-"ice_model", "TS",        "TS",               "ice_6hourly",      "all", "mean", "none", 2  # ice/snow skin temp (degC); Will would also like an interval-average version of this.
-"ice_model", "TS",        "TS",               "ice_6hourly_snap", "all", "none", "none", 2  # ice/snow skin temp (degC); skin temperature is a state variable, not a flux, so we output it as a snapshot.
-"ice_model", "TSN",       "TSN",              "ice_6hourly_snap", "all", "none", "none", 2  # snow layer temp (degC); snow layer temperature is a state variable, not a flux, so we output it as a snapshot.
-"ice_model", "TSN",       "TSN",              "ice_6hourly",      "all", "none", "none", 2  # snow layer temp (degC); Will would also like an interval-average version of this.
-"ice_model", "T_bulkice", "T_bulkice",        "ice_6hourly_snap", "all", "mean", "none", 2  # volume-averaged ice temp (degC); temperature is a state variable not a flux, so we output it as a snapshot.
-"ice_model", "T_bulkice", "T_bulkice",        "ice_6hourly",      "all", "mean", "none", 2  # volume-averaged ice temp (degC); Will would also like an interval-average version of this.
-"ice_model", "T1",        "T1",               "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "T2",        "T2",               "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "T3",        "T3",               "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "T4",        "T4",               "ice_6hourly",      "all", "mean", "none", 2
-"ice_model", "LSRCi",     "LSRCi",            "ice_6hourly",      "all", "mean", "none", 2  # ice mass total source (kgm-2s-1)
-"ice_model", "LSNKi",     "LSNKi",            "ice_6hourly",      "all", "mean", "none", 2  # ice mass total sink (kgm-2s-1)
-"ice_model", "BSNKi",     "BSNKi",            "ice_6hourly",      "all", "mean", "none", 2  # ice mass bot sink (kgm-2s-1)
-"ice_model", "XPRTi",     "XPRTi",            "ice_6hourly",      "all", "mean", "none", 2  # ice mass transport (kgm-2s-1)
-"ice_model", "LSRCs",     "LSRCs",            "ice_6hourly",      "all", "mean", "none", 2  # snow mass total source (kgm-2s-1)
-"ice_model", "LSNKs",     "LSNKs",            "ice_6hourly",      "all", "mean", "none", 2  # snow mass total sink (kgm-2s-1)
-"ice_model", "BSNKs",     "BSNKs",            "ice_6hourly",      "all", "mean", "none", 2  # snow mass bot sink (kgm-2s-1)
-"ice_model", "XPRTs",     "XPRTs",            "ice_6hourly",      "all", "mean", "none", 2  # snow mass transport (kgm-2s-1)
-"ice_model", "LSRCc",     "LSRCc",            "ice_6hourly",      "all", "mean", "none", 2  # ice area total source (s-1)
-"ice_model", "LSNKc",     "LSNKc",            "ice_6hourly",      "all", "mean", "none", 2  # ice area total sink (s-1)
-"ice_model", "XPRTc",     "XPRTc",            "ice_6hourly",      "all", "mean", "none", 2  # ice area transport (s-1)
-"ice_model", "SN2IC",     "SN2IC",            "ice_6hourly",      "all", "mean", "none", 2  # ice source due to snow-to-ice conversion (kgm-2s-1)
-"ice_model", "TMELT",     "TMELT",            "ice_6hourly",      "all", "mean", "none", 2  # top melting energy flux (Wm-2)
-"ice_model", "BMELT",     "BMELT",            "ice_6hourly",      "all", "mean", "none", 2  # bottom melt/growth energy flux (Wm-2)
-"ice_model", "SALTF",     "SALTF",            "ice_6hourly",      "all", "mean", "none", 2  # ice-to-ocean salt flux (kgm-2s-1)
+# Diagnostic variables (budget terms, melt and salt fluxes, extent)
+"ice_model", "EXT",   "EXT",   "ice_6hourly_snap", "all", "none", "none", 2
+"ice_model", "EXT",   "EXT",   "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "LSRCi", "LSRCi", "ice_6hourly",      "all", "mean", "none", 2  # ice mass total source (kgm-2s-1)
+"ice_model", "LSNKi", "LSNKi", "ice_6hourly",      "all", "mean", "none", 2  # ice mass total sink (kgm-2s-1)
+"ice_model", "BSNKi", "BSNKi", "ice_6hourly",      "all", "mean", "none", 2  # ice mass bot sink (kgm-2s-1)
+"ice_model", "XPRTi", "XPRTi", "ice_6hourly",      "all", "mean", "none", 2  # ice mass transport (kgm-2s-1)
+"ice_model", "LSRCs", "LSRCs", "ice_6hourly",      "all", "mean", "none", 2  # snow mass total source (kgm-2s-1)
+"ice_model", "LSNKs", "LSNKs", "ice_6hourly",      "all", "mean", "none", 2  # snow mass total sink (kgm-2s-1)
+"ice_model", "BSNKs", "BSNKs", "ice_6hourly",      "all", "mean", "none", 2  # snow mass bot sink (kgm-2s-1)
+"ice_model", "XPRTs", "XPRTs", "ice_6hourly",      "all", "mean", "none", 2  # snow mass transport (kgm-2s-1)
+"ice_model", "LSRCc", "LSRCc", "ice_6hourly",      "all", "mean", "none", 2  # ice area total source (s-1)
+"ice_model", "LSNKc", "LSNKc", "ice_6hourly",      "all", "mean", "none", 2  # ice area total sink (s-1)
+"ice_model", "XPRTc", "XPRTc", "ice_6hourly",      "all", "mean", "none", 2  # ice area transport (s-1)
+"ice_model", "SN2IC", "SN2IC", "ice_6hourly",      "all", "mean", "none", 2  # ice source due to snow-to-ice conversion (kgm-2s-1)
+"ice_model", "TMELT", "TMELT", "ice_6hourly",      "all", "mean", "none", 2  # top melting energy flux (Wm-2)
+"ice_model", "BMELT", "BMELT", "ice_6hourly",      "all", "mean", "none", 2  # bottom melt/growth energy flux (Wm-2)
+"ice_model", "SALTF", "SALTF", "ice_6hourly",      "all", "mean", "none", 2  # ice-to-ocean salt flux (kgm-2s-1)
+
+# Forcing: atmospheric fluxes and ocean surface state seen by the ice
+"ice_model", "EVAP",         "EVAP",         "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "FA_X",         "FA_X",         "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "FA_Y",         "FA_Y",         "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "LH",           "LH",           "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "LW",           "LW",           "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "RAIN",         "RAIN",         "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "RUNOFF",       "RUNOFF",       "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "calving",      "calving",      "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "RUNOFF_HFLX",  "RUNOFF_HFLX",  "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "CALVING_HFLX", "CALVING_HFLX", "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "SH",           "SH",           "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "SNOWFL",       "SNOWFL",       "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "SSH",          "SSH",          "ice_6hourly_snap", "all", "none", "none", 2  # Sea surface height is a state variable, not a flux, so we output it as a snapshot.
+"ice_model", "SST",          "SST",          "ice_6hourly_snap", "all", "none", "none", 2  # Surface temperature is a state variable, not a flux, so we output it as a snapshot.
+"ice_model", "SSS",          "SSS",          "ice_6hourly_snap", "all", "none", "none", 2  # Surface salinity is a state variable, not a flux, so we output it as a snapshot.
+"ice_model", "SW",           "SW",           "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "SWDN",         "SWDN",         "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "SSS",          "SSS",          "ice_6hourly",      "all", "mean", "none", 2  # sea surface salinity (psu)
+"ice_model", "SSH",          "SSH",          "ice_6hourly",      "all", "mean", "none", 2
+"ice_model", "SST",          "SST",          "ice_6hourly",      "all", "mean", "none", 2
 # -----------------------------------------------------------------------------------------
 
 # Atmosphere, land and aerosols diagnostics files
