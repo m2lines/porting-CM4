@@ -48,6 +48,11 @@
  "ocean_model_z", "so",               "so",              "ocean_5daily", "all", "mean", "none",2
  "ocean_model_z", "uo",               "uo",              "ocean_5daily", "all", "mean", "none",1
  "ocean_model_z", "vo",               "vo",              "ocean_5daily", "all", "mean", "none",1
+# Parameterization terms
+ "ocean_model_z", "ZB2020u",          "ZB2020u",         "ocean_5daily", "all", "mean", "none",2  # ZB2020 momentum tendency (needs USE_ZB2020, 2026 code)
+ "ocean_model_z", "ZB2020v",          "ZB2020v",         "ocean_5daily", "all", "mean", "none",2
+ "ocean_model_z", "uhGM",             "uhGM",            "ocean_5daily", "all", "mean", "none",2  # GM eddy-induced transport (zero unless GM/KHTH on)
+ "ocean_model_z", "vhGM",             "vhGM",            "ocean_5daily", "all", "mean", "none",2
 # State vector in SamudraACE
  "ocean_model",   "tos",              "tos",             "ocean_5daily", "all", "mean", "none",2
 # Might be state vector in newer versions of SamudraACE
