@@ -103,11 +103,12 @@
 
 ####################################  SamudraACE (Ice)  ###################################
 # -----------------------------------------------------------------------------------------
-"ice_model", "EXT", "EXT", "ice_5daily", "all", "mean", "none", 2
-"ice_model", "HI",  "HI",  "ice_5daily", "all", "mean", "none", 2
-"ice_model", "HS",  "HS",  "ice_5daily", "all", "mean", "none", 2
-"ice_model", "UI",  "UI",  "ice_5daily", "all", "mean", "none", 2
-"ice_model", "VI",  "VI",  "ice_5daily", "all", "mean", "none", 2
+"ice_model", "EXT",    "EXT",              "ice_5daily", "all", "mean", "none", 2
+"ice_model", "HI",     "HI",               "ice_5daily", "all", "mean", "none", 2
+"ice_model", "HS",     "HS",               "ice_5daily", "all", "mean", "none", 2
+"ice_model", "UI",     "UI",               "ice_5daily", "all", "mean", "none", 2
+"ice_model", "VI",     "VI",               "ice_5daily", "all", "mean", "none", 2
+"ice_model", "siconc", "sea_ice_fraction", "ice_5daily", "all", "mean", "none", 2
 # -----------------------------------------------------------------------------------------
 
 #####################################  FloeNet (Ice)  #####################################
@@ -118,7 +119,6 @@
 "ice_model", "HS",        "HS",                                "ice_6hourly_snap", "all", "none", "none", 2
 "ice_model", "UI",        "UI",                                "ice_6hourly_snap", "all", "none", "none", 2
 "ice_model", "VI",        "VI",                                "ice_6hourly_snap", "all", "none", "none", 2
-"ice_model", "siconc",    "sea_ice_fraction",                  "ice_5daily",       "all", "none", "none", 2
 "ice_model", "siconc",    "interval_average_sea_ice_fraction", "ice_6hourly",      "all", "mean", "none", 2
 "ice_model", "siconc",    "sea_ice_fraction",                  "ice_6hourly_snap", "all", "none", "none", 2  # ice concentration (nondim)
 "ice_model", "simass",    "simass",                            "ice_6hourly_snap", "all", "none", "none", 2  # ice mass (kgm-2)
