@@ -1,0 +1,405 @@
+# MOM6 and SIS2 ocean and ice diagnostics files
+"ocean_5daily",           5, "days",   1, "days",  "time"
+"ice_5daily",             5, "days",   1, "days",  "time"
+"ocean_static",          -1, "months", 1, "days",  "time"
+"ocean_6hourly",          6, "hours",  1, "days",  "time"
+"ocean_6hourly_snap",     6, "hours",  1, "days",  "time"
+"ice_6hourly",            6, "hours",  1, "days",  "time"
+"ice_6hourly_snap",       6, "hours",  1, "hours", "time"
+
+###############                     OCEAN GRID                          #########################
+# -----------------------------------------------------------------------------------------
+# CMIP6/OMIP Table G1: static information
+ "ocean_model",   "areacello",        "areacello",       "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "deptho",           "deptho",          "ocean_static", "all", "none", "none", 2
+#"ocean_model",   "basin",            "basin",           "ocean_static", "all", "none", "none", 2  # in /archive/gold/datasets/OM4_025/
+ "ocean_model",   "hfgeou",           "hfgeou",          "ocean_static", "all", "none", "none", 2  # for static geothermal heat
+ "ocean_model",   "sftof",            "sftof",           "ocean_static", "all", "none", "none", 2
+# Extra static   geometry data beyond CMIP6/OMIP Table 2.1
+ "ocean_model",   "Coriolis",         "Coriolis",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolon",           "geolon",          "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolat",           "geolat",          "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolon_c",         "geolon_c",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolat_c",         "geolat_c",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolon_u",         "geolon_u",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolat_u",         "geolat_u",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolon_v",         "geolon_v",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "geolat_v",         "geolat_v",        "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "wet",              "wet",             "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "wet_c",            "wet_c",           "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "wet_u",            "wet_u",           "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "wet_v",            "wet_v",           "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dxt",              "dxt",             "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dyt",              "dyt",             "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dxCu",             "dxCu",            "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dyCu",             "dyCu",            "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dxCv",             "dxCv",            "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "dyCv",             "dyCv",            "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "areacello_cu",     "areacello_cu",    "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "areacello_cv",     "areacello_cv",    "ocean_static", "all", "none", "none", 2
+ "ocean_model",   "areacello_bu",     "areacello_bu",    "ocean_static", "all", "none", "none", 2
+# -----------------------------------------------------------------------------------------
+
+###############                     OCEAN STATE                          #########################
+# -----------------------------------------------------------------------------------------
+# State vector of Samudra
+ "ocean_model",   "zos",              "zos",             "ocean_5daily", "all", "mean", "none",1
+ "ocean_model_z", "thetao",           "thetao",          "ocean_5daily", "all", "mean", "none",2
+ "ocean_model_z", "so",               "so",              "ocean_5daily", "all", "mean", "none",2
+ "ocean_model_z", "uo",               "uo",              "ocean_5daily", "all", "mean", "none",1
+ "ocean_model_z", "vo",               "vo",              "ocean_5daily", "all", "mean", "none",1
+# State vector in SamudraACE
+ "ocean_model",   "tos",              "tos",             "ocean_5daily", "all", "mean", "none",2
+# Might be state vector in newer versions of SamudraACE
+ "ocean_model",   "tos",          "tos",              "ocean_6hourly",       "all", "mean", "none",2  # For backwards compatibility with older datasets.
+ "ocean_model",   "tos",          "tos",              "ocean_6hourly_snap",  "all", "none", "none",2  # Surface temperature is a state variable, not a flux, so we output it as a snapshot.
+# Additional data
+ "ocean_model",   "ssu",              "ssu",             "ocean_5daily", "all", "mean", "none",1
+ "ocean_model",   "ssv",              "ssv",             "ocean_5daily", "all", "mean", "none",1
+ "ocean_model_z", "volcello",         "volcello",        "ocean_5daily", "all", "mean", "none",2 # Cell measure for 3d data
+# -----------------------------------------------------------------------------------------
+
+###############                     SURFACE FLUXES                #########################
+# -----------------------------------------------------------------------------------------------------
+# Surface mass fluxes
+ "ocean_model",   "prlq",             "prlq",            "ocean_5daily", "all", "mean", "none",1  # MOM6 has ice melt/form added to prlq
+ "ocean_model",   "prsn",             "prsn",            "ocean_5daily", "all", "mean", "none",1
+ "ocean_model",   "evs",              "evs",             "ocean_5daily", "all", "mean", "none",1
+ "ocean_model",   "wfo",              "wfo",             "ocean_5daily", "all", "mean", "none",1
+# Surface salt fluxes
+ "ocean_model",   "sfdsi",           "sfdsi",            "ocean_5daily", "all", "mean", "none",1
+# Boundary heat fluxes  
+ "ocean_model",   "hfrainds",        "hfrainds",         "ocean_5daily", "all", "mean", "none",1  # heat content of lprec fprec condensate
+ "ocean_model",   "hfevapds",        "hfevapds",         "ocean_5daily", "all", "mean", "none",1  # heat content of mass leaving ocean
+ "ocean_model",   "hfrunoffds",      "hfrunoffds",       "ocean_5daily", "all", "mean", "none",1  # heat content of lrunoff frunoff
+ "ocean_model",   "hfsifrazil",      "hfsifrazil",       "ocean_5daily", "all", "mean", "none",1  # frazil formation
+ "ocean_model",   "rlntds",          "rlntds",           "ocean_5daily", "all", "mean", "none",1  # longwave down
+ "ocean_model",   "hflso",           "hflso",            "ocean_5daily", "all", "mean", "none",1  # latent heat for evap+melt
+ "ocean_model",   "hfsso",           "hfsso",            "ocean_5daily", "all", "mean", "none",1  # sensible from air-sea and ice-sea
+ "ocean_model",   "rsntds",          "rsntds",           "ocean_5daily", "all", "mean", "none",1  # shortwave
+ "ocean_model",   "hfds",            "hfds",             "ocean_5daily", "all", "mean", "none",1  # total heat entering ocean surface
+# Boundary momentum fluxes
+ "ocean_model",   "tauuo",           "tauuo",            "ocean_5daily", "all", "mean", "none",1
+ "ocean_model",   "tauvo",           "tauvo",            "ocean_5daily", "all", "mean", "none",1
+ "ocean_model",   "ustar",           "ustar",            "ocean_5daily", "all", "mean", "none",1
+# -----------------------------------------------------------------------------------------
+
+###############                 ICE (for SamudraACE)             #########################
+# -----------------------------------------------------------------------------------------
+ "ice_model", "EXT",        "EXT",          "ice_5daily", "all", "mean", "none", 2
+ "ice_model", "HI",         "HI",           "ice_5daily", "all", "mean", "none", 2
+ "ice_model", "HS",         "HS",           "ice_5daily", "all", "mean", "none", 2
+ "ice_model", "UI",         "UI",           "ice_5daily", "all", "mean", "none", 2
+ "ice_model", "VI",         "VI",           "ice_5daily", "all", "mean", "none", 2
+# -----------------------------------------------------------------------------------------
+
+###############                 ICE (for FloeNet)             #########################
+# -----------------------------------------------------------------------------------------
+ "ice_model", "EXT",        "EXT",          "ice_6hourly_snap", "all", "none", "none", 2
+ "ice_model", "HI",         "HI",           "ice_6hourly_snap", "all", "none", "none", 2
+ "ice_model", "HS",         "HS",           "ice_6hourly_snap", "all", "none", "none", 2
+ "ice_model", "UI",         "UI",           "ice_6hourly_snap", "all", "none", "none", 2
+ "ice_model", "VI",         "VI",           "ice_6hourly_snap", "all", "none", "none", 2
+ "ice_model", "siconc", "sea_ice_fraction", "ice_5daily", "all", "none", "none", 2
+"ice_model", "siconc", "interval_average_sea_ice_fraction", "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "EVAP",       "EVAP",         "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "EXT",        "EXT",          "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "FA_X",       "FA_X",         "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "FA_Y",       "FA_Y",         "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "LH",         "LH",           "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "LW",         "LW",           "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "RAIN",       "RAIN",         "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "RUNOFF",     "RUNOFF",       "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "calving",    "calving",      "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "RUNOFF_HFLX", "RUNOFF_HFLX", "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "CALVING_HFLX", "CALVING_HFLX", "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "SH",         "SH",           "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "SNOWFL",     "SNOWFL",       "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "SSH",        "SSH",          "ice_6hourly_snap", "all", "none", "none", 2  # Sea surface height is a state variable, not a flux, so we output it as a snapshot.
+"ice_model", "SST",        "SST",          "ice_6hourly_snap", "all", "none", "none", 2  # Surface temperature is a state variable, not a flux, so we output it as a snapshot.
+"ice_model", "SSS",        "SSS",          "ice_6hourly_snap", "all", "none", "none", 2  # Surface salinity is a state variable, not a flux, so we output it as a snapshot.
+"ice_model", "SW",         "SW",           "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "SWDN",       "SWDN",         "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "SSS",         "SSS",         "ice_6hourly",   "all", "mean", "none", 2 #sea surface salinity (psu)
+"ice_model", "SSH",        "SSH",          "ice_6hourly", "all", "mean", "none", 2
+"ice_model", "SST",        "SST",          "ice_6hourly", "all", "mean", "none", 2
+# [ICE PROGNOSTIC VARIABLES]
+"ice_model",   "siconc",      "sea_ice_fraction",      "ice_6hourly_snap",   "all", "none", "none", 2 #ice concentration (nondim)
+"ice_model",   "simass",      "simass",      "ice_6hourly_snap",   "all", "none", "none", 2 #ice mass (kgm-2)
+"ice_model",   "sisnmass",    "sisnmass",    "ice_6hourly_snap",   "all", "none", "none", 2 #snow mass (kgm-2)
+"ice_model",   "TS",          "TS",          "ice_6hourly",        "all", "mean", "none", 2 #ice/snow skin temp (degC); Will would also like an interval-average version of this.
+"ice_model",   "TS",          "TS",          "ice_6hourly_snap",        "all", "none", "none", 2 #ice/snow skin temp (degC); skin temperature is a state variable, not a flux, so we output it as a snapshot.
+"ice_model",   "TSN",         "TSN",         "ice_6hourly_snap",        "all", "none", "none", 2 #snow layer temp (degC); snow layer temperature is a state variable, not a flux, so we output it as a snapshot.
+"ice_model",   "TSN",         "TSN",         "ice_6hourly",        "all", "none", "none", 2 #snow layer temp (degC); Will would also like an interval-average version of this.
+"ice_model",   "T_bulkice",   "T_bulkice",   "ice_6hourly_snap",        "all", "mean", "none", 2 #volume-averaged ice temp (degC); temperature is a state variable not a flux, so we output it as a snapshot.
+"ice_model",   "T_bulkice",   "T_bulkice",   "ice_6hourly",        "all", "mean", "none", 2 #volume-averaged ice temp (degC); Will would also like an interval-average version of this.
+"ice_model",   "T1",          "T1",          "ice_6hourly",        "all", "mean", "none", 2
+"ice_model",   "T2",          "T2",          "ice_6hourly",        "all", "mean", "none", 2
+"ice_model",   "T3",          "T3",          "ice_6hourly",        "all", "mean", "none", 2
+"ice_model",   "T4",          "T4",          "ice_6hourly",        "all", "mean", "none", 2
+"ice_model",   "LSRCi",       "LSRCi",       "ice_6hourly",        "all", "mean", "none", 2 #ice mass total source (kgm-2s-1)
+"ice_model",   "LSNKi",       "LSNKi",       "ice_6hourly",        "all", "mean", "none", 2 #ice mass total sink (kgm-2s-1)
+"ice_model",   "BSNKi",       "BSNKi",       "ice_6hourly",        "all", "mean", "none", 2 #ice mass bot sink (kgm-2s-1)
+"ice_model",   "XPRTi",       "XPRTi",       "ice_6hourly",        "all", "mean", "none", 2 #ice mass transport (kgm-2s-1)
+"ice_model",   "LSRCs",       "LSRCs",       "ice_6hourly",        "all", "mean", "none", 2 #snow mass total source (kgm-2s-1)
+"ice_model",   "LSNKs",       "LSNKs",       "ice_6hourly",        "all", "mean", "none", 2 #snow mass total sink (kgm-2s-1)
+"ice_model",   "BSNKs",       "BSNKs",       "ice_6hourly",        "all", "mean", "none", 2 #snow mass bot sink (kgm-2s-1)
+"ice_model",   "XPRTs",       "XPRTs",       "ice_6hourly",        "all", "mean", "none", 2 #snow mass transport (kgm-2s-1)
+"ice_model",   "LSRCc",       "LSRCc",       "ice_6hourly",        "all", "mean", "none", 2 #ice area total source (s-1)
+"ice_model",   "LSNKc",       "LSNKc",       "ice_6hourly",        "all", "mean", "none", 2 #ice area total sink (s-1)
+"ice_model",   "XPRTc",       "XPRTc",       "ice_6hourly",        "all", "mean", "none", 2 #ice area transport (s-1)
+"ice_model",   "SN2IC",       "SN2IC",       "ice_6hourly",        "all", "mean", "none", 2 #ice source due to snow-to-ice conversion (kgm-2s-1)
+"ice_model",   "TMELT",       "TMELT",       "ice_6hourly",        "all", "mean", "none", 2 #top melting energy flux (Wm-2)
+"ice_model",   "BMELT",       "BMELT",       "ice_6hourly",        "all", "mean", "none", 2 #bottom melt/growth energy flux (Wm-2)
+"ice_model",   "SALTF",       "SALTF",       "ice_6hourly",        "all", "mean", "none", 2 #ice-to-ocean salt flux (kgm-2s-1)
+# -----------------------------------------------------------------------------------------
+
+# Atmosphere, land and aerosols diagnostics files
+"full_state",             6, "hours",  1, "hours", "time"
+"full_state_land",        6, "hours",  1, "hours", "time"
+"full_state_river",       1, "days",   1, "days",  "time"  # We cannot output river diagnostics more frequently than every 24 hours, which is the timestep of the river model.
+"fluxes_2d",              6, "hours",  1, "hours", "time"
+"scalar",                 6, "hours",  1, "hours", "time"
+"tendencies_3d",          6, "hours",  1, "hours", "time"
+"land_static",           -1, "months", 1, "days",  "time"
+"river_static",          -1, "months", 1, "days",  "time"
+"land_static_sg",        -1, "months", 1, "days",  "time"
+"land_month",             1, "months", 1, "days",  "time"
+"atmos_tracer",           1, "months", 1, "days",  "time"
+"atmos_month_aer",        1, "months", 1, "days",  "time"
+ "aerosol_budget_state", 6, "hours", 1, "hours", "time"
+ "aerosol_budget_flux",  6, "hours", 1, "hours", "time"
+
+
+###############                 ACE variables             #########################
+# -----------------------------------------------------------------------------------------
+"land_sg", "cell_area",  "cell_area",  "land_static_sg", "all", "none", "none", 2
+"land",    "area_land",  "land_area",  "land_static", "all", "none", "none", 2
+"land",    "area_lake",  "lake_area",  "land_static", "all", "none", "none", 2
+"land",    "area_soil",  "soil_area",  "land_static", "all", "none", "none", 2
+"land",    "land_frac",  "land_fraction",  "land_static", "all", "none", "none", 2
+"land",    "area_glac",  "glac_area",  "land_static", "all", "none", "none", 2
+"land",    "geolon_t",   "geolon_t",   "land_static", "all", .false., "none", 1
+"land",    "geolat_t",   "geolat_t",   "land_static", "all", .false., "none", 1
+"land",    "dummy_lon",   "dummy_lon",   "land_static", "all", .false., "none", 1
+"land",    "dummy_lat",   "dummy_lat",   "land_static", "all", .false., "none", 1
+"land",    "geolon_t",   "geolon_t",   "full_state_land", "all", .false., "none", 1
+"land",    "geolat_t",   "geolat_t",   "full_state_land", "all", .false., "none", 1
+"land",    "dummy_lon",   "dummy_lon",   "full_state_land", "all", .false., "none", 1
+"land",    "dummy_lat",   "dummy_lat",   "full_state_land", "all", .false., "none", 1
+# Duplicate static fields in the full_state_land files
+"land", "land_frac", "land_fraction", "full_state_land", "all", "none", "none", 2
+"land", "area_glac", "glac_area", "full_state_land", "all", .true., "none", 2
+# atmos_month_aer for convenience
+"radiation", "rrvco2", "carbon_dioxide",                       "scalar", "all", "none", "none", 2
+"radiation", "rrvco2", "interval_average_carbon_dioxide", "scalar", "all", "mean", "none", 2
+"radiation", "vis_extopdep_vlcno_c",        "vis_exopd_vl_c",  "atmos_month_aer", "all", .true.,"none", 2
+"land",     "fco2"                 ,        "fco2",            "land_month",      "all", .true.,"none", 2
+"land",     "qco2_dvmr"            ,        "qco2_dvmr",       "land_month",      "all", .true.,"none", 2
+"vegn",      "qco2_phot", "qco2_phot", "full_state_land", "all", "none", "none", 2
+"land",     "Ctot"                 ,        "Ctot",            "land_month",      "all", .true.,"none", 2
+## 2016/12/19 add in land fields for conservation checking
+"land",     "water_cons"           ,        "water_cons",      "land_month",      "all", .true.,"none", 2
+"land",     "carbon_cons"          ,        "carbon_cons",     "land_month",      "all", .true.,"none", 2
+# 2017/10/06, move to atmos_tracer component, because atmos_scalar does not allow horizontal axis.
+"flux",      "co2_flux_pcair_atm", "co2_flux_pcair_atm",       "atmos_tracer", "all", .true.,  "none", 2  # per Jasmin request to track co2
+"flux",      "o2_flux_pcair_atm",  "o2_flux_pcair_atm",        "atmos_tracer", "all", .true.,  "none", 2  # per Jasmin request to track co2
+###
+# full_state
+"dynamics", "grid_latt", "lat", "full_state", "all", "none", "none", 2
+"dynamics", "grid_lont", "lon", "full_state", "all", "none", "none", 2
+"dynamics", "grid_lat", "latb", "full_state", "all", "none", "none", 2
+"dynamics", "grid_lon", "lonb", "full_state", "all", "none", "none", 2
+"dynamics", "area", "area", "full_state", "all", "none", "none", 2
+"dynamics", "bk", "bk", "full_state", "all", "none", "none", 2
+"dynamics", "pk", "pk", "full_state", "all", "none", "none", 2
+"dynamics", "oro", "land_water_mask", "full_state", "all","none", "none", 2
+"dynamics", "temp", "air_temperature", "full_state", "all", "none", "none", 2
+"dynamics", "sphum", "specific_humidity", "full_state", "all", "none", "none", 2
+"dynamics", "ucomp", "eastward_wind", "full_state", "all", "none", "none", 2
+"dynamics", "vcomp", "northward_wind", "full_state", "all", "none", "none", 2
+"dynamics", "omega", "lagrangian_tendency_of_air_pressure", "full_state", "all", "none", "none", 2
+"dynamics", "liq_wat", "cloud_water_mixing_ratio", "full_state", "all", "none", "none", 2
+"dynamics", "ice_wat", "cloud_ice_mixing_ratio", "full_state", "all", "none", "none", 2
+"flux", "t_surf", "surface_temperature", "full_state", "all", "none", "none", 2
+"flux", "t_ref", "air_temperature_at_two_meters", "full_state", "all", "none", "none", 2
+"flux", "q_ref", "specific_humidity_at_two_meters", "full_state", "all", "none", "none", 2
+"flux", "u_ref", "eastward_wind_at_ten_meters", "full_state", "all", "none", "none", 2
+"flux", "v_ref", "northward_wind_at_ten_meters", "full_state", "all", "none", "none", 2
+"dynamics", "zsurf", "HGTsfc", "full_state", "all", "none", "none", 2
+"dynamics", "ps", "PRESsfc", "full_state", "all", "none", "none", 2
+"dynamics", "slp", "PRMSL", "full_state", "all", "none", "none", 2
+
+"land", "flw", "net_surface_longwave_radiative_flux", "full_state_land", "all", .true., "none", 2
+"land", "lwdn", "downward_longwave_radiative_flux", "full_state_land", "all", .true., "none", 2
+"land", "swdn_dir", "swdn_dir_land", "full_state_land", "all", .true., "none", 2
+"land", "swdn_dif", "swdn_dif_land", "full_state_land", "all", .true., "none", 2
+"land", "swup_dir", "swup_dir_land", "full_state_land", "all", .true., "none", 2
+"land", "swup_dif", "swup_dif_land", "full_state_land", "all", .true., "none", 2
+"land", "evap", "surface_evaporation_rate_land", "full_state_land", "all", .true., "none", 2
+"land", "sens", "SHTFLsfc_land", "full_state_land", "all", .true., "none", 2
+"land", "precip", "PRATEsfc_land", "full_state_land", "all", .true., "none", 2
+"land", "fprec_l", "total_frozen_precipitation_rate_land", "full_state_land", "all", .true., "none", 2
+"land", "Trad", "surface_temperature_land", "full_state_land", "all", .false., "none", 2  # Surface temperature is a state variable, not a flux, so we output it as a snapshot.
+
+"river", "dis_liq", "liquid_discharge_to_ocean", "full_state_river", "all", .true., "none", 2
+"river", "dis_ice", "ice_discharge_to_ocean", "full_state_river", "all", .true., "none", 2
+"river", "dis_heat", "heat_discharge_to_ocean", "full_state_river", "all", .true., "none", 2
+"river",   "area_land",  "land_area",  "river_static", "all", .false., "none", 2
+"river",   "cell_area",  "areacellr",  "river_static", "all", .false., "none", 2
+# These are some additional smaller-scale terms in the surface energy budget
+"land", "hevap", "total_vapor_sensible_heat_flux", "full_state_land", "all", .true., "none", 2
+"land", "hprec", "total_precipitation_heat_flux", "full_state_land", "all", .true., "none", 2
+# Prognostic state of land model (instantaneous)
+"land", "HS", "total_land_column_energy_without_rivers", "full_state_land", "all", "none", "none", 2
+"cmor_land", "mrso", "column_soil_moisture", "full_state_land", "all", "none", "none", 2
+"cmor_land", "mrsol", "total_moisture_content_of_soil_layer", "full_state_land", "all", "none", "none", 2
+"cmor_land", "snw", "surface_snow_amount", "full_state_land", "all", "none", "none", 2
+"cmor_land", "snd", "snow_depth", "full_state_land", "all", "none", "none", 2
+"cmor_land", "snc", "surface_snow_area_fraction", "full_state_land", "all", "none", "none", 2
+
+"lake", "lake_T", "temperature_of_lake_layer", "full_state_land", "all", "none", "none", 2
+"lake", "lake_liq", "density_of_liquid_water_in_lake_layer", "full_state_land", "all", "none", "none", 2
+"lake", "lake_ice", "density_of_ice_water_in_lake_layer", "full_state_land", "all", "none", "none", 2
+"glacier", "glac_T", "temperature_of_glacier_layer", "full_state_land", "all", "none", "none", 2
+#"glacier", "glac_liq", "density_of_liquid_water_in_glacier_layer", "full_state_land", "all", "none", "none", 2
+#"glacier", "glac_ice", "density_of_ice_water_in_glacier_layer", "full_state_land", "all", "none", "none", 2
+"soil", "soil_T", "temperature_of_soil_layer", "full_state_land", "all", "none", "none", 2
+"soil", "soil_liq", "density_of_liquid_water_in_soil_layer", "full_state_land", "all", "none", "none", 2
+"soil", "soil_ice", "density_of_ice_water_in_soil_layer", "full_state_land", "all", "none", "none", 2
+
+# fluxes_2d - I do not think we care about the ground heat flux anymore, but
+# we will continue outputting it for the time being.
+"dynamics", "grid_latt", "lat", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "grid_lont", "lon", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "grid_lat", "latb", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "grid_lon", "lonb", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "area", "area", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "bk", "bk", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "pk", "pk", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "oro", "land_water_mask", "fluxes_2d", "all", "none", "none", 2
+"radiation", "swdn_sfc", "DSWRFsfc", "fluxes_2d", "all", .true., "none", 2
+"radiation", "lwdn_sfc", "DLWRFsfc", "fluxes_2d", "all", .true., "none", 2
+"radiation", "swup_sfc", "USWRFsfc", "fluxes_2d", "all", .true., "none", 2
+"radiation", "lwup_sfc", "ULWRFsfc", "fluxes_2d", "all", .true., "none", 2
+"radiation", "swdn_toa", "DSWRFtoa", "fluxes_2d", "all", .true., "none", 2
+"radiation", "swup_toa", "USWRFtoa", "fluxes_2d", "all", .true., "none", 2
+"radiation", "olr", "ULWRFtoa", "fluxes_2d", "all", .true., "none", 2
+"radiation", "qo3", "ozone_mixing_ratio", "full_state", "all", "none", "none", 2
+"flux", "evap", "surface_evaporation_rate", "fluxes_2d", "all", .true., "none", 2
+"flux", "shflx", "SHTFLsfc", "fluxes_2d", "all", .true., "none", 2
+"land", "grnd_flux", "GHTFLsfc", "full_state_land", "all", .true., "none", 2
+"land", "Tgrnd", "Tgrnd", "full_state_land", "all", .false., "none", 2
+"land", "T_snow_subs", "T_snow_subs", "full_state_land", "all", .false., "none", 2
+"land", "melt", "melt", "full_state_land", "all", .true., "none", 2
+"land", "fevaps", "fevaps", "full_state_land", "all", .true., "none", 2
+"land", "runf", "runf", "full_state_land", "all", .true., "none", 2 
+"flux", "tau_x", "eastward_surface_wind_stress", "fluxes_2d", "all", .true., "none", 2
+"flux", "tau_y", "northward_surface_wind_stress", "fluxes_2d", "all", .true., "none", 2
+"moist", "precip", "PRATEsfc", "fluxes_2d", "all", .true., "none", 2
+"moist", "snow_tot", "total_frozen_precipitation_rate", "fluxes_2d", "all", .true., "none", 2
+"dynamics", "tq", "precipitable_water_path", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "lw", "liquid_water_path", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "iw", "ice_water_path", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "te", "total_energy", "fluxes_2d", "all", "none", "none", 2
+# Include additional ACE2 diagnostic fields
+"dynamics", "z500", "h500", "full_state", "all", "none", "none", 2
+"dynamics", "t850", "TMP850", "full_state", "all", "none", "none", 2
+# tendencies_3d
+"phys", "tdt_phys", "air_temperature_tendency_due_to_physics", "tendencies_3d", "all", .true., "none", 2
+"phys", "sphum_phys", "specific_humidity_tendency_due_to_physics", "tendencies_3d", "all", .true., "none", 2
+
+  # ---------------------------------------------------------------------------
+  # State: instantaneous column loads (kg m-2)
+  # ---------------------------------------------------------------------------
+  "tracers", "simpleSO2_col_kg_m2", "simpleSO2_col_kg_m2", "aerosol_budget_state", "all", .false., "none", 2
+  "tracers", "simpleSO4_col_kg_m2", "simpleSO4_col_kg_m2", "aerosol_budget_state", "all", .false., "none", 2
+  "tracers", "fam_bc_col_kg_m2",    "fam_bc_col_kg_m2",    "aerosol_budget_state", "all", .false., "none", 2
+  "tracers", "fam_poa_col_kg_m2",   "fam_poa_col_kg_m2",   "aerosol_budget_state", "all", .false., "none", 2
+
+  # ---------------------------------------------------------------------------
+  # Fluxes: time means (kg m-2 s-1 unless noted)
+  # ---------------------------------------------------------------------------
+  # Emissions: prescribed
+  "tracers", "emibc",        "emibc",        "aerosol_budget_flux", "all", .true., "none", 2
+  "tracers", "emipoa",       "emipoa",       "aerosol_budget_flux", "all", .true., "none", 2
+  "tracers", "emiso2",       "emiso2",       "aerosol_budget_flux", "all", .true., "none", 2
+  "tracers", "emiso4",       "emiso4",       "aerosol_budget_flux", "all", .true., "none", 2
+
+  # Chemistry: 3D, per-layer kg S m-2 s-1; sum over levels offline
+  "tracers", "simpleSO2_chem", "simpleSO2_chem", "aerosol_budget_flux", "all", .true., "none", 2
+  "tracers", "simpleSO4_chem", "simpleSO4_chem", "aerosol_budget_flux", "all", .true., "none", 2
+
+  # Dry deposition
+  "tracers", "dryso2", "dryso2", "aerosol_budget_flux", "all", .true., "none", 2
+  "tracers", "dryso4", "dryso4", "aerosol_budget_flux", "all", .true., "none", 2
+  "tracers", "drybc",  "drybc",  "aerosol_budget_flux", "all", .true., "none", 2
+  "tracers", "drypoa", "drypoa", "aerosol_budget_flux", "all", .true., "none", 2
+
+  # Wet deposition
+  "moist", "wetso2", "wetso2", "aerosol_budget_flux", "all", .true., "none", 2
+  "moist", "wetso4", "wetso4", "aerosol_budget_flux", "all", .true., "none", 2
+  "moist", "wetbc",  "wetbc",  "aerosol_budget_flux", "all", .true., "none", 2
+  "moist", "wetpoa", "wetpoa", "aerosol_budget_flux", "all", .true., "none", 2
+  "radiation", "rrvch4", "methane", "scalar", "all", "none", "none", 2
+  "radiation", "rrvch4", "interval_average_methane", "scalar", "all", "mean", "none", 2
+
+  "radiation", "rrvn2o", "nitrous_oxide", "scalar", "all", "none", "none", 2
+  "radiation", "rrvn2o", "interval_average_nitrous_oxide", "scalar", "all", "mean", "none", 2
+
+  "radiation", "rrvf11", "cfc_11", "scalar", "all", "none", "none", 2
+  "radiation", "rrvf11", "interval_average_cfc_11", "scalar", "all", "mean", "none", 2
+
+  "radiation", "rrvf12", "cfc_12", "scalar", "all", "none", "none", 2
+  "radiation", "rrvf12", "interval_average_cfc_12", "scalar", "all", "mean", "none", 2
+
+  "radiation", "rrvf113", "cfc_113", "scalar", "all", "none", "none", 2
+  "radiation", "rrvf113", "interval_average_cfc_113", "scalar", "all", "mean", "none", 2
+
+  "radiation", "rrvf22", "hcfc_22", "scalar", "all", "none", "none", 2
+  "radiation", "rrvf22", "interval_average_hcfc_22", "scalar", "all", "mean", "none", 2
+# -----------------------------------------------------------------------------------------
+
+# Ocean monthly/annual diagnostics for emulators
+"ocean_scalar_month",     1, "months", 1, "days", "time"
+"ocean_scalar_annual",   12, "months", 1, "days", "time"
+
+###############                 Ocean monthly/annual diagnostics for emulators             #########################
+# -----------------------------------------------------------------------------------------
+"ocean_model",   "masso",        "masso",            "ocean_scalar_month",  "all", "mean", "none",1  # global sum masscello
+"ocean_model",   "masso",        "masso",            "ocean_scalar_annual", "all", "mean", "none",1  # global sum masscello
+"ocean_model",   "volo",         "volo",             "ocean_scalar_month",  "all", "mean", "none",1  # global sum thkcello
+"ocean_model",   "volo",         "volo",             "ocean_scalar_annual", "all", "mean", "none",1  # global sum thkcello
+"ocean_model",   "thetaoga",     "thetaoga",         "ocean_scalar_month",  "all", "mean", "none",1  # global mean theta
+"ocean_model",   "thetaoga",     "thetaoga",         "ocean_scalar_annual", "all", "mean", "none",1  # global mean theta
+"ocean_model",   "tosga",        "tosga",            "ocean_scalar_annual", "all", "mean", "none",1
+"ocean_model",   "tosga",        "tosga",            "ocean_scalar_month",  "all", "mean", "none",1
+"ocean_model",   "soga",         "soga",             "ocean_scalar_annual", "all", "mean", "none",1
+"ocean_model",   "soga",         "soga",             "ocean_scalar_month",  "all", "mean", "none",1
+"ocean_model",   "sosga",        "sosga",            "ocean_scalar_annual", "all", "mean", "none",1
+ "ocean_model",   "sosga",        "sosga",            "ocean_scalar_month",  "all", "mean", "none",1
+ # Monthly time series
+ "ocean_model", "ave_wfo",             "ave_wfo",            "ocean_scalar_month",  "all", "mean",  "none",1  # global mean prcme
+ "ocean_model", "ave_evs",             "ave_evs",            "ocean_scalar_month",  "all", "mean",  "none",1  # global mean evaporation
+ "ocean_model", "ave_hfsso",           "ave_hfsso",          "ocean_scalar_month",  "all", "mean",  "none",1  # global mean sensible heat
+ "ocean_model", "ave_rsntds",          "ave_rsntds",         "ocean_scalar_month",  "all", "mean",  "none",1  # global mean SW
+ "ocean_model", "ave_rlntds",          "ave_rlntds",         "ocean_scalar_month",  "all", "mean",  "none",1  # global mean LW
+ "ocean_model", "ave_hflso",           "ave_hflso",          "ocean_scalar_month",  "all", "mean",  "none",1  # global mean latent
+ "ocean_model", "ave_hfds",            "ave_hfds",           "ocean_scalar_month",  "all", "mean",  "none",1  # global mean net heat surf
+ "ocean_model", "net_heat_coupler_ga", "net_heat_coupler_ga","ocean_scalar_month",  "all", "mean",  "none",1  # global mean net heat coupl
+ "ocean_model", "LwLatSens_ga",        "LwLatSens_ga",       "ocean_scalar_month",  "all", "mean",  "none",1  # global mean LW+lat+sens
+ "ocean_model", "ssh_ga",              "ssh_ga",             "ocean_scalar_month",  "all", "mean",  "none",1  # global mean ssh
+ "ocean_model", "precip_ga",           "precip_ga",          "ocean_scalar_month",  "all", "mean",  "none",1  # global mean precip
+# Annual time series
+ "ocean_model", "ave_wfo",             "ave_wfo",             "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean prcme
+ "ocean_model", "ave_evs",             "ave_evs",             "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean evaporation
+ "ocean_model", "ave_hfsso",           "ave_hfsso",           "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean sensible heat
+ "ocean_model", "ave_rsntds",          "ave_rsntds",          "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean SW
+ "ocean_model", "ave_rlntds",          "ave_rlntds",          "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean LW
+ "ocean_model", "ave_hflso",           "ave_hflso",           "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean latent
+ "ocean_model", "ave_hfds",            "ave_hfds",            "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean net heat surface
+ "ocean_model", "net_heat_coupler_ga", "net_heat_coupler_ga", "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean net heat coupler
+ "ocean_model", "LwLatSens_ga",        "LwLatSens_ga",        "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean LW + latent + sensible
+ "ocean_model", "ssh_ga",              "ssh_ga",              "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean ssh
+ "ocean_model", "precip_ga",           "precip_ga",           "ocean_scalar_annual",  "all", "mean",  "none",1  # global mean precip
+ # -----------------------------------------------------------------------------------------
