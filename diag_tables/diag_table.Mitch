@@ -188,12 +188,12 @@
 "land",    "area_glac",  "glac_area",  "land_static", "all", "none", "none", 2
 "land",    "geolon_t",   "geolon_t",   "land_static", "all", .false., "none", 1
 "land",    "geolat_t",   "geolat_t",   "land_static", "all", .false., "none", 1
-"land",    "dummy_lon",   "dummy_lon",   "land_static", "all", .false., "none", 1
-"land",    "dummy_lat",   "dummy_lat",   "land_static", "all", .false., "none", 1
+"land",    "grid_xt",   "grid_xt",   "land_static", "all", .false., "none", 1
+"land",    "grid_yt",   "grid_yt",   "land_static", "all", .false., "none", 1
 "land",    "geolon_t",   "geolon_t",   "full_state_land", "all", .false., "none", 1
 "land",    "geolat_t",   "geolat_t",   "full_state_land", "all", .false., "none", 1
-"land",    "dummy_lon",   "dummy_lon",   "full_state_land", "all", .false., "none", 1
-"land",    "dummy_lat",   "dummy_lat",   "full_state_land", "all", .false., "none", 1
+"land",    "grid_xt",   "grid_xt",   "full_state_land", "all", .false., "none", 1
+"land",    "grid_yt",   "grid_yt",   "full_state_land", "all", .false., "none", 1
 # Duplicate static fields in the full_state_land files
 "land", "land_frac", "land_fraction", "full_state_land", "all", "none", "none", 2
 "land", "area_glac", "glac_area", "full_state_land", "all", .true., "none", 2
