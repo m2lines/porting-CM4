@@ -68,9 +68,11 @@
 "ocean_model", "tos", "tos", "ocean_6hourly_snap", "all", "none", "none", 2  # Surface temperature is a state variable, not a flux, so we output it as a snapshot.
 
 # Additional data
-"ocean_model",   "ssu",      "ssu",      "ocean_5daily", "all", "mean", "none", 1
-"ocean_model",   "ssv",      "ssv",      "ocean_5daily", "all", "mean", "none", 1
-"ocean_model_z", "volcello", "volcello", "ocean_5daily", "all", "mean", "none", 2  # Cell measure for 3d data
+"ocean_model",   "ssu",       "ssu",       "ocean_5daily", "all", "mean", "none", 1
+"ocean_model",   "ssv",       "ssv",       "ocean_5daily", "all", "mean", "none", 1
+"ocean_model_z", "volcello",  "volcello",  "ocean_5daily", "all", "mean", "none", 2  # Cell measure for 3d data
+"ocean_model_z", "rhoinsitu", "rhoinsitu", "ocean_5daily", "all", "mean", "none", 1
+"ocean_model",   "mlotst",    "mlotst",    "ocean_5daily", "all", "mean", "none", 1
 
 # -----------------------------------------------------------------------------------------
 # Surface fluxes
