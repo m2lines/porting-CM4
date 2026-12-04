@@ -10,12 +10,15 @@
 #######################################  OCEAN GRID  ######################################
 # -----------------------------------------------------------------------------------------
 # CMIP6/OMIP Table G1: static information
+# -----------------------------------------------------------------------------------------
 "ocean_model", "areacello", "areacello", "ocean_static", "all", "none", "none", 2
 "ocean_model", "deptho",    "deptho",    "ocean_static", "all", "none", "none", 2
 "ocean_model", "hfgeou",    "hfgeou",    "ocean_static", "all", "none", "none", 2  # for static geothermal heat
 "ocean_model", "sftof",     "sftof",     "ocean_static", "all", "none", "none", 2
 
+# -----------------------------------------------------------------------------------------
 # Extra static geometry data beyond CMIP6/OMIP Table 2.1
+# -----------------------------------------------------------------------------------------
 "ocean_model", "Coriolis",     "Coriolis",     "ocean_static", "all", "none", "none", 2
 "ocean_model", "geolon",       "geolon",       "ocean_static", "all", "none", "none", 2
 "ocean_model", "geolat",       "geolat",       "ocean_static", "all", "none", "none", 2
@@ -40,7 +43,9 @@
 "ocean_model", "areacello_bu", "areacello_bu", "ocean_static", "all", "none", "none", 2
 # -----------------------------------------------------------------------------------------
 
-######################################  OCEAN STATE  ######################################
+####################################  Samudra (Ocean)  ####################################
+# -----------------------------------------------------------------------------------------
+# Ocean state
 # -----------------------------------------------------------------------------------------
 # State vector of Samudra
 "ocean_model",   "zos",    "zos",    "ocean_5daily", "all", "mean", "none", 1
@@ -66,9 +71,9 @@
 "ocean_model",   "ssu",      "ssu",      "ocean_5daily", "all", "mean", "none", 1
 "ocean_model",   "ssv",      "ssv",      "ocean_5daily", "all", "mean", "none", 1
 "ocean_model_z", "volcello", "volcello", "ocean_5daily", "all", "mean", "none", 2  # Cell measure for 3d data
-# -----------------------------------------------------------------------------------------
 
-#####################################  SURFACE FLUXES  ####################################
+# -----------------------------------------------------------------------------------------
+# Surface fluxes
 # -----------------------------------------------------------------------------------------
 # Surface mass fluxes
 "ocean_model", "prlq", "prlq", "ocean_5daily", "all", "mean", "none", 1  # MOM6 has ice melt/form added to prlq
@@ -96,7 +101,7 @@
 "ocean_model", "ustar", "ustar", "ocean_5daily", "all", "mean", "none", 1
 # -----------------------------------------------------------------------------------------
 
-##################################  ICE (for SamudraACE)  #################################
+####################################  SamudraACE (Ice)  ###################################
 # -----------------------------------------------------------------------------------------
 "ice_model", "EXT", "EXT", "ice_5daily", "all", "mean", "none", 2
 "ice_model", "HI",  "HI",  "ice_5daily", "all", "mean", "none", 2
@@ -105,9 +110,10 @@
 "ice_model", "VI",  "VI",  "ice_5daily", "all", "mean", "none", 2
 # -----------------------------------------------------------------------------------------
 
-###################################  ICE (for FloeNet)  ###################################
+#####################################  FloeNet (Ice)  #####################################
 # -----------------------------------------------------------------------------------------
 # Prognostic variables (ice state)
+# -----------------------------------------------------------------------------------------
 "ice_model", "HI",        "HI",                                "ice_6hourly_snap", "all", "none", "none", 2
 "ice_model", "HS",        "HS",                                "ice_6hourly_snap", "all", "none", "none", 2
 "ice_model", "UI",        "UI",                                "ice_6hourly_snap", "all", "none", "none", 2
@@ -128,7 +134,9 @@
 "ice_model", "T3",        "T3",                                "ice_6hourly",      "all", "mean", "none", 2
 "ice_model", "T4",        "T4",                                "ice_6hourly",      "all", "mean", "none", 2
 
+# -----------------------------------------------------------------------------------------
 # Diagnostic variables (budget terms, melt and salt fluxes, extent)
+# -----------------------------------------------------------------------------------------
 "ice_model", "EXT",   "EXT",   "ice_6hourly_snap", "all", "none", "none", 2
 "ice_model", "EXT",   "EXT",   "ice_6hourly",      "all", "mean", "none", 2
 "ice_model", "LSRCi", "LSRCi", "ice_6hourly",      "all", "mean", "none", 2  # ice mass total source (kgm-2s-1)
@@ -147,7 +155,9 @@
 "ice_model", "BMELT", "BMELT", "ice_6hourly",      "all", "mean", "none", 2  # bottom melt/growth energy flux (Wm-2)
 "ice_model", "SALTF", "SALTF", "ice_6hourly",      "all", "mean", "none", 2  # ice-to-ocean salt flux (kgm-2s-1)
 
+# -----------------------------------------------------------------------------------------
 # Forcing: atmospheric fluxes and ocean surface state seen by the ice
+# -----------------------------------------------------------------------------------------
 "ice_model", "EVAP",         "EVAP",         "ice_6hourly",      "all", "mean", "none", 2
 "ice_model", "FA_X",         "FA_X",         "ice_6hourly",      "all", "mean", "none", 2
 "ice_model", "FA_Y",         "FA_Y",         "ice_6hourly",      "all", "mean", "none", 2
@@ -186,7 +196,7 @@
 "aerosol_budget_state",  6, "hours",  1, "hours", "time"
 "aerosol_budget_flux",   6, "hours",  1, "hours", "time"
 
-#####################################  ACE variables  #####################################
+##################  ACE (Atmosphere, land, radiation, aerosols, rivers)  ##################
 # -----------------------------------------------------------------------------------------
 "land_sg", "cell_area", "cell_area",     "land_static_sg",  "all", "none",  "none", 2
 "land",    "area_land", "land_area",     "land_static",     "all", "none",  "none", 2
@@ -222,6 +232,7 @@
 
 # -----------------------------------------------------------------------------------------
 # full_state
+# -----------------------------------------------------------------------------------------
 "dynamics", "grid_latt", "lat",                                 "full_state", "all", "none", "none", 2
 "dynamics", "grid_lont", "lon",                                 "full_state", "all", "none", "none", 2
 "dynamics", "grid_lat",  "latb",                                "full_state", "all", "none", "none", 2
@@ -284,8 +295,10 @@
 "soil",    "soil_liq", "density_of_liquid_water_in_soil_layer", "full_state_land", "all", "none", "none", 2
 "soil",    "soil_ice", "density_of_ice_water_in_soil_layer",    "full_state_land", "all", "none", "none", 2
 
+# -----------------------------------------------------------------------------------------
 # fluxes_2d - I do not think we care about the ground heat flux anymore, but
 # we will continue outputting it for the time being.
+# -----------------------------------------------------------------------------------------
 "dynamics",  "grid_latt",   "lat",                             "fluxes_2d",       "all", "none",  "none", 2
 "dynamics",  "grid_lont",   "lon",                             "fluxes_2d",       "all", "none",  "none", 2
 "dynamics",  "grid_lat",    "latb",                            "fluxes_2d",       "all", "none",  "none", 2
@@ -323,7 +336,9 @@
 "dynamics", "z500", "h500",   "full_state", "all", "none", "none", 2
 "dynamics", "t850", "TMP850", "full_state", "all", "none", "none", 2
 
+# -----------------------------------------------------------------------------------------
 # tendencies_3d
+# -----------------------------------------------------------------------------------------
 "phys", "tdt_phys",   "air_temperature_tendency_due_to_physics",   "tendencies_3d", "all", .true., "none", 2
 "phys", "sphum_phys", "specific_humidity_tendency_due_to_physics", "tendencies_3d", "all", .true., "none", 2
 
@@ -397,7 +412,9 @@
 "ocean_model", "sosga",    "sosga",    "ocean_scalar_annual", "all", "mean", "none", 1
 "ocean_model", "sosga",    "sosga",    "ocean_scalar_month",  "all", "mean", "none", 1
 
+# -----------------------------------------------------------------------------------------
 # Monthly time series
+# -----------------------------------------------------------------------------------------
 "ocean_model", "ave_wfo",             "ave_wfo",             "ocean_scalar_month", "all", "mean", "none", 1  # global mean prcme
 "ocean_model", "ave_evs",             "ave_evs",             "ocean_scalar_month", "all", "mean", "none", 1  # global mean evaporation
 "ocean_model", "ave_hfsso",           "ave_hfsso",           "ocean_scalar_month", "all", "mean", "none", 1  # global mean sensible heat
@@ -410,7 +427,9 @@
 "ocean_model", "ssh_ga",              "ssh_ga",              "ocean_scalar_month", "all", "mean", "none", 1  # global mean ssh
 "ocean_model", "precip_ga",           "precip_ga",           "ocean_scalar_month", "all", "mean", "none", 1  # global mean precip
 
+# -----------------------------------------------------------------------------------------
 # Annual time series
+# -----------------------------------------------------------------------------------------
 "ocean_model", "ave_wfo",             "ave_wfo",             "ocean_scalar_annual", "all", "mean", "none", 1  # global mean prcme
 "ocean_model", "ave_evs",             "ave_evs",             "ocean_scalar_annual", "all", "mean", "none", 1  # global mean evaporation
 "ocean_model", "ave_hfsso",           "ave_hfsso",           "ocean_scalar_annual", "all", "mean", "none", 1  # global mean sensible heat
