@@ -70,6 +70,7 @@
 # Additional data
 "ocean_model",   "ssu",       "ssu",       "ocean_5daily", "all", "mean", "none", 1
 "ocean_model",   "ssv",       "ssv",       "ocean_5daily", "all", "mean", "none", 1
+"ocean_model",   "SSH",       "SSH",       "ocean_5daily", "all", "mean", "none", 1
 "ocean_model_z", "volcello",  "volcello",  "ocean_5daily", "all", "mean", "none", 2  # Cell measure for 3d data
 "ocean_model_z", "rhoinsitu", "rhoinsitu", "ocean_5daily", "all", "mean", "none", 1
 "ocean_model",   "mlotst",    "mlotst",    "ocean_5daily", "all", "mean", "none", 1
@@ -78,10 +79,11 @@
 # Surface fluxes
 # -----------------------------------------------------------------------------------------
 # Surface mass fluxes
-"ocean_model", "prlq", "prlq", "ocean_5daily", "all", "mean", "none", 1  # MOM6 has ice melt/form added to prlq
-"ocean_model", "prsn", "prsn", "ocean_5daily", "all", "mean", "none", 1
-"ocean_model", "evs",  "evs",  "ocean_5daily", "all", "mean", "none", 1
-"ocean_model", "wfo",  "wfo",  "ocean_5daily", "all", "mean", "none", 1
+"ocean_model", "prlq",    "prlq",    "ocean_5daily", "all", "mean", "none", 1  # MOM6 has ice melt/form added to prlq
+"ocean_model", "prsn",    "prsn",    "ocean_5daily", "all", "mean", "none", 1
+"ocean_model", "evs",     "evs",     "ocean_5daily", "all", "mean", "none", 1
+"ocean_model", "wfo",     "wfo",     "ocean_5daily", "all", "mean", "none", 1
+"ocean_model", "frunoff", "frunoff", "ocean_5daily", "all", "mean", "none", 1
 
 # Surface salt fluxes
 "ocean_model", "sfdsi", "sfdsi", "ocean_5daily", "all", "mean", "none", 1
@@ -96,6 +98,8 @@
 "ocean_model", "hfsso",      "hfsso",      "ocean_5daily", "all", "mean", "none", 1  # sensible from air-sea and ice-sea
 "ocean_model", "rsntds",     "rsntds",     "ocean_5daily", "all", "mean", "none", 1  # shortwave
 "ocean_model", "hfds",       "hfds",       "ocean_5daily", "all", "mean", "none", 1  # total heat entering ocean surface
+
+"ocean_model", "hfds",       "hfds",       "ocean_6hourly", "all", "mean", "none", 1  # total heat entering ocean surface
 
 # Boundary momentum fluxes
 "ocean_model", "tauuo", "tauuo", "ocean_5daily", "all", "mean", "none", 1
