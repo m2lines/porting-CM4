@@ -204,12 +204,32 @@
 
 ##################  ACE (Atmosphere, land, radiation, aerosols, rivers)  ##################
 # -----------------------------------------------------------------------------------------
-"land_sg", "cell_area", "cell_area",     "land_static_sg",  "all", "none",  "none", 2
-"land",    "area_land", "land_area",     "land_static",     "all", "none",  "none", 2
-"land",    "area_lake", "lake_area",     "land_static",     "all", "none",  "none", 2
-"land",    "area_soil", "soil_area",     "land_static",     "all", "none",  "none", 2
+# Grid and static fields
+# -----------------------------------------------------------------------------------------
+"dynamics", "grid_latt", "lat",             "full_state", "all", "none", "none", 2
+"dynamics", "grid_lont", "lon",             "full_state", "all", "none", "none", 2
+"dynamics", "grid_lat",  "latb",            "full_state", "all", "none", "none", 2
+"dynamics", "grid_lon",  "lonb",            "full_state", "all", "none", "none", 2
+"dynamics", "area",      "area",            "full_state", "all", "none", "none", 2
+"dynamics", "bk",        "bk",              "full_state", "all", "none", "none", 2
+"dynamics", "pk",        "pk",              "full_state", "all", "none", "none", 2
+"dynamics", "oro",       "land_water_mask", "full_state", "all", "none", "none", 2
+
+"dynamics", "grid_latt", "lat",             "fluxes_2d", "all", "none", "none", 2
+"dynamics", "grid_lont", "lon",             "fluxes_2d", "all", "none", "none", 2
+"dynamics", "grid_lat",  "latb",            "fluxes_2d", "all", "none", "none", 2
+"dynamics", "grid_lon",  "lonb",            "fluxes_2d", "all", "none", "none", 2
+"dynamics", "area",      "area",            "fluxes_2d", "all", "none", "none", 2
+"dynamics", "bk",        "bk",              "fluxes_2d", "all", "none", "none", 2
+"dynamics", "pk",        "pk",              "fluxes_2d", "all", "none", "none", 2
+"dynamics", "oro",       "land_water_mask", "fluxes_2d", "all", "none", "none", 2
+
 "land",    "land_frac", "land_fraction", "land_static",     "all", "none",  "none", 2
+"land",    "area_land", "land_area",     "land_static",     "all", "none",  "none", 2
+"land",    "area_soil", "soil_area",     "land_static",     "all", "none",  "none", 2
+"land",    "area_lake", "lake_area",     "land_static",     "all", "none",  "none", 2
 "land",    "area_glac", "glac_area",     "land_static",     "all", "none",  "none", 2
+"land_sg", "cell_area", "cell_area",     "land_static_sg",  "all", "none",  "none", 2
 "land",    "geolon_t",  "geolon_t",      "land_static",     "all", .false., "none", 1
 "land",    "geolat_t",  "geolat_t",      "land_static",     "all", .false., "none", 1
 "land",    "geolon_t",  "geolon_t",      "full_state_land", "all", .false., "none", 1
@@ -219,146 +239,150 @@
 "land", "land_frac", "land_fraction", "full_state_land", "all", "none", "none", 2
 "land", "area_glac", "glac_area",     "full_state_land", "all", .true., "none", 2
 
-# atmos_month_aer for convenience
-"radiation", "rrvco2",               "carbon_dioxide",                  "scalar",          "all", "none", "none", 2
-"radiation", "rrvco2",               "interval_average_carbon_dioxide", "scalar",          "all", "mean", "none", 2
-"radiation", "vis_extopdep_vlcno_c", "vis_exopd_vl_c",                  "atmos_month_aer", "all", .true., "none", 2
-"land",      "fco2",                 "fco2",                            "land_month",      "all", .true., "none", 2
-"land",      "qco2_dvmr",            "qco2_dvmr",                       "land_month",      "all", .true., "none", 2
-"vegn",      "qco2_phot",            "qco2_phot",                       "full_state_land", "all", "none", "none", 2
-"land",      "Ctot",                 "Ctot",                            "land_month",      "all", .true., "none", 2
-
-# 2016/12/19 add in land fields for conservation checking
-"land", "water_cons",  "water_cons",  "land_month", "all", .true., "none", 2
-"land", "carbon_cons", "carbon_cons", "land_month", "all", .true., "none", 2
-
-# 2017/10/06, move to atmos_tracer component, because atmos_scalar does not allow horizontal axis.
-"flux", "co2_flux_pcair_atm", "co2_flux_pcair_atm", "atmos_tracer", "all", .true., "none", 2  # per Jasmin request to track co2
-"flux", "o2_flux_pcair_atm",  "o2_flux_pcair_atm",  "atmos_tracer", "all", .true., "none", 2  # per Jasmin request to track co2
+"river", "area_land", "land_area", "river_static", "all", .false., "none", 2
+"river", "cell_area", "areacellr", "river_static", "all", .false., "none", 2
 
 # -----------------------------------------------------------------------------------------
-# full_state
+# State: atmosphere
 # -----------------------------------------------------------------------------------------
-"dynamics", "grid_latt", "lat",                                 "full_state", "all", "none", "none", 2
-"dynamics", "grid_lont", "lon",                                 "full_state", "all", "none", "none", 2
-"dynamics", "grid_lat",  "latb",                                "full_state", "all", "none", "none", 2
-"dynamics", "grid_lon",  "lonb",                                "full_state", "all", "none", "none", 2
-"dynamics", "area",      "area",                                "full_state", "all", "none", "none", 2
-"dynamics", "bk",        "bk",                                  "full_state", "all", "none", "none", 2
-"dynamics", "pk",        "pk",                                  "full_state", "all", "none", "none", 2
-"dynamics", "oro",       "land_water_mask",                     "full_state", "all", "none", "none", 2
-"dynamics", "temp",      "air_temperature",                     "full_state", "all", "none", "none", 2
-"dynamics", "sphum",     "specific_humidity",                   "full_state", "all", "none", "none", 2
-"dynamics", "ucomp",     "eastward_wind",                       "full_state", "all", "none", "none", 2
-"dynamics", "vcomp",     "northward_wind",                      "full_state", "all", "none", "none", 2
-"dynamics", "omega",     "lagrangian_tendency_of_air_pressure", "full_state", "all", "none", "none", 2
-"dynamics", "liq_wat",   "cloud_water_mixing_ratio",            "full_state", "all", "none", "none", 2
-"dynamics", "ice_wat",   "cloud_ice_mixing_ratio",              "full_state", "all", "none", "none", 2
-"flux",     "t_surf",    "surface_temperature",                 "full_state", "all", "none", "none", 2
-"flux",     "t_ref",     "air_temperature_at_two_meters",       "full_state", "all", "none", "none", 2
-"flux",     "q_ref",     "specific_humidity_at_two_meters",     "full_state", "all", "none", "none", 2
-"flux",     "u_ref",     "eastward_wind_at_ten_meters",         "full_state", "all", "none", "none", 2
-"flux",     "v_ref",     "northward_wind_at_ten_meters",        "full_state", "all", "none", "none", 2
-"dynamics", "zsurf",     "HGTsfc",                              "full_state", "all", "none", "none", 2
-"dynamics", "ps",        "PRESsfc",                             "full_state", "all", "none", "none", 2
-"dynamics", "slp",       "PRMSL",                               "full_state", "all", "none", "none", 2
-
-"land", "flw",      "net_surface_longwave_radiative_flux",  "full_state_land", "all", .true.,  "none", 2
-"land", "lwdn",     "downward_longwave_radiative_flux",     "full_state_land", "all", .true.,  "none", 2
-"land", "swdn_dir", "swdn_dir_land",                        "full_state_land", "all", .true.,  "none", 2
-"land", "swdn_dif", "swdn_dif_land",                        "full_state_land", "all", .true.,  "none", 2
-"land", "swup_dir", "swup_dir_land",                        "full_state_land", "all", .true.,  "none", 2
-"land", "swup_dif", "swup_dif_land",                        "full_state_land", "all", .true.,  "none", 2
-"land", "evap",     "surface_evaporation_rate_land",        "full_state_land", "all", .true.,  "none", 2
-"land", "sens",     "SHTFLsfc_land",                        "full_state_land", "all", .true.,  "none", 2
-"land", "precip",   "PRATEsfc_land",                        "full_state_land", "all", .true.,  "none", 2
-"land", "fprec_l",  "total_frozen_precipitation_rate_land", "full_state_land", "all", .true.,  "none", 2
-"land", "Trad",     "surface_temperature_land",             "full_state_land", "all", .false., "none", 2  # Surface temperature is a state variable, not a flux, so we output it as a snapshot.
-
-"river", "dis_liq",   "liquid_discharge_to_ocean", "full_state_river", "all", .true.,  "none", 2
-"river", "dis_ice",   "ice_discharge_to_ocean",    "full_state_river", "all", .true.,  "none", 2
-"river", "dis_heat",  "heat_discharge_to_ocean",   "full_state_river", "all", .true.,  "none", 2
-"river", "area_land", "land_area",                 "river_static",     "all", .false., "none", 2
-"river", "cell_area", "areacellr",                 "river_static",     "all", .false., "none", 2
-
-# These are some additional smaller-scale terms in the surface energy budget
-"land", "hevap", "total_vapor_sensible_heat_flux", "full_state_land", "all", .true., "none", 2
-"land", "hprec", "total_precipitation_heat_flux",  "full_state_land", "all", .true., "none", 2
-
-# Prognostic state of land model (instantaneous)
-"land",      "HS",    "total_land_column_energy_without_rivers", "full_state_land", "all", "none", "none", 2
-"cmor_land", "mrso",  "column_soil_moisture",                    "full_state_land", "all", "none", "none", 2
-"cmor_land", "mrsol", "total_moisture_content_of_soil_layer",    "full_state_land", "all", "none", "none", 2
-"cmor_land", "snw",   "surface_snow_amount",                     "full_state_land", "all", "none", "none", 2
-"cmor_land", "snd",   "snow_depth",                              "full_state_land", "all", "none", "none", 2
-"cmor_land", "snc",   "surface_snow_area_fraction",              "full_state_land", "all", "none", "none", 2
-
-"lake",    "lake_T",   "temperature_of_lake_layer",             "full_state_land", "all", "none", "none", 2
-"lake",    "lake_liq", "density_of_liquid_water_in_lake_layer", "full_state_land", "all", "none", "none", 2
-"lake",    "lake_ice", "density_of_ice_water_in_lake_layer",    "full_state_land", "all", "none", "none", 2
-"glacier", "glac_T",   "temperature_of_glacier_layer",          "full_state_land", "all", "none", "none", 2
-"soil",    "soil_T",   "temperature_of_soil_layer",             "full_state_land", "all", "none", "none", 2
-"soil",    "soil_liq", "density_of_liquid_water_in_soil_layer", "full_state_land", "all", "none", "none", 2
-"soil",    "soil_ice", "density_of_ice_water_in_soil_layer",    "full_state_land", "all", "none", "none", 2
-
-# -----------------------------------------------------------------------------------------
-# fluxes_2d - I do not think we care about the ground heat flux anymore, but
-# we will continue outputting it for the time being.
-# -----------------------------------------------------------------------------------------
-"dynamics",  "grid_latt",   "lat",                             "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "grid_lont",   "lon",                             "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "grid_lat",    "latb",                            "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "grid_lon",    "lonb",                            "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "area",        "area",                            "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "bk",          "bk",                              "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "pk",          "pk",                              "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "oro",         "land_water_mask",                 "fluxes_2d",       "all", "none",  "none", 2
-"radiation", "swdn_sfc",    "DSWRFsfc",                        "fluxes_2d",       "all", .true.,  "none", 2
-"radiation", "lwdn_sfc",    "DLWRFsfc",                        "fluxes_2d",       "all", .true.,  "none", 2
-"radiation", "swup_sfc",    "USWRFsfc",                        "fluxes_2d",       "all", .true.,  "none", 2
-"radiation", "lwup_sfc",    "ULWRFsfc",                        "fluxes_2d",       "all", .true.,  "none", 2
-"radiation", "swdn_toa",    "DSWRFtoa",                        "fluxes_2d",       "all", .true.,  "none", 2
-"radiation", "swup_toa",    "USWRFtoa",                        "fluxes_2d",       "all", .true.,  "none", 2
-"radiation", "olr",         "ULWRFtoa",                        "fluxes_2d",       "all", .true.,  "none", 2
-"radiation", "qo3",         "ozone_mixing_ratio",              "full_state",      "all", "none",  "none", 2
-"flux",      "evap",        "surface_evaporation_rate",        "fluxes_2d",       "all", .true.,  "none", 2
-"flux",      "shflx",       "SHTFLsfc",                        "fluxes_2d",       "all", .true.,  "none", 2
-"land",      "grnd_flux",   "GHTFLsfc",                        "full_state_land", "all", .true.,  "none", 2
-"land",      "Tgrnd",       "Tgrnd",                           "full_state_land", "all", .false., "none", 2
-"land",      "T_snow_subs", "T_snow_subs",                     "full_state_land", "all", .false., "none", 2
-"land",      "melt",        "melt",                            "full_state_land", "all", .true.,  "none", 2
-"land",      "fevaps",      "fevaps",                          "full_state_land", "all", .true.,  "none", 2
-"land",      "runf",        "runf",                            "full_state_land", "all", .true.,  "none", 2
-"flux",      "tau_x",       "eastward_surface_wind_stress",    "fluxes_2d",       "all", .true.,  "none", 2
-"flux",      "tau_y",       "northward_surface_wind_stress",   "fluxes_2d",       "all", .true.,  "none", 2
-"moist",     "precip",      "PRATEsfc",                        "fluxes_2d",       "all", .true.,  "none", 2
-"moist",     "snow_tot",    "total_frozen_precipitation_rate", "fluxes_2d",       "all", .true.,  "none", 2
-"dynamics",  "tq",          "precipitable_water_path",         "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "lw",          "liquid_water_path",               "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "iw",          "ice_water_path",                  "fluxes_2d",       "all", "none",  "none", 2
-"dynamics",  "te",          "total_energy",                    "fluxes_2d",       "all", "none",  "none", 2
+"dynamics", "temp",    "air_temperature",                 "full_state", "all", "none", "none", 2
+"dynamics", "ucomp",   "eastward_wind",                   "full_state", "all", "none", "none", 2
+"dynamics", "vcomp",   "northward_wind",                  "full_state", "all", "none", "none", 2
+"dynamics", "sphum",   "specific_humidity",               "full_state", "all", "none", "none", 2
+"dynamics", "liq_wat", "cloud_water_mixing_ratio",        "full_state", "all", "none", "none", 2
+"dynamics", "ice_wat", "cloud_ice_mixing_ratio",          "full_state", "all", "none", "none", 2
+"dynamics", "ps",      "PRESsfc",                         "full_state", "all", "none", "none", 2
+"flux",     "t_surf",  "surface_temperature",             "full_state", "all", "none", "none", 2
+"flux",     "t_ref",   "air_temperature_at_two_meters",   "full_state", "all", "none", "none", 2
+"flux",     "q_ref",   "specific_humidity_at_two_meters", "full_state", "all", "none", "none", 2
+"flux",     "u_ref",   "eastward_wind_at_ten_meters",     "full_state", "all", "none", "none", 2
+"flux",     "v_ref",   "northward_wind_at_ten_meters",    "full_state", "all", "none", "none", 2
+"dynamics", "zsurf",   "HGTsfc",                          "full_state", "all", "none", "none", 2
+"dynamics", "te",      "total_energy",                    "fluxes_2d",  "all", "none", "none", 2
+"dynamics", "slp",     "PRMSL",                           "full_state", "all", "none", "none", 2
 
 # Include additional ACE2 diagnostic fields
 "dynamics", "z500", "h500",   "full_state", "all", "none", "none", 2
 "dynamics", "t850", "TMP850", "full_state", "all", "none", "none", 2
 
+# Not used by the current ACE
+"dynamics", "omega", "lagrangian_tendency_of_air_pressure", "full_state", "all", "none", "none", 2
+
 # -----------------------------------------------------------------------------------------
-# tendencies_3d
+# State: land
 # -----------------------------------------------------------------------------------------
+# Prognostic state of land model (instantaneous)
+"land",      "HS",     "total_land_column_energy_without_rivers", "full_state_land", "all", "none", "none", 2
+"cmor_land", "mrso",   "column_soil_moisture",                    "full_state_land", "all", "none", "none", 2
+"cmor_land", "mrsol",  "total_moisture_content_of_soil_layer",    "full_state_land", "all", "none", "none", 2
+"soil",      "soil_T", "temperature_of_soil_layer",               "full_state_land", "all", "none", "none", 2
+"cmor_land", "snw",    "surface_snow_amount",                     "full_state_land", "all", "none", "none", 2
+"cmor_land", "snc",    "surface_snow_area_fraction",              "full_state_land", "all", "none", "none", 2
+
+# Not used by the current ACE
+"cmor_land", "snd",         "snow_depth",                            "full_state_land", "all", "none",  "none", 2
+"land",      "Trad",        "surface_temperature_land",              "full_state_land", "all", .false., "none", 2  # Surface temperature is a state variable, not a flux, so we output it as a snapshot.
+"land",      "Tgrnd",       "Tgrnd",                                 "full_state_land", "all", .false., "none", 2
+"land",      "T_snow_subs", "T_snow_subs",                           "full_state_land", "all", .false., "none", 2
+"soil",      "soil_liq",    "density_of_liquid_water_in_soil_layer", "full_state_land", "all", "none",  "none", 2
+"soil",      "soil_ice",    "density_of_ice_water_in_soil_layer",    "full_state_land", "all", "none",  "none", 2
+"lake",      "lake_T",      "temperature_of_lake_layer",             "full_state_land", "all", "none",  "none", 2
+"lake",      "lake_liq",    "density_of_liquid_water_in_lake_layer", "full_state_land", "all", "none",  "none", 2
+"lake",      "lake_ice",    "density_of_ice_water_in_lake_layer",    "full_state_land", "all", "none",  "none", 2
+"glacier",   "glac_T",      "temperature_of_glacier_layer",          "full_state_land", "all", "none",  "none", 2
+
+# -----------------------------------------------------------------------------------------
+# Fluxes: atmosphere
+# -----------------------------------------------------------------------------------------
+"radiation", "swdn_sfc", "DSWRFsfc",                        "fluxes_2d", "all", .true., "none", 2
+"radiation", "swup_sfc", "USWRFsfc",                        "fluxes_2d", "all", .true., "none", 2
+"radiation", "lwdn_sfc", "DLWRFsfc",                        "fluxes_2d", "all", .true., "none", 2
+"radiation", "lwup_sfc", "ULWRFsfc",                        "fluxes_2d", "all", .true., "none", 2
+"radiation", "swdn_toa", "DSWRFtoa",                        "fluxes_2d", "all", .true., "none", 2
+"radiation", "swup_toa", "USWRFtoa",                        "fluxes_2d", "all", .true., "none", 2
+"radiation", "olr",      "ULWRFtoa",                        "fluxes_2d", "all", .true., "none", 2
+"flux",      "shflx",    "SHTFLsfc",                        "fluxes_2d", "all", .true., "none", 2
+"flux",      "evap",     "surface_evaporation_rate",        "fluxes_2d", "all", .true., "none", 2
+"moist",     "precip",   "PRATEsfc",                        "fluxes_2d", "all", .true., "none", 2
+"moist",     "snow_tot", "total_frozen_precipitation_rate", "fluxes_2d", "all", .true., "none", 2
+"flux",      "tau_x",    "eastward_surface_wind_stress",    "fluxes_2d", "all", .true., "none", 2
+"flux",      "tau_y",    "northward_surface_wind_stress",   "fluxes_2d", "all", .true., "none", 2
+
+# -----------------------------------------------------------------------------------------
+# Fluxes: land
+# -----------------------------------------------------------------------------------------
+"land", "flw",  "net_surface_longwave_radiative_flux", "full_state_land", "all", .true., "none", 2
+"land", "lwdn", "downward_longwave_radiative_flux",    "full_state_land", "all", .true., "none", 2
+
+# These are some additional smaller-scale terms in the surface energy budget
+"land", "hevap", "total_vapor_sensible_heat_flux", "full_state_land", "all", .true., "none", 2
+"land", "hprec", "total_precipitation_heat_flux",  "full_state_land", "all", .true., "none", 2
+
+# I do not think we care about the ground heat flux anymore, but we will continue outputting it for the time being.
+"land", "grnd_flux", "GHTFLsfc", "full_state_land", "all", .true., "none", 2
+
+# Not used by the current ACE
+"land", "evap",     "surface_evaporation_rate_land",        "full_state_land", "all", .true., "none", 2
+"land", "sens",     "SHTFLsfc_land",                        "full_state_land", "all", .true., "none", 2
+"land", "precip",   "PRATEsfc_land",                        "full_state_land", "all", .true., "none", 2
+"land", "fprec_l",  "total_frozen_precipitation_rate_land", "full_state_land", "all", .true., "none", 2
+"land", "swdn_dir", "swdn_dir_land",                        "full_state_land", "all", .true., "none", 2
+"land", "swdn_dif", "swdn_dif_land",                        "full_state_land", "all", .true., "none", 2
+"land", "swup_dir", "swup_dir_land",                        "full_state_land", "all", .true., "none", 2
+"land", "swup_dif", "swup_dif_land",                        "full_state_land", "all", .true., "none", 2
+"land", "melt",     "melt",                                 "full_state_land", "all", .true., "none", 2
+"land", "fevaps",   "fevaps",                               "full_state_land", "all", .true., "none", 2
+"land", "runf",     "runf",                                 "full_state_land", "all", .true., "none", 2
+
+# -----------------------------------------------------------------------------------------
+# Fluxes: rivers (land to ocean)
+# -----------------------------------------------------------------------------------------
+# Not used by the current ACE
+"river", "dis_liq",  "liquid_discharge_to_ocean", "full_state_river", "all", .true., "none", 2
+"river", "dis_ice",  "ice_discharge_to_ocean",    "full_state_river", "all", .true., "none", 2
+"river", "dis_heat", "heat_discharge_to_ocean",   "full_state_river", "all", .true., "none", 2
+
+# -----------------------------------------------------------------------------------------
+# Forcings: greenhouse gases and ozone
+# -----------------------------------------------------------------------------------------
+"radiation", "rrvco2", "carbon_dioxide",                  "scalar", "all", "none", "none", 2
+"radiation", "rrvco2", "interval_average_carbon_dioxide", "scalar", "all", "mean", "none", 2
+
+# Not used by the current ACE
+"radiation", "rrvch4",  "methane",                        "scalar",     "all", "none", "none", 2
+"radiation", "rrvch4",  "interval_average_methane",       "scalar",     "all", "mean", "none", 2
+"radiation", "rrvn2o",  "nitrous_oxide",                  "scalar",     "all", "none", "none", 2
+"radiation", "rrvn2o",  "interval_average_nitrous_oxide", "scalar",     "all", "mean", "none", 2
+"radiation", "rrvf11",  "cfc_11",                         "scalar",     "all", "none", "none", 2
+"radiation", "rrvf11",  "interval_average_cfc_11",        "scalar",     "all", "mean", "none", 2
+"radiation", "rrvf12",  "cfc_12",                         "scalar",     "all", "none", "none", 2
+"radiation", "rrvf12",  "interval_average_cfc_12",        "scalar",     "all", "mean", "none", 2
+"radiation", "rrvf113", "cfc_113",                        "scalar",     "all", "none", "none", 2
+"radiation", "rrvf113", "interval_average_cfc_113",       "scalar",     "all", "mean", "none", 2
+"radiation", "rrvf22",  "hcfc_22",                        "scalar",     "all", "none", "none", 2
+"radiation", "rrvf22",  "interval_average_hcfc_22",       "scalar",     "all", "mean", "none", 2
+"radiation", "qo3",     "ozone_mixing_ratio",             "full_state", "all", "none", "none", 2
+
+# -----------------------------------------------------------------------------------------
+# Not used by the current ACE: atmosphere diagnostics
+# -----------------------------------------------------------------------------------------
+"dynamics", "tq", "precipitable_water_path", "fluxes_2d", "all", "none", "none", 2
+"dynamics", "lw", "liquid_water_path",       "fluxes_2d", "all", "none", "none", 2
+"dynamics", "iw", "ice_water_path",          "fluxes_2d", "all", "none", "none", 2
+
 "phys", "tdt_phys",   "air_temperature_tendency_due_to_physics",   "tendencies_3d", "all", .true., "none", 2
 "phys", "sphum_phys", "specific_humidity_tendency_due_to_physics", "tendencies_3d", "all", .true., "none", 2
 
 # -----------------------------------------------------------------------------------------
-# State: instantaneous column loads (kg m-2)
+# Not used by the current ACE: aerosols
 # -----------------------------------------------------------------------------------------
+# State: instantaneous column loads (kg m-2)
 "tracers", "simpleSO2_col_kg_m2", "simpleSO2_col_kg_m2", "aerosol_budget_state", "all", .false., "none", 2
 "tracers", "simpleSO4_col_kg_m2", "simpleSO4_col_kg_m2", "aerosol_budget_state", "all", .false., "none", 2
 "tracers", "fam_bc_col_kg_m2",    "fam_bc_col_kg_m2",    "aerosol_budget_state", "all", .false., "none", 2
 "tracers", "fam_poa_col_kg_m2",   "fam_poa_col_kg_m2",   "aerosol_budget_state", "all", .false., "none", 2
 
-# -----------------------------------------------------------------------------------------
 # Fluxes: time means (kg m-2 s-1 unless noted)
-# -----------------------------------------------------------------------------------------
 # Emissions: prescribed
 "tracers", "emibc",  "emibc",  "aerosol_budget_flux", "all", .true., "none", 2
 "tracers", "emipoa", "emipoa", "aerosol_budget_flux", "all", .true., "none", 2
@@ -376,25 +400,27 @@
 "tracers", "drypoa", "drypoa", "aerosol_budget_flux", "all", .true., "none", 2
 
 # Wet deposition
-"moist",     "wetso2", "wetso2",                   "aerosol_budget_flux", "all", .true., "none", 2
-"moist",     "wetso4", "wetso4",                   "aerosol_budget_flux", "all", .true., "none", 2
-"moist",     "wetbc",  "wetbc",                    "aerosol_budget_flux", "all", .true., "none", 2
-"moist",     "wetpoa", "wetpoa",                   "aerosol_budget_flux", "all", .true., "none", 2
-"radiation", "rrvch4", "methane",                  "scalar",              "all", "none", "none", 2
-"radiation", "rrvch4", "interval_average_methane", "scalar",              "all", "mean", "none", 2
+"moist", "wetso2", "wetso2", "aerosol_budget_flux", "all", .true., "none", 2
+"moist", "wetso4", "wetso4", "aerosol_budget_flux", "all", .true., "none", 2
+"moist", "wetbc",  "wetbc",  "aerosol_budget_flux", "all", .true., "none", 2
+"moist", "wetpoa", "wetpoa", "aerosol_budget_flux", "all", .true., "none", 2
 
-"radiation", "rrvn2o", "nitrous_oxide",                  "scalar", "all", "none", "none", 2
-"radiation", "rrvn2o", "interval_average_nitrous_oxide", "scalar", "all", "mean", "none", 2
+# atmos_month_aer for convenience
+"radiation", "vis_extopdep_vlcno_c", "vis_exopd_vl_c", "atmos_month_aer", "all", .true., "none", 2
 
-"radiation", "rrvf11", "cfc_11",                  "scalar", "all", "none", "none", 2
-"radiation", "rrvf11", "interval_average_cfc_11", "scalar", "all", "mean", "none", 2
+# -----------------------------------------------------------------------------------------
+# Not used by the current ACE: carbon cycle and conservation checks
+# -----------------------------------------------------------------------------------------
+"vegn", "qco2_phot", "qco2_phot", "full_state_land", "all", "none", "none", 2
+"land", "fco2",      "fco2",      "land_month",      "all", .true., "none", 2
+"land", "qco2_dvmr", "qco2_dvmr", "land_month",      "all", .true., "none", 2
+"land", "Ctot",      "Ctot",      "land_month",      "all", .true., "none", 2
 
-"radiation", "rrvf12", "cfc_12",                  "scalar", "all", "none", "none", 2
-"radiation", "rrvf12", "interval_average_cfc_12", "scalar", "all", "mean", "none", 2
+# 2017/10/06, move to atmos_tracer component, because atmos_scalar does not allow horizontal axis.
+"flux", "co2_flux_pcair_atm", "co2_flux_pcair_atm", "atmos_tracer", "all", .true., "none", 2  # per Jasmin request to track co2
+"flux", "o2_flux_pcair_atm",  "o2_flux_pcair_atm",  "atmos_tracer", "all", .true., "none", 2  # per Jasmin request to track co2
 
-"radiation", "rrvf113", "cfc_113",                  "scalar", "all", "none", "none", 2
-"radiation", "rrvf113", "interval_average_cfc_113", "scalar", "all", "mean", "none", 2
-
-"radiation", "rrvf22", "hcfc_22",                  "scalar", "all", "none", "none", 2
-"radiation", "rrvf22", "interval_average_hcfc_22", "scalar", "all", "mean", "none", 2
+# 2016/12/19 add in land fields for conservation checking
+"land", "water_cons",  "water_cons",  "land_month", "all", .true., "none", 2
+"land", "carbon_cons", "carbon_cons", "land_month", "all", .true., "none", 2
 # -----------------------------------------------------------------------------------------
