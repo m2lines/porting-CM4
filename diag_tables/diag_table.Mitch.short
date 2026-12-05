@@ -128,8 +128,8 @@
 "ice_model", "TS",        "TS",                                "ice_6hourly",      "all", "mean", "none", 2  # ice/snow skin temp (degC); Will would also like an interval-average version of this.
 "ice_model", "TS",        "TS",                                "ice_6hourly_snap", "all", "none", "none", 2  # ice/snow skin temp (degC); skin temperature is a state variable, not a flux, so we output it as a snapshot.
 "ice_model", "TSN",       "TSN",                               "ice_6hourly_snap", "all", "none", "none", 2  # snow layer temp (degC); snow layer temperature is a state variable, not a flux, so we output it as a snapshot.
-"ice_model", "TSN",       "TSN",                               "ice_6hourly",      "all", "none", "none", 2  # snow layer temp (degC); Will would also like an interval-average version of this.
-"ice_model", "T_bulkice", "T_bulkice",                         "ice_6hourly_snap", "all", "mean", "none", 2  # volume-averaged ice temp (degC); temperature is a state variable not a flux, so we output it as a snapshot.
+"ice_model", "TSN",       "TSN",                               "ice_6hourly",      "all", "mean", "none", 2  # snow layer temp (degC); Will would also like an interval-average version of this.
+"ice_model", "T_bulkice", "T_bulkice",                         "ice_6hourly_snap", "all", "none", "none", 2  # volume-averaged ice temp (degC); temperature is a state variable not a flux, so we output it as a snapshot.
 "ice_model", "T_bulkice", "T_bulkice",                         "ice_6hourly",      "all", "mean", "none", 2  # volume-averaged ice temp (degC); Will would also like an interval-average version of this.
 "ice_model", "T1",        "T1",                                "ice_6hourly",      "all", "mean", "none", 2
 "ice_model", "T2",        "T2",                                "ice_6hourly",      "all", "mean", "none", 2
