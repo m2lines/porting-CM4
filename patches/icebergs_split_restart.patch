@@ -1,0 +1,72 @@
+diff --git a/icebergs_io.F90 b/icebergs_io.F90
+index e92c4a2..0c427af 100644
+--- a/icebergs_io.F90
++++ b/icebergs_io.F90
+@@ -513,7 +513,7 @@ integer, allocatable, dimension(:) :: ine,        &
+      call get_field_size(filename,'i',siz, field_found=found, domain=bergs%grd%domain)
+      nbergs_in_file = siz(1)
+ 
+-     replace_iceberg_num = field_exist(filename, 'iceberg_num') ! True if using 32-bit iceberg_num in restart file
++     replace_iceberg_num = field_exist(filename, 'iceberg_num', domain=bergs%grd%domain) ! True if using 32-bit iceberg_num in restart file
+      allocate(lon(nbergs_in_file))
+      allocate(lat(nbergs_in_file))
+      allocate(uvel(nbergs_in_file))
+@@ -734,7 +734,7 @@ subroutine read_real_vector(filename, varname, values, domain, value_if_not_in_f
+   type(domain2D),   intent(in)  :: domain !< Parallel decomposition
+   real, optional,   intent(in)  :: value_if_not_in_file !< Value to use if variable is not in file
+ 
+-  if (present(value_if_not_in_file).and..not.field_exist(filename, varname)) then
++  if (present(value_if_not_in_file).and..not.field_exist(filename, varname, domain=domain)) then
+     values(:)=value_if_not_in_file
+   else
+     call read_unlimited_axis(filename,varname,values,domain=domain)
+@@ -749,7 +749,7 @@ subroutine read_int_vector(filename, varname, values, domain, value_if_not_in_fi
+   type(domain2D),    intent(in)  :: domain !< Parallel decomposition
+   integer, optional, intent(in)  :: value_if_not_in_file !< Value to use if variable is not in file
+ 
+-  if (present(value_if_not_in_file).and..not.field_exist(filename, varname)) then
++  if (present(value_if_not_in_file).and..not.field_exist(filename, varname, domain=domain)) then
+     values(:)=value_if_not_in_file
+   else
+     call read_unlimited_axis(filename,varname,values,domain=domain)
+@@ -1124,11 +1124,11 @@ type(randomNumberStream) :: rns
+ 
+   ! Read stored ice
+   filename=trim(restart_input_dir)//'calving.res.nc'
+-  if (file_exist(filename)) then
++  if (file_exist(filename, grd%domain)) then  ! domain: also find split (IO_LAYOUT) files
+     if (verbose.and.mpp_pe().eq.mpp_root_pe()) write(*,'(2a)') &
+      'diamonds, read_restart_calving: reading ',filename
+     call read_data(filename, 'stored_ice', grd%stored_ice, grd%domain)
+-    if (field_exist(filename, 'stored_heat')) then
++    if (field_exist(filename, 'stored_heat', domain=grd%domain)) then
+       if (verbose.and.mpp_pe().eq.mpp_root_pe()) write(*,'(a)') &
+        'diamonds, read_restart_calving: reading stored_heat from restart file.'
+       call read_data(filename, 'stored_heat', grd%stored_heat, grd%domain)
+@@ -1137,7 +1137,7 @@ type(randomNumberStream) :: rns
+      'diamonds, read_restart_calving: stored_heat WAS NOT FOUND in the file. Setting to 0.'
+       grd%stored_heat(:,:)=0.
+     endif
+-    if (field_exist(filename, 'rmean_calving')) then
++    if (field_exist(filename, 'rmean_calving', domain=grd%domain)) then
+       if (verbose.and.mpp_pe().eq.mpp_root_pe()) write(*,'(a)') &
+        'diamonds, read_restart_calving: reading rmean_calving from restart file.'
+       call read_data(filename, 'rmean_calving', grd%rmean_calving, grd%domain)
+@@ -1146,7 +1146,7 @@ type(randomNumberStream) :: rns
+       if (verbose.and.mpp_pe().eq.mpp_root_pe()) write(*,'(a)') &
+      'diamonds, read_restart_calving: rmean_calving WAS NOT FOUND in the file. Setting to 0.'
+     endif
+-    if (field_exist(filename, 'rmean_calving_hflx')) then
++    if (field_exist(filename, 'rmean_calving_hflx', domain=grd%domain)) then
+       if (verbose.and.mpp_pe().eq.mpp_root_pe()) write(*,'(a)') &
+        'diamonds, read_restart_calving: reading rmean_calving_hflx from restart file.'
+       call read_data(filename, 'rmean_calving_hflx', grd%rmean_calving_hflx, grd%domain)
+@@ -1155,7 +1155,7 @@ type(randomNumberStream) :: rns
+       if (verbose.and.mpp_pe().eq.mpp_root_pe()) write(*,'(a)') &
+      'diamonds, read_restart_calving: rmean_calving_hflx WAS NOT FOUND in the file. Setting to 0.'
+     endif
+-    if (field_exist(filename, 'iceberg_counter_grd')) then
++    if (field_exist(filename, 'iceberg_counter_grd', domain=grd%domain)) then
+       if (verbose.and.mpp_pe().eq.mpp_root_pe()) write(*,'(a)') &
+        'diamonds, read_restart_calving: reading iceberg_counter_grd from restart file.'
+       call read_data(filename, 'iceberg_counter_grd', grd%iceberg_counter_grd, grd%domain)

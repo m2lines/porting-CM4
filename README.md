@@ -23,11 +23,11 @@ and use one of these commands depending on the cluster (~50 mins):
 ```
 ./linux-build.bash -m torch -p intel2023_openmpi4.1.8 -t prod-openmp -f cm4        # on torch
 gcc=on ./linux-build.bash -m skipjack -p gnu9.3_openmpi4.1.6 -t prod-openmp -f cm4 # on skipjack
-./linux-build.bash -m derecho -p intel2023_craympich -t prod-openmp -f cm4         # on derecho
+./linux-build.bash -m derecho -p intel2023_craympich_nofma -t prod-openmp -f cm4   # on derecho
 ```
 The resulting executable will be here (in case of `derecho`):
 ```
-CM4/exec.derecho-intel2023_craympich.prod-openmp/cm4.x
+CM4/exec.derecho-intel2023_craympich_nofma.prod-openmp/cm4.x
 ```
 
 # Creating run directory
@@ -78,17 +78,21 @@ INPUT/SIS_layout: IO_LAYOUT, LAYOUT
 INPUT/MOM_layout: IO_LAYOUT, LAYOUT, MASKTABLE
 input.nml: nxblocks, nyblocks, ocean_npes, atmos_npes, atmos_nthreads, use_hyper_thread, nblocks, layout, io_layout; remove ncores_per_node
 ```
-I use 576 CPU cores for atmosphere (atmos_nthreads=1) and 1472 CPU cores for ocean, in total 2048 CPU cores of 16 nodes on Derecho. 16 nodes on skipjack also works fine. Typical performance: 5-7 SYPD, 7000-10000 CPU-core-hours per model year.
+I use 576 CPU cores for atmosphere (atmos_nthreads=1) and 1472 CPU cores for ocean, in total 2048 CPU cores of 16 nodes on Derecho. Layouts (I/O layouts in brackets): atmosphere and land `8,12` (`1,4`), sea ice `32,18` (`4,1`), ocean `50,38` with `mask_table.428.50x38` (`5,1`). I/O layout larger than `1,1` gives ~5% in SYPD with intensive I/O. Typical performance: 5-7 SYPD, 7000-10000 CPU-core-hours per model year.
 ## Running simulation
 Ask your AI agent to generate a Slurm script matching the parallel configuration in the run folder using the executable `cm4.x`. At this time, you should be able to run CM4 from an initial non-spun-up state.
 
 ## Restart from a spun-up state
 1. Rename both `input_filename` from 'n' to 'r' in `input.nml`
-2. Add `#override RESTART_CHECKSUMS_REQUIRED = False` to SIS_override
+2. Add `#override PARALLEL_RESTARTFILES = True` to `SIS_override` if use distributed I/O.
 3. Ask Mitch or any GFDL person for a restart files (~28 GB) at `01540101` time stamp (154 year).
 4. Ask the AI agent to combine the restart files into a non-parallel layout (because the parallel layout differs) and rename the variables `Kv_turb/Kd_turb` to `Kv_shear/Kd_shear`. In `ocean_bling_airsea_flux.res.nc`, replace the fill values (9.97e36) with zeros and drop the checksum for `co2/o2_flux_sc_no_ocn`. In `ice_bling.res.nc`, add `co2_flux_flux0_ice` and `o2_flux_flux0_ice` filled with zeros.
-5. Put restart files in `INPUT`
+5. In `ice_model.res.nc`, drop the checksums of the three symmetric (edge) fields([MOM6-examples#296](https://github.com/NOAA-GFDL/MOM6-examples/issues/296)): `sym_u_ice_C`, `sym_v_ice_C`, `sym_str_s`.
+6. Put restart files in `INPUT`
 
+### Reproducible restarts
+1. Disable fused multiply-add (FMA) instructions is **required**
+2. A fix of the `CM4/src/icebergs` for sea-ice `IO_LAYOUT` other than `1,1`: apply git patch `patches/icebergs_split_restart.patch`
 # Automatization with AI
 As explained above, AI agent can help with (see [scripts](scripts)):
 1. Script `make_rundir.sh`, which builds a run directory from runDir: links, overrides, layout files, mask table (`make_mask_table.py`), restart, batch script
