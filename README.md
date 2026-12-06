@@ -91,8 +91,10 @@ Ask your AI agent to generate a Slurm script matching the parallel configuration
 6. Put restart files in `INPUT`
 
 ### Reproducible restarts
-1. Disable fused multiply-add (FMA) instructions is **required**
-2. A fix of the `CM4/src/icebergs` for sea-ice `IO_LAYOUT` other than `1,1`: apply git patch `patches/icebergs_split_restart.patch`
+Restarting a simulation midway gives bitwise different answers from an uninterrupted simulation unless:
+1. Fused multiply-add (FMA) instructions are disabled (`-no-fma`, as in `templates/derecho/intel2023_craympich_nofma.env`);
+2. For sea-ice `IO_LAYOUT` other than `1,1`, the iceberg code is fixed: apply `patches/icebergs_split_restart.patch` in `CM4/src/icebergs`.
+
 # Automatization with AI
 As explained above, AI agent can help with (see [scripts](scripts)):
 1. Script `make_rundir.sh`, which builds a run directory from runDir: links, overrides, layout files, mask table (`make_mask_table.py`), restart, batch script
