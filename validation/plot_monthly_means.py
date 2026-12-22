@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-"""Monthly means of CM4 model year 154: GFDL's 2018 run vs the Derecho runs with 2022 and 2026 code.
+"""Monthly means of CM4 model year 154: GFDL's 2018 run vs the Derecho runs with 2022 and 2026 code (2026 also without FMA).
 
-Uses only the files in this folder (2018_gfdl, 2022_derecho, 2026_derecho):
+Uses only the files in this folder (2018_gfdl, 2022_derecho, 2026_derecho, 2026_derecho_nofma):
   01540101.atmos_global_cmip.nc   (monthly global means: tas, rsdt, rsut, rlut)
   01540101.ocean_scalar_month.nc  (monthly volume-mean ocean temperature: thetaoga)
   seaice.stats                    (6-hourly sea-ice extent per hemisphere; averaged here by calendar month)
@@ -20,6 +20,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'monthly_means.pn
 RUNS = [  # folder, legend label, colour, line width, z-order (GFDL thin black on top)
     ('2022_derecho', '2022 code, Derecho', '#1baf7a', 2.0, 2),
     ('2026_derecho', '2026 code, Derecho', '#7a5af5', 2.0, 3),
+    ('2026_derecho_nofma', '2026 code, Derecho, no-FMA', '#e8590c', 2.0, 4),
     ('2018_gfdl',    'GFDL (2018, Gaea)',  '#000000', 1.2, 10),
 ]
 MONTH_START = np.array([0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365])   # noleap calendar
@@ -84,10 +85,10 @@ ice.set_ylim(0, 26)
 ice.annotate('Antarctic', (9, g['ice_sh'][8]), xytext=(0, 9), textcoords='offset points', ha='center', color=INK2)
 
 handles, labels = axs[0, 0].get_legend_handles_labels()
-order = [2, 0, 1]                                       # GFDL first in the legend
-fig.legend([handles[i] for i in order], [labels[i] for i in order], loc='outside upper center', ncol=3, fontsize=10.5,
+order = [3, 0, 1, 2]                                       # GFDL first in the legend
+fig.legend([handles[i] for i in order], [labels[i] for i in order], loc='outside upper center', ncol=4, fontsize=10,
            handlelength=2.6)
-fig.supxlabel('CM4, model year 154 from GFDL\'s piControl restart; data: validation/{2018_gfdl, 2022_derecho, 2026_derecho}',
+fig.supxlabel('CM4, model year 154 from GFDL\'s piControl restart; data: validation/{2018_gfdl, 2022_derecho, 2026_derecho, 2026_derecho_nofma}',
               x=0.995, ha='right', fontsize=8, color=MUTED)
 fig.savefig(OUT, dpi=150)
 print('wrote', OUT)
