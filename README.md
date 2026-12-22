@@ -40,7 +40,7 @@ Unpack data into folder `runDir`:
 tar -xzf CM4_runDir.tar.gz --exclude=mom6.tar
 ```
 
-Note: here is the best place to ask the AI agent. Below, I will modify `runDir` directly to explain how to reproduce the GFDL simulation performed in 2018 with a newer version of the code (2022). Modifying `runDir` directly is not disk-space friendly. AI agent should not touch runDir. Instead, it should write a script `make_rundir.sh`, which creates a new folder, sets symbolic links to unmodified files, and copies and modifies other files according to my instructions below; unused files can be skipped.
+Note: here is the best place to ask the AI agent. Below, I will modify `runDir` directly to explain how to reproduce the GFDL simulation performed in 2018 with a newer version of the code (2022). Modifying `runDir` directly is not disk-space friendly. AI agent should not touch runDir. Instead, it should write a script which creates a new folder, sets symbolic links to unmodified files, and copies and modifies other files according to my instructions below; unused files can be skipped.
 
 ## Reproducing GFDL simulation performed in 2018 using code version of 2022
 ```
@@ -100,7 +100,7 @@ Set `do_generic_tracer=.false.` and `do_generic_BLING=.false.` in `input.nml`, a
 
 # Automatization with AI
 As explained above, AI agent can help with (see [scripts](scripts)):
-1. Script `make_rundir.sh`, which builds a run directory from runDir: links, overrides, layout files, mask table (`make_mask_table.py`), restart, batch script
+1. A script which builds a run directory from runDir: links, overrides, layout files, mask table (`make_mask_table.py`), restart, batch script
 2. Submit Slurm jobs
 3. Perform a sweep of various CPU configurations and identify the fastest and the most efficient one
 4. Set simulation length, restart file saving frequency, and create a schedule of long simulations that are performed in multiple successive batch jobs
