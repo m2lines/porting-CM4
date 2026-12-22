@@ -2,78 +2,324 @@ CM4_piControl_C
 1 1 1 0 0 0
 # Subset of GFDL's year-154 diag_table (diag_table.gfdl154_derecho) for the analysis in m2lines-CESM3-diagnostics/notebooks:
 # ocean 3D annual (z and rho2, with volcello), ocean surface daily, ocean/ice 2D monthly (incl. MLD), atmosphere 3D and
-# air-sea fluxes monthly, global integrals, parameterization diagnostics. No land, river, BLING, aerosol or CMIP-daily output.
+# air-sea fluxes monthly (all monthly atmosphere fields of the full table), global integrals, parameterization diagnostics. No land, river, BLING, aerosol or CMIP-daily output.
 #
 # ---------------- files ----------------
-"grid_spec",            -1,  "months",  1,  "days",  "time"
-"atmos_month",          1,   "months",  1,  "days",  "time"
-"atmos_month_cmip",     1,   "months",  1,  "days",  "time"
-"atmos_scalar",         1,   "months",  1,  "days",  "time"
-"atmos_global_cmip",    1,   "months",  1,  "days",  "time"
-"ocean_static",         -1,  "months",  1,  "days",  "time" # ocean_static is a protected name. Do not change this line.
-"ocean_daily",          1,   "days",    1,  "days",  "time"
-"ocean_month",          1,   "months",  1,  "days",  "time"
-"ocean_annual",         12,  "months",  1,  "days",  "time"
-"ocean_annual_z",       12,  "months",  1,  "days",  "time"
-"ocean_annual_rho2",    12,  "months",  1,  "days",  "time"
-"ocean_scalar_month",   1,   "months",  1,  "days",  "time"
-"ocean_scalar_annual",  12,  "months",  1,  "days",  "time"
-"ocean_Drake_Passage",  1,   "days",    1,  "days",  "time"
-"ice_month",            1,   "months",  1,  "days",  "time"
-"ice_static",           -1,  "months",  1,  "days",  "time"
+"grid_spec",            -1,  "months",  1,  "days",  "time"  # atmosphere grid (static)
+"atmos_month",          1,   "months",  1,  "days",  "time"  # monthly atmosphere, model levels
+"atmos_month_cmip",     1,   "months",  1,  "days",  "time"  # monthly atmosphere surface/TOA (CMIP names)
+"atmos_level_cmip",     1,   "months",  1,  "days",  "time"  # monthly atmosphere on pressure levels
+"atmos_scalar",         1,   "months",  1,  "days",  "time"  # global atmosphere scalars
+"atmos_global_cmip",    1,   "months",  1,  "days",  "time"  # global atmosphere means
+"ocean_static",             -1,   "months",  1,  "days",  "time"              # ocean_static is a protected name. Do not change this line.
+"ocean_daily",     1,   "days",    1,  "days",  "time" # daily ocean surface
+"ocean_month",          1,   "months",  1,  "days",  "time"  # monthly ocean 2D
+"ocean_annual",         12,  "months",  1,  "days",  "time"  # annual ocean 3D, native layers
+"ocean_annual_z",       12,  "months",  1,  "days",  "time"  # annual ocean 3D, z levels
+"ocean_annual_rho2",    12,  "months",  1,  "days",  "time"  # annual ocean 3D, sigma2 density
+"ocean_month_z",        1,   "months",  1,  "days",  "time"  # monthly ocean 3D, z levels
+"ocean_month_rho2",     1,   "months",  1,  "days",  "time"  # monthly ocean 3D, sigma2 density
+"ocean_scalar_month",   1,   "months",  1,  "days",  "time"  # monthly global ocean scalars
+"ocean_scalar_annual",  12,  "months",  1,  "days",  "time"  # annual global ocean scalars
+"ocean_Drake_Passage",  1,   "days",    1,  "days",  "time"  # daily Drake Passage section
+"ice_month",            1,   "months",  1,  "days",  "time"  # monthly sea ice
+"ice_static",           -1,  "months",  1,  "days",  "time"  # sea-ice grid (static)
+"land_static",                   -1, "months", 1, "days", "time"
+"land_month",                    1, "months", 1, "days", "time"
+"land_month_inst",               1, "months", 1, "days", "time"
+"land_static_sg",                -1, "months", 1, "days", "time"
+"river_static",                  -1, "months", 1, "days", "time"
+"river_month",                   1, "months", 1, "days", "time"
+"river_month_inst",              1, "months", 1, "days", "time"
+"land_month_cmip",               1, "months", 1, "days", "time"
+"atmos_static_cmip",             -1, "months", 1, "days", "time"
+"land_static_cmip",              -1, "months", 1, "days", "time"
+"river_static_cmip",             -1, "months", 1, "days", "time"
+"land_month_past",               1, "months", 1, "days", "time"
+"land_month_inst_past",          1, "months", 1, "days", "time"
+"land_month_crop",               1, "months", 1, "days", "time"
+"land_month_inst_crop",          1, "months", 1, "days", "time"
+"land_month_ntrl",               1, "months", 1, "days", "time"
+"land_month_inst_ntrl",          1, "months", 1, "days", "time"
+"lumip_Lmon_psl",                1, "months", 1, "days", "time"
+"lumip_Lyr_psl",                 12, "months", 1, "days", "time"
+"lumip_Lmon_crp",                1, "months", 1, "days", "time"
+"lumip_Lyr_crp",                 12, "months", 1, "days", "time"
+"lumip_Lmon_pst",                1, "months", 1, "days", "time"
+"lumip_Lyr_pst",                 12, "months", 1, "days", "time"
+"lumip_Lyr",                     12, "months", 1, "days", "time"
+"ocean_Barents_opening",         1, "days", 1, "days", "time"
+"ocean_Bering_Strait",           1, "days", 1, "days", "time"
+"ocean_Windward_Passage",        1, "days", 1, "days", "time"
+"ocean_Davis_Strait",            1, "days", 1, "days", "time"
+"ocean_Denmark_Strait",          1, "days", 1, "days", "time"
+"ocean_English_Channel",         1, "days", 1, "days", "time"
+"ocean_Faroe_Scotland",          1, "days", 1, "days", "time"
+"ocean_Florida_Bahamas",         1, "days", 1, "days", "time"
+"ocean_Fram_Strait",             1, "days", 1, "days", "time"
+"ocean_Gibraltar_Strait",        1, "days", 1, "days", "time"
+"ocean_Iceland_Faroe_V",         1, "days", 1, "days", "time"
+"ocean_Iceland_Faroe_U",         1, "days", 1, "days", "time"
+"ocean_Indonesian_Throughflow",  1, "days", 1, "days", "time"
+"ocean_Mozambique_Channel",      1, "days", 1, "days", "time"
+"ocean_Pacific_undercurrent",    1, "days", 1, "days", "time"
+"ocean_Taiwan_Luzon",            1, "days", 1, "days", "time"
+"ocean_Agulhas_section",         1, "days", 1, "days", "time"
+"ocean_Iceland_Norway",          1, "days", 1, "days", "time"
+"ocean_month_snap",              1, "months", 1, "days", "time"
 #
 # ---------------- atmosphere: grid ----------------
-"dynamics",  "grid_lon",   "grid_lon",   "grid_spec",  "all",  .false.,  "none",  2
+"dynamics",  "grid_lon",   "grid_lon",   "grid_spec",  "all",  .false.,  "none",  2  # cell-corner and cell-center lon/lat
 "dynamics",  "grid_lat",   "grid_lat",   "grid_spec",  "all",  .false.,  "none",  2
 "dynamics",  "grid_lont",  "grid_lont",  "grid_spec",  "all",  .false.,  "none",  2
 "dynamics",  "grid_latt",  "grid_latt",  "grid_spec",  "all",  .false.,  "none",  2
-"dynamics",  "area",       "area",       "grid_spec",  "all",  .false.,  "none",  2
-"dynamics",  "bk",         "bk",         "grid_spec",  "all",  .false.,  "none",  2
+"dynamics",  "area",       "area",       "grid_spec",  "all",  .false.,  "none",  2  # cell area
+"dynamics",  "bk",         "bk",         "grid_spec",  "all",  .false.,  "none",  2  # hybrid vertical coordinate (bk, pk)
 "dynamics",  "pk",         "pk",         "grid_spec",  "all",  .false.,  "none",  2
-"flux",      "sftlf",      "sftlf",      "grid_spec",  "all",  .false.,  "none",  2
-"atmos",     "orog",       "orog",       "grid_spec",  "all",  .false.,  "none",  2
-# ---------------- atmosphere: monthly 3D (model levels) ----------------
-"dynamics",  "bk",         "bk",         "atmos_month",  "all",  .false.,  "none",  2
-"dynamics",  "pk",         "pk",         "atmos_month",  "all",  .false.,  "none",  2
-"flux",      "land_mask",  "land_mask",  "atmos_month",  "all",  .false.,  "none",  2
-"dynamics",  "zsurf",      "zsurf",      "atmos_month",  "all",  .false.,  "none",  2
-"dynamics",  "ps",         "ps",         "atmos_month",  "all",  .true.,   "none",  2
-"dynamics",  "temp",       "temp",       "atmos_month",  "all",  .true.,   "none",  2
-"dynamics",  "ucomp",      "ucomp",      "atmos_month",  "all",  .true.,   "none",  2
-"dynamics",  "vcomp",      "vcomp",      "atmos_month",  "all",  .true.,   "none",  2
-"dynamics",  "sphum",      "sphum",      "atmos_month",  "all",  .true.,   "none",  2
-"dynamics",  "omega",      "omega",      "atmos_month",  "all",  .true.,   "none",  2
-"flux",      "ice_mask",   "ice_mask",   "atmos_month",  "all",  .true.,   "none",  2
-# ---------------- atmosphere: monthly 2D surface, air-sea fluxes, TOA ----------------
-"flux",       "tas",        "tas",        "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "ts",         "ts",         "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "psl",        "psl",        "atmos_month_cmip",  "all",  .true.,   "none",  2
-"atmos",      "ps",         "ps",         "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "uas",        "uas",        "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "vas",        "vas",        "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "height10m",  "height10m",  "atmos_month_cmip",  "all",  .false.,  "none",  1
-"flux",       "height2m",   "height2m",   "atmos_month_cmip",  "all",  .false.,  "none",  1
-"moist",      "pr",         "pr",         "atmos_month_cmip",  "all",  .true.,   "none",  2
-"moist",      "prsn",       "prsn",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "evspsbl",    "evspsbl",    "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "tauu",       "tauu",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "tauv",       "tauv",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "hfls",       "hfls",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"flux",       "hfss",       "hfss",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rlds",       "rlds",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rlus",       "rlus",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rsds",       "rsds",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rsus",       "rsus",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rsdt",       "rsdt",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rsut",       "rsut",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rlut",       "rlut",       "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rsutcs",     "rsutcs",     "atmos_month_cmip",  "all",  .true.,   "none",  2
-"radiation",  "rlutcs",     "rlutcs",     "atmos_month_cmip",  "all",  .true.,   "none",  2
-"moist",      "clt",        "clt",        "atmos_month_cmip",  "all",  .true.,   "none",  2
-"moist",      "clwvi",      "clwvi",      "atmos_month_cmip",  "all",  .true.,   "none",  2
-"moist",      "prw",        "prw",        "atmos_month_cmip",  "all",  .true.,   "none",  2
+"flux",      "sftlf",      "sftlf",      "grid_spec",  "all",  .false.,  "none",  2  # land fraction
+"atmos",     "orog",       "orog",       "grid_spec",  "all",  .false.,  "none",  2  # surface orography
+# ---------------- atmosphere: atmos_month (monthly, model levels) ----------------
+"dynamics",             "bk",               "bk",               "atmos_month",  "all",  .false.,  "none",  2  # vertical coordinate sigma value
+"dynamics",             "pk",               "pk",               "atmos_month",  "all",  .false.,  "none",  2  # pressure part of the hybrid coordinate [pascal]
+"flux",                 "land_mask",        "land_mask",        "atmos_month",  "all",  .false.,  "none",  2  # fractional amount of land
+"dynamics",             "zsurf",            "zsurf",            "atmos_month",  "all",  .false.,  "none",  2  # surface height [m]
+"dynamics",             "ps",               "ps",               "atmos_month",  "all",  .true.,   "none",  2  # surface pressure [Pa]
+"dynamics",             "temp",             "temp",             "atmos_month",  "all",  .true.,   "none",  2  # temperature [K]
+"dynamics",             "ucomp",            "ucomp",            "atmos_month",  "all",  .true.,   "none",  2  # zonal wind [m/sec]
+"dynamics",             "vcomp",            "vcomp",            "atmos_month",  "all",  .true.,   "none",  2  # meridional wind [m/sec]
+"dynamics",             "sphum",            "sphum",            "atmos_month",  "all",  .true.,   "none",  2  # specific humidity [kg/kg]
+"dynamics",             "omega",            "omega",            "atmos_month",  "all",  .true.,   "none",  2  # omega [Pa/s]
+"dynamics",             "cld_amt",          "cld_amt",          "atmos_month",  "all",  .true.,   "none",  2  # cloud fraction
+"dynamics",             "liq_wat",          "liq_wat",          "atmos_month",  "all",  .true.,   "none",  2  # cloud liquid specific humidity [kg/kg]
+"dynamics",             "ice_wat",          "ice_wat",          "atmos_month",  "all",  .true.,   "none",  2  # cloud ice water specific humidity [kg/kg]
+"dynamics",             "liq_drp",          "liq_drp",          "atmos_month",  "all",  .true.,   "none",  2  # cloud droplet
+"dynamics",             "slp",              "slp_dyn",          "atmos_month",  "all",  .true.,   "none",  2  # sea-level pressure [mb]
+"moist",                "uw_precip",        "uw_precip",        "atmos_month",  "all",  .true.,   "none",  2  # Precipitation rate from uw shallow [kg/m2/s]
+"uw_conv",              "cbmf_uwc",         "cbmf_uwc",         "atmos_month",  "all",  .true.,   "none",  2  # Cloud-base mass flux from uw_conv [kg/m2/s]
+"uw_conv",              "prec_uwd",         "prec_uwd",         "atmos_month",  "all",  .true.,   "none",  2  # Precipitation rate from deep plume [kg/m2/sec]
+"moist",                "enth_ls_col",      "enth_ls_col",      "atmos_month",  "all",  .true.,   "none",  2  # Column enthalpy tendency from strat cloud [W/m2]
+"moist",                "enth_uw_col",      "enth_uw_col",      "atmos_month",  "all",  .true.,   "none",  2  # Column enthalpy tendency from UW convection [W/m2]
+"moist",                "enth_conv_col",    "enth_conv_col",    "atmos_month",  "all",  .true.,   "none",  2  # Column enthalpy tendency from convection [W/m2]
+"moist",                "wat_ls_col",       "wat_ls_col",       "atmos_month",  "all",  .true.,   "none",  2  # Column total water tendency from strat cloud [kg/m2/s]
+"moist",                "wat_uw_col",       "wat_uw_col",       "atmos_month",  "all",  .true.,   "none",  2  # Column total water tendency from UW convection [kg(h2o)/m2/s]
+"moist",                "wat_conv_col",     "wat_conv_col",     "atmos_month",  "all",  .true.,   "none",  2  # Column total water tendency from convection [kg(h2o)/m2/s]
+"flux",                 "ice_mask",         "ice_mask",         "atmos_month",  "all",  .true.,   "none",  2  # fractional amount of sea ice
+"flux",                 "lwflx",            "lwflx",            "atmos_month",  "all",  .true.,   "none",  2  # net (down-up) longwave flux [w/m2]
+"radiation",            "alb_sfc",          "alb_sfc",          "atmos_month",  "all",  .true.,   "none",  2  # surface albedo [percent]
+"radiation",            "lwup_sfc_clr",     "lwup_sfc_clr",     "atmos_month",  "all",  .true.,   "none",  2  # clear skyLW flux up at surface [watts/m2]
+"radiation",            "swdn_toa_clr",     "swdn_toa_clr",     "atmos_month",  "all",  .true.,   "none",  2  # clear skySW flux down at TOA [watts/m2]
+"radiation",            "qo3_col",          "qo3_col",          "atmos_month",  "all",  .true.,   "none",  2  # ozone column [DU]
+"cloudrad",             "high_cld_amt",     "high_cld_amt",     "atmos_month",  "all",  .true.,   "none",  2  # high cloud amount [percent]
+"cloudrad",             "low_cld_amt",      "low_cld_amt",      "atmos_month",  "all",  .true.,   "none",  2  # low cloud amount [percent]
+"cloudrad",             "mid_cld_amt",      "mid_cld_amt",      "atmos_month",  "all",  .true.,   "none",  2  # mid cloud amount [percent]
+"cloudrad",             "reff_modis",       "reff_modis",       "atmos_month",  "all",  .true.,   "none",  2  # MODIS effective radius [micron]
+"cloudrad",             "reff_modis2",      "reff_modis2",      "atmos_month",  "all",  .true.,   "none",  2  # MODIS effective radius frequency [count]
+"strat",                "droplets",         "droplets",         "atmos_month",  "all",  .true.,   "none",  2  # Droplet number concentration [/cm3]
+"strat",                "aliq",             "aliq",             "atmos_month",  "all",  .true.,   "none",  2  # Cloud fraction for large-scale liquid clouds [dimensionless]
+"GFDL/atmosphere_mod",  "tdt_dyn",          "tdt_dyn",          "atmos_month",  "all",  .true.,   "none",  2  # tdt_dyn [K/s]
+"GFDL/atmosphere_mod",  "qdt_dyn",          "qdt_dyn",          "atmos_month",  "all",  .true.,   "none",  2  # qdt_dyn [kg/kg/s]
+"vert_turb",            "z_pbl",            "z_pbl",            "atmos_month",  "all",  .true.,   "none",  2  # depth of planetary boundary layer [m]
+"vert_turb",            "z_Ri_025",         "z_Ri_025",         "atmos_month",  "all",  .true.,   "none",  2  # Critical bulk Richardson height [m]
+"moist",                "precip",           "precip",           "atmos_month",  "all",  .true.,   "none",  2  # Total precipitation rate [kg/m2/s]
+"moist",                "prec_conv",        "prec_conv",        "atmos_month",  "all",  .true.,   "none",  2  # Precipitation rate from convection [kg(h2o)/m2/s]
+"moist",                "prec_ls",          "prec_ls",          "atmos_month",  "all",  .true.,   "none",  2  # Precipitation rate from strat cloud [kg/m2/s]
+"moist",                "snow_tot",         "snow_tot",         "atmos_month",  "all",  .true.,   "none",  2  # Frozen precip rate from all sources [kg(h2o)/m2/s]
+"moist",                "snow_conv",        "snow_conv",        "atmos_month",  "all",  .true.,   "none",  2  # Frozen precip rate from convection [kg(h2o)/m2/s]
+"moist",                "snow_ls",          "snow_ls",          "atmos_month",  "all",  .true.,   "none",  2  # Frozen precip rate from strat cloud [kg/m2/s]
+"moist",                "WVP",              "WVP",              "atmos_month",  "all",  .true.,   "none",  2  # Column integrated water vapor [kg/m2]
+"moist",                "LWP",              "LWP",              "atmos_month",  "all",  .true.,   "none",  2  # Liquid Water Path [kg m-2]
+"moist",                "IWP",              "IWP",              "atmos_month",  "all",  .true.,   "none",  2  # Ice Water Path [kg m-2]
+"moist",                "WP_all_clouds",    "WP_all_clouds",    "atmos_month",  "all",  .true.,   "none",  2  # Total  water path -- all clouds + ls precip [kg/m2]
+"moist",                "IWP_all_clouds",   "IWP_all_clouds",   "atmos_month",  "all",  .true.,   "none",  2  # Ice water path -- all clouds + ls snow [kg/m2]
+"cloudrad",             "tot_cld_amt",      "tot_cld_amt",      "atmos_month",  "all",  .true.,   "none",  2  # total cloud amount [percent]
+"flux",                 "slp",              "slp",              "atmos_month",  "all",  .true.,   "none",  2  # sea level pressure [pa]
+"flux",                 "evap",             "evap",             "atmos_month",  "all",  .true.,   "none",  2  # evaporation rate [kg/m2/s]
+"flux",                 "shflx",            "shflx",            "atmos_month",  "all",  .true.,   "none",  2  # sensible heat flux [w/m2]
+"flux",                 "t_surf",           "t_surf",           "atmos_month",  "all",  .true.,   "none",  2  # surface temperature [deg_k]
+"flux",                 "t_ref",            "t_ref",            "atmos_month",  "all",  .true.,   "none",  2  # temperature at 2 m [deg_k]
+"flux",                 "q_ref",            "q_ref",            "atmos_month",  "all",  .true.,   "none",  2  # specific humidity at 2 m [kg/kg]
+"flux",                 "u_ref",            "u_ref",            "atmos_month",  "all",  .true.,   "none",  2  # zonal wind component at 10 m [m/s]
+"flux",                 "v_ref",            "v_ref",            "atmos_month",  "all",  .true.,   "none",  2  # meridional wind component at 10 m [m/s]
+"flux",                 "wind_ref",         "wind_ref",         "atmos_month",  "all",  .true.,   "none",  2  # absolute value of wind at 10 m [m/s]
+"flux",                 "rh_ref",           "rh_ref",           "atmos_month",  "all",  .true.,   "none",  2  # relative humidity at 2 m [percent]
+"flux",                 "tau_x",            "tau_x",            "atmos_month",  "all",  .true.,   "none",  2  # zonal wind stress [pa]
+"flux",                 "tau_y",            "tau_y",            "atmos_month",  "all",  .true.,   "none",  2  # meridional wind stress [pa]
+"radiation",            "lwdn_sfc",         "lwdn_sfc",         "atmos_month",  "all",  .true.,   "none",  2  # LW flux down at surface [watts/m2]
+"radiation",            "lwup_sfc",         "lwup_sfc",         "atmos_month",  "all",  .true.,   "none",  2  # LW flux up at surface [watts/m2]
+"radiation",            "swdn_sfc",         "swdn_sfc",         "atmos_month",  "all",  .true.,   "none",  2  # SW flux down at surface [watts/m2]
+"radiation",            "swup_sfc",         "swup_sfc",         "atmos_month",  "all",  .true.,   "none",  2  # SW flux up at surface [watts/m2]
+"radiation",            "olr",              "olr",              "atmos_month",  "all",  .true.,   "none",  2  # outgoing longwave radiation [watts/m2]
+"radiation",            "swdn_toa",         "swdn_toa",         "atmos_month",  "all",  .true.,   "none",  2  # SW flux down at TOA [watts/m2]
+"radiation",            "swup_toa",         "swup_toa",         "atmos_month",  "all",  .true.,   "none",  2  # SW flux up at TOA [watts/m2]
+"radiation",            "lwdn_sfc_clr",     "lwdn_sfc_clr",     "atmos_month",  "all",  .true.,   "none",  2  # clear skyLW flux down at surface [watts/m2]
+"radiation",            "swdn_sfc_clr",     "swdn_sfc_clr",     "atmos_month",  "all",  .true.,   "none",  2  # clear skySW flux down at surface [watts/m2]
+"radiation",            "swup_sfc_clr",     "swup_sfc_clr",     "atmos_month",  "all",  .true.,   "none",  2  # clear skySW flux up at surface [watts/m2]
+"radiation",            "olr_clr",          "olr_clr",          "atmos_month",  "all",  .true.,   "none",  2  # clear skyoutgoing longwave radiation [watts/m2]
+"radiation",            "swup_toa_clr",     "swup_toa_clr",     "atmos_month",  "all",  .true.,   "none",  2  # clear skySW flux up at TOA [watts/m2]
+"radiation",            "swup_toa_ad_clr",  "swup_toa_ad_clr",  "atmos_month",  "all",  .true.,   "none",  2  # clear sky SW flux up at TOA without aerosol [watts/m2]
+"radiation",            "swdn_sfc_ad_clr",  "swdn_sfc_ad_clr",  "atmos_month",  "all",  .true.,   "none",  2  # clear sky SW flux down at surface without aerosol [watts/m2]
+"radiation",            "swup_sfc_ad_clr",  "swup_sfc_ad_clr",  "atmos_month",  "all",  .true.,   "none",  2  # clear sky SW flux up at surface without aerosol [watts/m2]
+"radiation",            "lwsfc_ad_clr",     "lwsfc_ad_clr",     "atmos_month",  "all",  .true.,   "none",  2  # clear sky Net LW flux at surface  without aerosol [watts/m2]
+"radiation",            "lwtoa_ad_clr",     "lwtoa_ad_clr",     "atmos_month",  "all",  .true.,   "none",  2  # clear sky Net LW flux at TOA (olr) without aerosol [watts/m2]
+"radiation",            "swup_toa_ad",      "swup_toa_ad",      "atmos_month",  "all",  .true.,   "none",  2  # SW flux up at TOA without aerosol [watts/m2]
+"radiation",            "swdn_sfc_ad",      "swdn_sfc_ad",      "atmos_month",  "all",  .true.,   "none",  2  # SW flux down at surface without aerosol [watts/m2]
+"radiation",            "swup_sfc_ad",      "swup_sfc_ad",      "atmos_month",  "all",  .true.,   "none",  2  # SW flux up at surface without aerosol [watts/m2]
+"radiation",            "lwsfc_ad",         "lwsfc_ad",         "atmos_month",  "all",  .true.,   "none",  2  # Net LW flux at surface  without aerosol [watts/m2]
+"radiation",            "lwtoa_ad",         "lwtoa_ad",         "atmos_month",  "all",  .true.,   "none",  2  # Net LW flux at TOA (olr) without aerosol [watts/m2]
+# ---------------- atmosphere: atmos_month_cmip (monthly 2D surface, air-sea fluxes, TOA) ----------------
+"flux",              "tas",          "tas",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Near-Surface Air Temperature [K]
+"flux",              "ts",           "ts",           "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Temperature [K]
+"flux",              "psl",          "psl",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Sea Level Pressure [Pa]
+"atmos",             "ps",           "ps",           "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Air Pressure [Pa]
+"flux",              "uas",          "uas",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Eastward Near-Surface Wind [m s-1]
+"flux",              "height10m",    "height10m",    "atmos_month_cmip",  "all",  .false.,  "none",  1  # Height [m]
+"flux",              "vas",          "vas",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Northward Near-Surface Wind [m s-1]
+"flux",              "sfcWind",      "sfcWind",      "atmos_month_cmip",  "all",  .true.,   "none",  2  # Near-Surface Wind Speed [m s-1]
+"flux",              "hurs",         "hurs",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Near-Surface Relative Humidity [%]
+"flux",              "height2m",     "height2m",     "atmos_month_cmip",  "all",  .false.,  "none",  1  # Height [m]
+"flux",              "huss",         "huss",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Near-Surface Specific Humidity [1.0]
+"moist",             "pr",           "pr",           "atmos_month_cmip",  "all",  .true.,   "none",  2  # Precipitation [kg m-2 s-1]
+"moist",             "prsn",         "prsn",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Snowfall Flux [kg m-2 s-1]
+"moist",             "prc",          "prc",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Convective Precipitation [kg m-2 s-1]
+"flux",              "evspsbl",      "evspsbl",      "atmos_month_cmip",  "all",  .true.,   "none",  2  # Evaporation [kg m-2 s-1]
+"flux",              "tauu",         "tauu",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Downward Eastward Wind Stress [Pa]
+"flux",              "tauv",         "tauv",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Downward Northward Wind Stress [Pa]
+"flux",              "hfls",         "hfls",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Upward Latent Heat Flux [W m-2]
+"flux",              "hfss",         "hfss",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Upward Sensible Heat Flux [W m-2]
+"radiation",         "rlds",         "rlds",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Downwelling Longwave Radiation [W m-2]
+"radiation",         "rlus",         "rlus",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Upwelling Longwave Radiation [W m-2]
+"radiation",         "rsds",         "rsds",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Downwelling Shortwave Radiation [W m-2]
+"radiation",         "rsus",         "rsus",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Upwelling Shortwave Radiation [W m-2]
+"radiation",         "rsdscs",       "rsdscs",       "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Downwelling Clear-Sky Shortwave Radiation [W m-2]
+"radiation",         "rsuscs",       "rsuscs",       "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Upwelling Clear-Sky Shortwave Radiation [W m-2]
+"radiation",         "rldscs",       "rldscs",       "atmos_month_cmip",  "all",  .true.,   "none",  2  # Surface Downwelling Clear-Sky Longwave Radiation [W m-2]
+"radiation",         "rsdt",         "rsdt",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # TOA Incident Shortwave Radiation [W m-2]
+"radiation",         "rsut",         "rsut",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # TOA Outgoing Shortwave Radiation [W m-2]
+"radiation",         "rlut",         "rlut",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # TOA Outgoing Longwave Radiation [W m-2]
+"radiation",         "rlutcs",       "rlutcs",       "atmos_month_cmip",  "all",  .true.,   "none",  2  # TOA Outgoing Clear-Sky Longwave Radiation [W m-2]
+"radiation",         "rsutcs",       "rsutcs",       "atmos_month_cmip",  "all",  .true.,   "none",  2  # TOA Outgoing Clear-Sky Shortwave Radiation [W m-2]
+"moist",             "prw",          "prw",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Water Vapor Path [kg m-2]
+"moist",             "clt",          "clt",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Total Cloud Cover Percentage [%]
+"moist",             "clwvi",        "clwvi",        "atmos_month_cmip",  "all",  .true.,   "none",  2  # Condensed Water Path [kg m-2]
+"moist",             "clivi",        "clivi",        "atmos_month_cmip",  "all",  .true.,   "none",  2  # Ice Water Path [kg m-2]
+"radiation",         "rtmt",         "rtmt",         "atmos_month_cmip",  "all",  .true.,   "none",  2  # Net Downward Flux at Top of Model [W m-2]
+"moist",             "ccb",          "ccb",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Air Pressure at Convective Cloud Base [Pa]
+"moist",             "cct",          "cct",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Air Pressure at Convective Cloud Top [Pa]
+"moist",             "ci",           "ci",           "atmos_month_cmip",  "all",  .true.,   "none",  2  # Fraction of Time Convection Occurs in Cell [1.0]
+"uw_conv",           "sci_uw",       "sci",          "atmos_month_cmip",  "all",  .true.,   "none",  2  # Fraction of Time Shallow Convection Occurs [1.0]
+"atmos_plev19",      "ta",           "ta_unmsk",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # Air Temperature [K]
+"atmos_plev19",      "ua",           "ua_unmsk",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # Eastward Wind [m s-1]
+"atmos_plev19",      "va",           "va_unmsk",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # Northward Wind [m s-1]
+"atmos_plev19",      "hus",          "hus_unmsk",    "atmos_month_cmip",  "all",  .true.,   "none",  2  # Specific Humidity [1.0]
+"moist_plev19",      "hur",          "hur_unmsk",    "atmos_month_cmip",  "all",  .true.,   "none",  2  # Relative Humidity [%]
+"atmos_plev19",      "wap",          "wap_unmsk",    "atmos_month_cmip",  "all",  .true.,   "none",  2  # omega (=dp/dt) [Pa s-1]
+"atmos_plev19",      "zg",           "zg_unmsk",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # Geopotential Height [m]
+"radiation_plev19",  "o3",           "o3_unmsk",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # Ozone Volume Mixing Ratio [mol mol-1]
+"cosp",              "tclisccp",     "cltisccp",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP Total Cloud Cover Percentage [%]
+"cosp",              "albisccp",     "albisccp",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP Mean Cloud Albedo (*CPCT) [1.0]
+"cosp",              "ctpisccp",     "pctisccp",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP Mean Cloud Top Pressure (*CPCT) [Pa]
+"cosp",              "clisccp_1_1",  "clisccp_1_1",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.0-0.3, p 1000-800 hPa [%]
+"cosp",              "clisccp_2_1",  "clisccp_2_1",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.3-1.3, p 1000-800 hPa [%]
+"cosp",              "clisccp_3_1",  "clisccp_3_1",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 1.3-3.6, p 1000-800 hPa [%]
+"cosp",              "clisccp_4_1",  "clisccp_4_1",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 3.6-9.4, p 1000-800 hPa [%]
+"cosp",              "clisccp_5_1",  "clisccp_5_1",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 9.4-23.0, p 1000-800 hPa [%]
+"cosp",              "clisccp_6_1",  "clisccp_6_1",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 23.0-60.0, p 1000-800 hPa [%]
+"cosp",              "clisccp_7_1",  "clisccp_7_1",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau >60, p 1000-800 hPa [%]
+"cosp",              "clisccp_1_2",  "clisccp_1_2",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.0-0.3, p 800-680 hPa [%]
+"cosp",              "clisccp_2_2",  "clisccp_2_2",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.3-1.3, p 800-680 hPa [%]
+"cosp",              "clisccp_3_2",  "clisccp_3_2",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 1.3-3.6, p 800-680 hPa [%]
+"cosp",              "clisccp_4_2",  "clisccp_4_2",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 3.6-9.4, p 800-680 hPa [%]
+"cosp",              "clisccp_5_2",  "clisccp_5_2",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 9.4-23.0, p 800-680 hPa [%]
+"cosp",              "clisccp_6_2",  "clisccp_6_2",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 23.0-60.0, p 800-680 hPa [%]
+"cosp",              "clisccp_7_2",  "clisccp_7_2",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau >60, p 800-680 hPa [%]
+"cosp",              "clisccp_1_3",  "clisccp_1_3",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.0-0.3, p 680-560 hPa [%]
+"cosp",              "clisccp_2_3",  "clisccp_2_3",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.3-1.3, p 680-560 hPa [%]
+"cosp",              "clisccp_3_3",  "clisccp_3_3",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 1.3-3.6, p 680-560 hPa [%]
+"cosp",              "clisccp_4_3",  "clisccp_4_3",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 3.6-9.4, p 680-560 hPa [%]
+"cosp",              "clisccp_5_3",  "clisccp_5_3",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 9.4-23.0, p 680-560 hPa [%]
+"cosp",              "clisccp_6_3",  "clisccp_6_3",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 23.0-60.0, p 680-560 hPa [%]
+"cosp",              "clisccp_7_3",  "clisccp_7_3",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau >60, p 680-560 hPa [%]
+"cosp",              "clisccp_1_4",  "clisccp_1_4",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.0-0.3, p 560-440 hPa [%]
+"cosp",              "clisccp_2_4",  "clisccp_2_4",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.3-1.3, p 560-440 hPa [%]
+"cosp",              "clisccp_3_4",  "clisccp_3_4",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 1.3-3.6, p 560-440 hPa [%]
+"cosp",              "clisccp_4_4",  "clisccp_4_4",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 3.6-9.4, p 560-440 hPa [%]
+"cosp",              "clisccp_5_4",  "clisccp_5_4",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 9.4-23.0, p 560-440 hPa [%]
+"cosp",              "clisccp_6_4",  "clisccp_6_4",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 23.0-60.0, p 560-440 hPa [%]
+"cosp",              "clisccp_7_4",  "clisccp_7_4",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau >60, p 560-440 hPa [%]
+"cosp",              "clisccp_1_5",  "clisccp_1_5",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.0-0.3, p 440-310 hPa [%]
+"cosp",              "clisccp_2_5",  "clisccp_2_5",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.3-1.3, p 440-310 hPa [%]
+"cosp",              "clisccp_3_5",  "clisccp_3_5",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 1.3-3.6, p 440-310 hPa [%]
+"cosp",              "clisccp_4_5",  "clisccp_4_5",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 3.6-9.4, p 440-310 hPa [%]
+"cosp",              "clisccp_5_5",  "clisccp_5_5",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 9.4-23.0, p 440-310 hPa [%]
+"cosp",              "clisccp_6_5",  "clisccp_6_5",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 23.0-60.0, p 440-310 hPa [%]
+"cosp",              "clisccp_7_5",  "clisccp_7_5",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau >60, p 440-310 hPa [%]
+"cosp",              "clisccp_1_6",  "clisccp_1_6",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.0-0.3, p 310-180 hPa [%]
+"cosp",              "clisccp_2_6",  "clisccp_2_6",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.3-1.3, p 310-180 hPa [%]
+"cosp",              "clisccp_3_6",  "clisccp_3_6",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 1.3-3.6, p 310-180 hPa [%]
+"cosp",              "clisccp_4_6",  "clisccp_4_6",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 3.6-9.4, p 310-180 hPa [%]
+"cosp",              "clisccp_5_6",  "clisccp_5_6",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 9.4-23.0, p 310-180 hPa [%]
+"cosp",              "clisccp_6_6",  "clisccp_6_6",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 23.0-60.0, p 310-180 hPa [%]
+"cosp",              "clisccp_7_6",  "clisccp_7_6",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau >60, p 310-180 hPa [%]
+"cosp",              "clisccp_1_7",  "clisccp_1_7",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.0-0.3, p 180-0 hPa [%]
+"cosp",              "clisccp_2_7",  "clisccp_2_7",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 0.3-1.3, p 180-0 hPa [%]
+"cosp",              "clisccp_3_7",  "clisccp_3_7",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 1.3-3.6, p 180-0 hPa [%]
+"cosp",              "clisccp_4_7",  "clisccp_4_7",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 3.6-9.4, p 180-0 hPa [%]
+"cosp",              "clisccp_5_7",  "clisccp_5_7",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 9.4-23.0, p 180-0 hPa [%]
+"cosp",              "clisccp_6_7",  "clisccp_6_7",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau 23.0-60.0, p 180-0 hPa [%]
+"cosp",              "clisccp_7_7",  "clisccp_7_7",  "atmos_month_cmip",  "all",  .true.,   "none",  2  # ISCCP cloud fraction: tau >60, p 180-0 hPa [%]
+"cosp",              "cltcalipso",   "cltcalipso",   "atmos_month_cmip",  "all",  .true.,   "none",  2  # CALIPSO Total Cloud Cover Percentage [%]
+"cosp",              "cllcalipso",   "cllcalipso",   "atmos_month_cmip",  "all",  .true.,   "none",  2  # CALIPSO Low Level Cloud Cover Percentage [%]
+"cosp",              "clmcalipso",   "clmcalipso",   "atmos_month_cmip",  "all",  .true.,   "none",  2  # CALIPSO Mid Level Cloud Percentage [%]
+"cosp",              "clhcalipso",   "clhcalipso",   "atmos_month_cmip",  "all",  .true.,   "none",  2  # CALIPSO High Level Cloud Area Percentage [%]
+"cmip",              "ap",           "ap",           "atmos_month_cmip",  "all",  .false.,  "none",  1  # vertical coordinate formula term: ap(k) [Pa]
+"cmip",              "b",            "b",            "atmos_month_cmip",  "all",  .false.,  "none",  1  # vertical coordinate formula term: b(k) [1.0]
+"cmip",              "ap_bnds",      "ap_bnds",      "atmos_month_cmip",  "all",  .false.,  "none",  1  # vertical coordinate formula term: ap(k+1/2) [Pa]
+"cmip",              "b_bnds",       "b_bnds",       "atmos_month_cmip",  "all",  .false.,  "none",  1  # vertical coordinate formula term: b(k+1/2) [1.0]
+"cmip",              "lev_bnds",     "lev_bnds",     "atmos_month_cmip",  "all",  .false.,  "none",  1  # hybrid sigma pressure coordinate [1.0]
+"cosp",              "clcalipso",    "clcalipso",    "atmos_month_cmip",  "all",  .true.,   "none",  2  # CALIPSO Percentage Cloud Cover (532 nm) [%]
+"damping_plev19",    "utendnogw",    "utendnogw",    "atmos_month_cmip",  "all",  .true.,   "none",  2  # U-tendency Nonorographic Gravity Wave Drag [m s-2]
+"damping_plev19",    "utendogw",     "utendogw",     "atmos_month_cmip",  "all",  .true.,   "none",  2  # U-tendency Orographic Gravity Wave Drag [m s-2]
+# ---------------- atmosphere: atmos_level_cmip (monthly 3D on pressure levels) ----------------
+"cmip",                 "ap",        "ap",        "atmos_level_cmip",  "all",  .false.,  "none",  1  # vertical coordinate formula term: ap(k) [Pa]
+"cmip",                 "b",         "b",         "atmos_level_cmip",  "all",  .false.,  "none",  1  # vertical coordinate formula term: b(k) [1.0]
+"cmip",                 "ap_bnds",   "ap_bnds",   "atmos_level_cmip",  "all",  .false.,  "none",  1  # vertical coordinate formula term: ap(k+1/2) [Pa]
+"cmip",                 "b_bnds",    "b_bnds",    "atmos_level_cmip",  "all",  .false.,  "none",  1  # vertical coordinate formula term: b(k+1/2) [1.0]
+"cmip",                 "lev_bnds",  "lev_bnds",  "atmos_level_cmip",  "all",  .false.,  "none",  1  # hybrid sigma pressure coordinate [1.0]
+"cmip",                 "ap_half",   "ap_half",   "atmos_level_cmip",  "all",  .false.,  "none",  1  # (not written)
+"cmip",                 "b_half",    "b_half",    "atmos_level_cmip",  "all",  .false.,  "none",  1  # (not written)
+"atmos",                "ps",        "ps",        "atmos_level_cmip",  "all",  .true.,   "none",  2  # Surface Air Pressure [Pa]
+"moist",                "cl",        "cl",        "atmos_level_cmip",  "all",  .true.,   "none",  2  # Percentage Cloud Cover [%]
+"moist",                "clw",       "clw",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Mass Fraction of Cloud Liquid Water [kg kg-1]
+"moist",                "cli",       "cli",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Mass Fraction of Cloud Ice [kg kg-1]
+"moist",                "mc",        "mc",        "atmos_level_cmip",  "all",  .true.,   "none",  2  # Convective Mass Flux [kg m-2 s-1]
+"phys",                 "pfull",     "pfull",     "atmos_level_cmip",  "all",  .true.,   "none",  2  # Pressure on Model Levels [Pa]
+"phys",                 "phalf",     "phalf",     "atmos_level_cmip",  "all",  .true.,   "none",  2  # Pressure on Model Half-Levels [Pa]
+"radiation",            "rsu",       "rsu",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Upwelling Shortwave Radiation [W m-2]
+"radiation",            "rsd",       "rsd",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Downwelling Shortwave Radiation [W m-2]
+"radiation",            "rsucs",     "rsucs",     "atmos_level_cmip",  "all",  .true.,   "none",  2  # Upwelling Clear-Sky Shortwave Radiation [W m-2]
+"radiation",            "rsdcs",     "rsdcs",     "atmos_level_cmip",  "all",  .true.,   "none",  2  # Downwelling Clear-Sky Shortwave Radiation [W m-2]
+"atmos",                "ta",        "ta",        "atmos_level_cmip",  "all",  .true.,   "none",  2  # Air Temperature [K]
+"GFDL/atmosphere_mod",  "tnt",       "tnt",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature [K s-1]
+"GFDL/atmosphere_mod",  "tnta",      "tnta",      "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature due to Advection [K s-1]
+"phys",                 "tntmp",     "tntmp",     "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature due to Model Physics [K s-1]
+"radiation",            "tntr",      "tntr",      "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature due to Radiative Heating [K s-1]
+"moist",                "tntc",      "tntc",      "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature Due to Convection [K s-1]
+"moist",                "hur",       "hur",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Relative Humidity [%]
+"atmos",                "hus",       "hus",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Specific Humidity [1.0]
+"GFDL/atmosphere_mod",  "tnhus",     "tnhus",     "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Specific Humidity [s-1]
+"GFDL/atmosphere_mod",  "tnhusa",    "tnhusa",    "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Specific Humidity due to Advection [s-1]
+"moist",                "tnhusc",    "tnhusc",    "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Specific Humidity Due to Convection [s-1]
+"phys",                 "tnhusmp",   "tnhusmp",   "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Specific Humidity due to Model Physics [s-1]
+"vert_turb",            "evu",       "evu",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Eddy Viscosity Coefficient for Momentum Variables [m2 s-1]
+"vert_turb",            "edt",       "edt",       "atmos_level_cmip",  "all",  .true.,   "none",  2  # Eddy Diffusivity Coefficient for Temperature Variable [m2 s-1]
+"radiation",            "tntrlcs",   "tntrlcs",   "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature due to Clear Sky Longwave Radiative Heating [K s-1]
+"radiation",            "tntrscs",   "tntrscs",   "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature due to Clear Sky Shortwave Radiative Heating [K s-1]
+"vert_diff",            "tntpbl",    "tntpbl",    "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature Due to Boundary Layer Mixing [K s-1]
+"moist",                "tntscp",    "tntscp",    "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Air Temperature Due to Stratiform Clouds and Precipitation [K s-1]
+"vert_diff",            "tnhuspbl",  "tnhuspbl",  "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Specific Humidity Due to Boundary Layer Mixing [s-1]
+"moist",                "tnhusscp",  "tnhusscp",  "atmos_level_cmip",  "all",  .true.,   "none",  2  # Tendency of Specific Humidity Due to Stratiform Clouds and Precipitation [s-1]
 # ---------------- atmosphere: global integrals (as in validation/) ----------------
-"radiation",     "rrvco2",          "rrvco2",          "atmos_scalar",       "all",  .true.,   "none",  2
+"radiation",     "rrvco2",          "rrvco2",          "atmos_scalar",       "all",  .true.,   "none",  2  # radiatively active gases: CO2 ratio, solar constant, CO2 mass, global CH4/N2O/CFCs
 "radiation",     "solar_constant",  "solar_constant",  "atmos_scalar",       "all",  .true.,   "none",  2
 "radiation",     "co2mass",         "co2mass",         "atmos_scalar",       "all",  .true.,   "none",  2
 "radiation",     "ch4global",       "ch4global",       "atmos_scalar",       "all",  .true.,   "none",  2
@@ -82,27 +328,27 @@ CM4_piControl_C
 "radiation",     "cfc12global",     "cfc12global",     "atmos_scalar",       "all",  .true.,   "none",  2
 "radiation",     "hcfc22global",    "hcfc22global",    "atmos_scalar",       "all",  .true.,   "none",  2
 "radiation",     "cfc113global",    "cfc113global",    "atmos_scalar",       "all",  .true.,   "none",  2
-"atmos_global",  "pr",              "pr",              "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "pr",              "pr",              "atmos_global_cmip",  "all",  .true.,   "none",  2  # global means: precipitation (total, convective, snow)
 "atmos_global",  "prc",             "prc",             "atmos_global_cmip",  "all",  .true.,   "none",  2
 "atmos_global",  "prsn",            "prsn",            "atmos_global_cmip",  "all",  .true.,   "none",  2
-"atmos_global",  "rlut",            "rlut",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "rlut",            "rlut",            "atmos_global_cmip",  "all",  .true.,   "none",  2  # global means: TOA LW up, SW up, SW down
 "atmos_global",  "rsut",            "rsut",            "atmos_global_cmip",  "all",  .true.,   "none",  2
 "atmos_global",  "rsdt",            "rsdt",            "atmos_global_cmip",  "all",  .true.,   "none",  2
-"atmos_global",  "rss",             "rss",             "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "rss",             "rss",             "atmos_global_cmip",  "all",  .true.,   "none",  2  # global means: net surface SW and LW
 "atmos_global",  "rls",             "rls",             "atmos_global_cmip",  "all",  .true.,   "none",  2
-"flux",          "height2m",        "height2m",        "atmos_global_cmip",  "all",  .false.,  "none",  1
-"atmos_global",  "hfls",            "hfls",            "atmos_global_cmip",  "all",  .true.,   "none",  2
+"flux",          "height2m",        "height2m",        "atmos_global_cmip",  "all",  .false.,  "none",  1  # 2-m reference height
+"atmos_global",  "hfls",            "hfls",            "atmos_global_cmip",  "all",  .true.,   "none",  2  # global means: latent and sensible heat flux
 "atmos_global",  "hfss",            "hfss",            "atmos_global_cmip",  "all",  .true.,   "none",  2
-"atmos_global",  "ts",              "ts",              "atmos_global_cmip",  "all",  .true.,   "none",  2
+"atmos_global",  "ts",              "ts",              "atmos_global_cmip",  "all",  .true.,   "none",  2  # global means: surface, 2-m and sea-level air temperature
 "atmos_global",  "tas",             "tas",             "atmos_global_cmip",  "all",  .true.,   "none",  2
 "atmos_global",  "tasl",            "tasl",            "atmos_global_cmip",  "all",  .true.,   "none",  2
 #
 # ---------------- ocean: static ----------------
-"ocean_model",  "areacello",     "areacello",     "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "areacello",     "areacello",     "ocean_static",  "all",  "none",  "none",  2  # cell area, ocean depth, ocean fraction, Coriolis
 "ocean_model",  "deptho",        "deptho",        "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "sftof",         "sftof",         "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "Coriolis",      "Coriolis",      "ocean_static",  "all",  "none",  "none",  2
-"ocean_model",  "geolon",        "geolon",        "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "geolon",        "geolon",        "ocean_static",  "all",  "none",  "none",  2  # lon/lat at tracer (h), corner (c), u and v points
 "ocean_model",  "geolat",        "geolat",        "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "geolon_c",      "geolon_c",      "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "geolat_c",      "geolat_c",      "ocean_static",  "all",  "none",  "none",  2
@@ -110,38 +356,39 @@ CM4_piControl_C
 "ocean_model",  "geolat_u",      "geolat_u",      "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "geolon_v",      "geolon_v",      "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "geolat_v",      "geolat_v",      "ocean_static",  "all",  "none",  "none",  2
-"ocean_model",  "wet",           "wet",           "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "wet",           "wet",           "ocean_static",  "all",  "none",  "none",  2  # wet masks at h, c, u, v points
 "ocean_model",  "wet_c",         "wet_c",         "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "wet_u",         "wet_u",         "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "wet_v",         "wet_v",         "ocean_static",  "all",  "none",  "none",  2
-"ocean_model",  "dxt",           "dxt",           "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "dxt",           "dxt",           "ocean_static",  "all",  "none",  "none",  2  # grid spacings at h, u, v points
 "ocean_model",  "dyt",           "dyt",           "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "dxCu",          "dxCu",          "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "dyCu",          "dyCu",          "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "dxCv",          "dxCv",          "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "dyCv",          "dyCv",          "ocean_static",  "all",  "none",  "none",  2
-"ocean_model",  "areacello_cu",  "areacello_cu",  "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "areacello_cu",  "areacello_cu",  "ocean_static",  "all",  "none",  "none",  2  # cell areas at u, v, corner points
 "ocean_model",  "areacello_cv",  "areacello_cv",  "ocean_static",  "all",  "none",  "none",  2
 "ocean_model",  "areacello_bu",  "areacello_bu",  "ocean_static",  "all",  "none",  "none",  2
+"ocean_model",  "hfgeou",        "hfgeou",        "ocean_static",  "all",  "none",  "none",  2  # Upward geothermal heat flux at sea floor [W m-2]
 # ---------------- ocean: global scalars ----------------
-"ocean_model",  "masso",                "masso",                "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "masso",                "masso",                "ocean_scalar_month",   "all",  "mean",  "none",  2  # global ocean mass, volume, mean T and S, mean SST and SSS
 "ocean_model",  "volo",                 "volo",                 "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "thetaoga",             "thetaoga",             "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "soga",                 "soga",                 "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "tosga",                "tosga",                "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "sosga",                "sosga",                "ocean_scalar_month",   "all",  "mean",  "none",  2
-"ocean_model",  "ave_hfds",             "ave_hfds",             "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "ave_hfds",             "ave_hfds",             "ocean_scalar_month",   "all",  "mean",  "none",  2  # global mean surface heat flux, SSH, freshwater flux, evaporation, precipitation
 "ocean_model",  "ssh_ga",               "ssh_ga",               "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "ave_wfo",              "ave_wfo",              "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "ave_evs",              "ave_evs",              "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "precip_ga",            "precip_ga",            "ocean_scalar_month",   "all",  "mean",  "none",  2
-"ocean_model",  "ave_rsntds",           "ave_rsntds",           "ocean_scalar_month",   "all",  "mean",  "none",  2
+"ocean_model",  "ave_rsntds",           "ave_rsntds",           "ocean_scalar_month",   "all",  "mean",  "none",  2  # global mean net SW, net LW, latent, sensible, LW+lat+sens, coupler heat flux
 "ocean_model",  "ave_rlntds",           "ave_rlntds",           "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "ave_hflso",            "ave_hflso",            "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "ave_hfsso",            "ave_hfsso",            "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "LwLatSens_ga",         "LwLatSens_ga",         "ocean_scalar_month",   "all",  "mean",  "none",  2
 "ocean_model",  "net_heat_coupler_ga",  "net_heat_coupler_ga",  "ocean_scalar_month",   "all",  "mean",  "none",  2
-"ocean_model",  "masso",                "masso",                "ocean_scalar_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "masso",                "masso",                "ocean_scalar_annual",  "all",  "mean",  "none",  2  # same global ocean scalars, annual mean
 "ocean_model",  "volo",                 "volo",                 "ocean_scalar_annual",  "all",  "mean",  "none",  2
 "ocean_model",  "thetaoga",             "thetaoga",             "ocean_scalar_annual",  "all",  "mean",  "none",  2
 "ocean_model",  "soga",                 "soga",                 "ocean_scalar_annual",  "all",  "mean",  "none",  2
@@ -158,87 +405,901 @@ CM4_piControl_C
 "ocean_model",  "ave_hfsso",            "ave_hfsso",            "ocean_scalar_annual",  "all",  "mean",  "none",  2
 "ocean_model",  "LwLatSens_ga",         "LwLatSens_ga",         "ocean_scalar_annual",  "all",  "mean",  "none",  2
 "ocean_model",  "net_heat_coupler_ga",  "net_heat_coupler_ga",  "ocean_scalar_annual",  "all",  "mean",  "none",  2
-# ---------------- ocean: daily surface ----------------
-"ocean_model",  "tos",  "tos",  "ocean_daily",  "all",  "mean",  "none",  2
-"ocean_model",  "sos",  "sos",  "ocean_daily",  "all",  "mean",  "none",  2
-"ocean_model",  "zos",  "zos",  "ocean_daily",  "all",  "mean",  "none",  2
 # ---------------- ocean: monthly 2D (MLD, SSH, surface fluxes, heat transport, parameterization sources) ----------------
-"ocean_model",  "mlotst",        "mlotst",        "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "mlotst",        "mlotst",        "ocean_month",  "all",  "mean",  "none",  2  # mixed layer depth (sigma-T criterion): mean, monthly min, monthly max
 "ocean_model",  "mlotst",        "mlotstmin",     "ocean_month",  "all",  "min",   "none",  2
 "ocean_model",  "mlotst",        "mlotstmax",     "ocean_month",  "all",  "max",   "none",  2
-"ocean_model",  "MLD_003",       "MLD_003",       "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "zos",           "zos",           "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "MLD_003",       "MLD_003",       "ocean_month",  "all",  "mean",  "none",  2  # mixed layer depth (delta rho = 0.03)
+"ocean_model",  "zos",           "zos",           "ocean_month",  "all",  "mean",  "none",  2  # sea surface height and its square (SSH variance)
 "ocean_model",  "zossq",         "zossq",         "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "tos",           "tos",           "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "tos",           "tos",           "ocean_month",  "all",  "mean",  "none",  2  # SST and SSS
 "ocean_model",  "sos",           "sos",           "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "hfds",          "hfds",          "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "wfo",           "wfo",           "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "tauuo",         "tauuo",         "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "tossq",         "tossq",         "ocean_month",  "all",  "mean",  "none",  2  # squares of SST and SSS (variance)
+"ocean_model",  "sossq",         "sossq",         "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "speed",         "speed",         "ocean_month",  "all",  "mean",  "none",  2  # surface speed
+"ocean_model",  "ssu",           "ssu",           "ocean_month",  "all",  "mean",  "none",  2  # surface zonal and meridional velocity
+"ocean_model",  "ssv",           "ssv",           "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "hfds",          "hfds",          "ocean_month",  "all",  "mean",  "none",  2  # net surface heat flux into ocean
+"ocean_model",  "wfo",           "wfo",           "ocean_month",  "all",  "mean",  "none",  2  # net freshwater flux into ocean
+"ocean_model",  "tauuo",         "tauuo",         "ocean_month",  "all",  "mean",  "none",  2  # surface wind stress (x, y)
 "ocean_model",  "tauvo",         "tauvo",         "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "opottempmint",  "opottempmint",  "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "prlq",          "prlq",          "ocean_month",  "all",  "mean",  "none",  2  # rain, snow, evaporation, frozen runoff (mass fluxes)
+"ocean_model",  "prsn",          "prsn",          "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "evs",           "evs",           "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "frunoff",       "frunoff",       "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "sfdsi",         "sfdsi",         "ocean_month",  "all",  "mean",  "none",  2  # salt flux from sea ice
+"ocean_model",  "hfrainds",      "hfrainds",      "ocean_month",  "all",  "mean",  "none",  2  # heat content of precip, evaporation, runoff; frazil heat
+"ocean_model",  "hfevapds",      "hfevapds",      "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "hfrunoffds",    "hfrunoffds",    "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "hfsifrazil",    "hfsifrazil",    "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "rlntds",        "rlntds",        "ocean_month",  "all",  "mean",  "none",  2  # net LW, latent, sensible, net SW at ocean surface
+"ocean_model",  "hflso",         "hflso",         "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "hfsso",         "hfsso",         "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "rsntds",        "rsntds",        "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "ustar",         "ustar",         "ocean_month",  "all",  "mean",  "none",  2  # friction velocity
+"ocean_model",  "opottempmint",  "opottempmint",  "ocean_month",  "all",  "mean",  "none",  2  # column-integrated heat and salt content
 "ocean_model",  "somint",        "somint",        "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "T_adx_2d",      "T_adx_2d",      "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "T_ady_2d",      "T_ady_2d",      "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "T_adx_2d",      "T_adx_2d",      "ocean_month",  "all",  "mean",  "none",  2  # column-integrated zonal heat transport: advective, diffusive
+"ocean_model",  "T_diffx_2d",    "T_diffx_2d",    "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "T_ady_2d",      "T_ady_2d",      "ocean_month",  "all",  "mean",  "none",  2  # column-integrated meridional heat transport: advective, diffusive
 "ocean_model",  "T_diffy_2d",    "T_diffy_2d",    "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "umo_2d",        "umo_2d",        "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "umo_2d",        "umo_2d",        "ocean_month",  "all",  "mean",  "none",  2  # barotropic mass transport (x, y) -> streamfunction
 "ocean_model",  "vmo_2d",        "vmo_2d",        "ocean_month",  "all",  "mean",  "none",  2
-"ocean_model",  "MEKE_GM_src",   "MEKE_GM_src",   "ocean_month",  "all",  "mean",  "none",  2
+"ocean_model",  "MEKE_GM_src",   "MEKE_GM_src",   "ocean_month",  "all",  "mean",  "none",  2  # MEKE energy source from GM
+"ocean_model",  "pbo",                     "pbo",                     "ocean_month",  "all",  "mean",  "none",  2  # Sea Water Pressure at Sea Floor [Pa]
+"ocean_model",  "pso",                     "pso",                     "ocean_month",  "all",  "mean",  "none",  2  # Sea Water Pressure at Sea Water Surface [Pa]
+"ocean_model",  "tob",                     "tob",                     "ocean_month",  "all",  "mean",  "none",  2  # Sea Water Potential Temperature at Sea Floor [degC]
+"ocean_model",  "sob",                     "sob",                     "ocean_month",  "all",  "mean",  "none",  2  # Sea Water Salinity at Sea Floor [psu]
+"ocean_model",  "mlotstsq",                "mlotstsq",                "ocean_month",  "all",  "mean",  "none",  2  # Square of Ocean Mixed Layer Thickness Defined by Sigma T [m2]
+"ocean_model",  "S_adx_2d",                "S_adx_2d",                "ocean_month",  "all",  "mean",  "none",  2  # Vertically Integrated Advective Zonal Flux of Salt [psu m3 s-1]
+"ocean_model",  "S_ady_2d",                "S_ady_2d",                "ocean_month",  "all",  "mean",  "none",  2  # Vertically Integrated Advective Meridional Flux of Salt [psu m3 s-1]
+"ocean_model",  "friver",                  "friver",                  "ocean_month",  "all",  "mean",  "none",  2  # Water Flux into Sea Water From Rivers [kg m-2 s-1]
+"ocean_model",  "ficeberg",                "ficeberg",                "ocean_month",  "all",  "mean",  "none",  2  # Water Flux into Seawater from Icebergs [kg m-2 s-1]
+"ocean_model",  "fsitherm",                "fsitherm",                "ocean_month",  "all",  "mean",  "none",  2  # water flux to ocean from sea ice melt(> 0) or form(< 0) [kg m-2 s-1]
+"ocean_model",  "net_massout",             "net_massout",             "ocean_month",  "all",  "mean",  "none",  2  # Net mass leaving the ocean due to evaporation, seaice formation [kg m-2 s-1]
+"ocean_model",  "net_massin",              "net_massin",              "ocean_month",  "all",  "mean",  "none",  2  # Net mass entering ocean due to precip, runoff, ice melt [kg m-2 s-1]
+"ocean_model",  "hfsnthermds",             "hfsnthermds",             "ocean_month",  "all",  "mean",  "none",  2  # Latent Heat to Melt Frozen Precipitation [W m-2]
+"ocean_model",  "hfibthermds",             "hfibthermds",             "ocean_month",  "all",  "mean",  "none",  2  # Latent Heat to Melt Frozen Runoff/Iceberg [W m-2]
+"ocean_model",  "net_heat_coupler",        "net_heat_coupler",        "ocean_month",  "all",  "mean",  "none",  2  # Surface ocean heat flux from SW+LW+latent+sensible+seaice_melt_heat (via the coupler) [W m-2]
+"ocean_model",  "LwLatSens",               "LwLatSens",               "ocean_month",  "all",  "mean",  "none",  2  # Combined longwave, latent, and sensible heating at ocean surface [W m-2]
+"ocean_model",  "Heat_PmE",                "Heat_PmE",                "ocean_month",  "all",  "mean",  "none",  2  # Heat flux into ocean from mass flux into ocean [W m-2]
+"ocean_model",  "nonpenSW",                "nonpenSW",                "ocean_month",  "all",  "mean",  "none",  2  # Non-downwelling SW radiation (i.e., SW absorbed in ocean surface with LW,SENS,LAT) [W m-2]
+"ocean_model",  "temp_layer_ave",          "temp_layer_ave",          "ocean_month",  "all",  "mean",  "none",  2  # Layer Average Ocean Temperature [degC]
+"ocean_model",  "salt_layer_ave",          "salt_layer_ave",          "ocean_month",  "all",  "mean",  "none",  2  # Layer Average Ocean Salinity [psu]
+"ocean_model",  "MLD_restrat",             "MLD_restrat",             "ocean_month",  "all",  "mean",  "none",  2  # Mixed Layer Depth as used in the mixed-layer restratification parameterization [m]
+"ocean_model",  "udml_restrat",            "udml_restrat",            "ocean_month",  "all",  "mean",  "none",  2  # Transport stream function amplitude for zonal restratification of mixed layer [m3 s-1]
+"ocean_model",  "vdml_restrat",            "vdml_restrat",            "ocean_month",  "all",  "mean",  "none",  2  # Transport stream function amplitude for meridional restratification of mixed layer [m3 s-1]
+"ocean_model",  "uml_restrat",             "uml_restrat",             "ocean_month",  "all",  "mean",  "none",  2  # Surface zonal velocity component of mixed layer restratification [m s-1]
+"ocean_model",  "vml_restrat",             "vml_restrat",             "ocean_month",  "all",  "mean",  "none",  2  # Surface meridional velocity component of mixed layer restratification [m s-1]
+"ocean_model",  "MSTAR",                   "MSTAR",                   "ocean_month",  "all",  "mean",  "none",  2  # Total mstar that is used. [nondim]
 #---------------- ocean: annual 3D on native layers ----------------
-"ocean_model",  "volcello",       "volcello",       "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "volcello",       "volcello",       "ocean_annual",  "all",  "mean",  "none",  2  # cell volume, layer thickness, interface heights
 "ocean_model",  "thkcello",       "thkcello",       "ocean_annual",  "all",  "mean",  "none",  2
 "ocean_model",  "e",              "e",              "ocean_annual",  "all",  "mean",  "none",  2
-"ocean_model",  "FrictWorkIntz",  "FrictWorkIntz",  "ocean_annual",  "all",  "mean",  "none",  2
-"ocean_model",  "GMwork",         "GMwork",         "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "FrictWorkIntz",  "FrictWorkIntz",  "ocean_annual",  "all",  "mean",  "none",  2  # depth-integrated work by horizontal friction
+"ocean_model",  "GMwork",         "GMwork",         "ocean_annual",  "all",  "mean",  "none",  2  # work done by GM (eddy energy extraction)
+"ocean_model",  "GMwork",         "GMwork",         "ocean_month",   "all",  "mean",  "none",  2  # monthly 2D energy: work by thickness diffusion (GM/bANN)
+"ocean_model",  "FrictWorkIntz",  "FrictWorkIntz",  "ocean_month",   "all",  "mean",  "none",  2  # monthly 2D energy: depth-integrated work by lateral friction
+"ocean_model_z",  "PE_to_KE",   "PE_to_KE",   "ocean_annual_z",  "all",  "mean",  "none",  2  # KE budget per layer [m3 s-3]; depth integral = rho0*sum over z levels: PE->KE conversion
+"ocean_model_z",  "KE_stress",  "KE_stress",  "ocean_annual_z",  "all",  "mean",  "none",  2  # wind work (surface stresses)
+"ocean_model_z",  "KE_visc",    "KE_visc",    "ocean_annual_z",  "all",  "mean",  "none",  2  # vertical viscosity and stresses (incl. bottom drag)
+"ocean_model_z",  "KE_adv",     "KE_adv",     "ocean_annual_z",  "all",  "mean",  "none",  2  # advection
+"ocean_model_z",  "KE_Coradv",  "KE_Coradv",  "ocean_annual_z",  "all",  "mean",  "none",  2  # Coriolis and advection
+"ocean_model_z",  "KE_BT",      "KE_BT",      "ocean_annual_z",  "all",  "mean",  "none",  2  # barotropic solver contribution
+"ocean_model_z",  "KE_dia",     "KE_dia",     "ocean_annual_z",  "all",  "mean",  "none",  2  # diapycnal diffusion
+"ocean_model_z",  "dKE_dt",     "dKE_dt",     "ocean_annual_z",  "all",  "mean",  "none",  2  # KE tendency
+"ocean_model",  "Rd_dx",          "Rd_dx",          "ocean_annual",  "all",  "mean",  "none",  2  # deformation radius / grid spacing (resolution function)
+"ocean_model",  "pbo",                                "pbo",                                "ocean_annual",  "all",  "mean",  "none",  2  # Sea Water Pressure at Sea Floor [Pa]
+"ocean_model",  "pso",                                "pso",                                "ocean_annual",  "all",  "mean",  "none",  2  # Sea Water Pressure at Sea Water Surface [Pa]
+"ocean_model",  "zos",                                "zos",                                "ocean_annual",  "all",  "mean",  "none",  2  # Sea surface height above geoid [m]
+"ocean_model",  "zossq",                              "zossq",                              "ocean_annual",  "all",  "mean",  "none",  2  # Square of sea surface height above geoid [m2]
+"ocean_model",  "tos",                                "tos",                                "ocean_annual",  "all",  "mean",  "none",  2  # Sea Surface Temperature [degC]
+"ocean_model",  "tossq",                              "tossq",                              "ocean_annual",  "all",  "mean",  "none",  2  # Square of Sea Surface Temperature [degC2]
+"ocean_model",  "tob",                                "tob",                                "ocean_annual",  "all",  "mean",  "none",  2  # Sea Water Potential Temperature at Sea Floor [degC]
+"ocean_model",  "sos",                                "sos",                                "ocean_annual",  "all",  "mean",  "none",  2  # Sea Surface Salinity [psu]
+"ocean_model",  "sossq",                              "sossq",                              "ocean_annual",  "all",  "mean",  "none",  2  # Square of Sea Surface Salinity [psu2]
+"ocean_model",  "sob",                                "sob",                                "ocean_annual",  "all",  "mean",  "none",  2  # Sea Water Salinity at Sea Floor [psu]
+"ocean_model",  "mlotst",                             "mlotst",                             "ocean_annual",  "all",  "mean",  "none",  2  # Ocean Mixed Layer Thickness Defined by Sigma T [m]
+"ocean_model",  "mlotstsq",                           "mlotstsq",                           "ocean_annual",  "all",  "mean",  "none",  2  # Square of Ocean Mixed Layer Thickness Defined by Sigma T [m2]
+"ocean_model",  "mlotst",                             "mlotstmin",                          "ocean_annual",  "all",  "min",   "none",  2  # Ocean Mixed Layer Thickness Defined by Sigma T [m]
+"ocean_model",  "mlotst",                             "mlotstmax",                          "ocean_annual",  "all",  "max",   "none",  2  # Ocean Mixed Layer Thickness Defined by Sigma T [m]
+"ocean_model",  "umo_2d",                             "umo_2d",                             "ocean_annual",  "all",  "mean",  "none",  2  # Ocean Mass X Transport Vertical Sum [kg s-1]
+"ocean_model",  "vmo_2d",                             "vmo_2d",                             "ocean_annual",  "all",  "mean",  "none",  2  # Ocean Mass Y Transport Vertical Sum [kg s-1]
+"ocean_model",  "prlq",                               "prlq",                               "ocean_annual",  "all",  "mean",  "none",  2  # Rainfall Flux where Ice Free Ocean over Sea [kg m-2 s-1]
+"ocean_model",  "prsn",                               "prsn",                               "ocean_annual",  "all",  "mean",  "none",  2  # Snowfall Flux where Ice Free Ocean over Sea [kg m-2 s-1]
+"ocean_model",  "evs",                                "evs",                                "ocean_annual",  "all",  "mean",  "none",  2  # Water Evaporation Flux Where Ice Free Ocean over Sea [kg m-2 s-1]
+"ocean_model",  "friver",                             "friver",                             "ocean_annual",  "all",  "mean",  "none",  2  # Water Flux into Sea Water From Rivers [kg m-2 s-1]
+"ocean_model",  "ficeberg",                           "ficeberg",                           "ocean_annual",  "all",  "mean",  "none",  2  # Water Flux into Seawater from Icebergs [kg m-2 s-1]
+"ocean_model",  "fsitherm",                           "fsitherm",                           "ocean_annual",  "all",  "mean",  "none",  2  # water flux to ocean from sea ice melt(> 0) or form(< 0) [kg m-2 s-1]
+"ocean_model",  "wfo",                                "wfo",                                "ocean_annual",  "all",  "mean",  "none",  2  # Water Flux Into Sea Water [kg m-2 s-1]
+"ocean_model",  "net_massout",                        "net_massout",                        "ocean_annual",  "all",  "mean",  "none",  2  # Net mass leaving the ocean due to evaporation, seaice formation [kg m-2 s-1]
+"ocean_model",  "net_massin",                         "net_massin",                         "ocean_annual",  "all",  "mean",  "none",  2  # Net mass entering ocean due to precip, runoff, ice melt [kg m-2 s-1]
+"ocean_model",  "sfdsi",                              "sfdsi",                              "ocean_annual",  "all",  "mean",  "none",  2  # Downward Sea Ice Basal Salt Flux [kg m-2 s-1]
+"ocean_model",  "hfrainds",                           "hfrainds",                           "ocean_annual",  "all",  "mean",  "none",  2  # Heat content (relative to 0degC) of liquid+frozen precip entering ocean [W m-2]
+"ocean_model",  "hfevapds",                           "hfevapds",                           "ocean_annual",  "all",  "mean",  "none",  2  # Heat Content (relative to 0degC) of Water Leaving Ocean via Evaporation and Ice Formation [W m-2]
+"ocean_model",  "hfrunoffds",                         "hfrunoffds",                         "ocean_annual",  "all",  "mean",  "none",  2  # Heat content (relative to 0C) of liquid+solid runoff into ocean [W m-2]
+"ocean_model",  "hfsnthermds",                        "hfsnthermds",                        "ocean_annual",  "all",  "mean",  "none",  2  # Latent Heat to Melt Frozen Precipitation [W m-2]
+"ocean_model",  "hfsifrazil",                         "hfsifrazil",                         "ocean_annual",  "all",  "mean",  "none",  2  # Heat Flux into Sea Water due to Frazil Ice Formation [W m-2]
+"ocean_model",  "hfibthermds",                        "hfibthermds",                        "ocean_annual",  "all",  "mean",  "none",  2  # Latent Heat to Melt Frozen Runoff/Iceberg [W m-2]
+"ocean_model",  "rlntds",                             "rlntds",                             "ocean_annual",  "all",  "mean",  "none",  2  # Surface Net Downward Longwave Radiation [W m-2]
+"ocean_model",  "hflso",                              "hflso",                              "ocean_annual",  "all",  "mean",  "none",  2  # Surface Downward Latent Heat Flux due to Evap + Melt Snow/Ice [W m-2]
+"ocean_model",  "hfsso",                              "hfsso",                              "ocean_annual",  "all",  "mean",  "none",  2  # Surface Downward Sensible Heat Flux [W m-2]
+"ocean_model",  "rsntds",                             "rsntds",                             "ocean_annual",  "all",  "mean",  "none",  2  # Net Downward Shortwave Radiation at Sea Water Surface [W m-2]
+"ocean_model",  "hfds",                               "hfds",                               "ocean_annual",  "all",  "mean",  "none",  2  # Surface ocean heat flux from SW+LW+latent+sensible+masstransfer+frazil+seaice_melt_heat [W m-2]
+"ocean_model",  "net_heat_coupler",                   "net_heat_coupler",                   "ocean_annual",  "all",  "mean",  "none",  2  # Surface ocean heat flux from SW+LW+latent+sensible+seaice_melt_heat (via the coupler) [W m-2]
+"ocean_model",  "heat_content_massin",                "heat_content_massin",                "ocean_annual",  "all",  "mean",  "none",  2  # Heat content (relative to 0degC) of net mass entering ocean ocean [W m-2]
+"ocean_model",  "heat_content_massout",               "heat_content_massout",               "ocean_annual",  "all",  "mean",  "none",  2  # Heat content (relative to 0degC) of net mass leaving ocean ocean via evap and ice form [W m-2]
+"ocean_model",  "heat_content_surfwater",             "heat_content_surfwater",             "ocean_annual",  "all",  "mean",  "none",  2  # Heat content (relative to 0degC) of net water crossing ocean surface (frozen+liquid) [W m-2]
+"ocean_model",  "heat_content_fprec",                 "heat_content_fprec",                 "ocean_annual",  "all",  "mean",  "none",  2  # Heat content (relative to 0degC) of frozen prec entering ocean [W m-2]
+"ocean_model",  "heat_content_cond",                  "heat_content_cond",                  "ocean_annual",  "all",  "mean",  "none",  2  # Heat content (relative to 0degC) of water condensing into ocean [W m-2]
+"ocean_model",  "LwLatSens",                          "LwLatSens",                          "ocean_annual",  "all",  "mean",  "none",  2  # Combined longwave, latent, and sensible heating at ocean surface [W m-2]
+"ocean_model",  "Heat_PmE",                           "Heat_PmE",                           "ocean_annual",  "all",  "mean",  "none",  2  # Heat flux into ocean from mass flux into ocean [W m-2]
+"ocean_model",  "nonpenSW",                           "nonpenSW",                           "ocean_annual",  "all",  "mean",  "none",  2  # Non-downwelling SW radiation (i.e., SW absorbed in ocean surface with LW,SENS,LAT) [W m-2]
+"ocean_model",  "heat_content_vprec",                 "heat_content_vprec",                 "ocean_annual",  "all",  "mean",  "none",  2  # Heat content (relative to 0degC) of virtual precip entering ocean [W m-2]
+"ocean_model",  "tauuo",                              "tauuo",                              "ocean_annual",  "all",  "mean",  "none",  2  # Surface Downward X Stress [N m-2]
+"ocean_model",  "tauvo",                              "tauvo",                              "ocean_annual",  "all",  "mean",  "none",  2  # Surface Downward Y Stress [N m-2]
+"ocean_model",  "ustar",                              "ustar",                              "ocean_annual",  "all",  "mean",  "none",  2  # Surface friction velocity = [(gustiness + tau_magnitude)/rho0]^(1/2) [m s-1]
+"ocean_model",  "opottempmint",                       "opottempmint",                       "ocean_annual",  "all",  "mean",  "none",  2  # integral_wrt_depth_of_product_of_sea_water_density_and_potential_temperature [degC kg m-2]
+"ocean_model",  "somint",                             "somint",                             "ocean_annual",  "all",  "mean",  "none",  2  # integral_wrt_depth_of_product_of_sea_water_density_and_salinity [psu kg m-2]
+"ocean_model",  "dispkexyfo",                         "dispkexyfo",                         "ocean_annual",  "all",  "mean",  "none",  2  # Depth integrated ocean kinetic energy dissipation due to lateral friction [W m-2]
+"ocean_model",  "speed",                              "speed",                              "ocean_annual",  "all",  "mean",  "none",  2  # Sea Surface Speed [m s-1]
+"ocean_model",  "mass_wt",                            "mass_wt",                            "ocean_annual",  "all",  "mean",  "none",  2  # The column mass for calculating mass-weighted average properties [kg m-2]
+"ocean_model",  "temp_layer_ave",                     "temp_layer_ave",                     "ocean_annual",  "all",  "mean",  "none",  2  # Layer Average Ocean Temperature [degC]
+"ocean_model",  "salt_layer_ave",                     "salt_layer_ave",                     "ocean_annual",  "all",  "mean",  "none",  2  # Layer Average Ocean Salinity [psu]
+"ocean_model",  "TKE_tidal",                          "TKE_tidal",                          "ocean_annual",  "all",  "mean",  "none",  2  # Tidal source of BBL mixing [W m-2]
+"ocean_model",  "TKE_itidal",                         "TKE_itidal",                         "ocean_annual",  "all",  "mean",  "none",  2  # Internal Tide Driven Turbulent Kinetic Energy [W m-2]
+"ocean_model",  "MLD_003",                            "MLD_003",                            "ocean_annual",  "all",  "mean",  "none",  2  # Mixed layer depth (delta rho = 0.03) [m]
+"ocean_model",  "MLD_003",                            "MLD_003_min",                        "ocean_annual",  "all",  "min",   "none",  2  # Mixed layer depth (delta rho = 0.03) [m]
+"ocean_model",  "MLD_003",                            "MLD_003_max",                        "ocean_annual",  "all",  "max",   "none",  2  # Mixed layer depth (delta rho = 0.03) [m]
+"ocean_model",  "MSTAR",                              "MSTAR",                              "ocean_annual",  "all",  "mean",  "none",  2  # Total mstar that is used. [nondim]
+"ocean_model",  "MEKE_Ue",                            "MEKE_Ue",                            "ocean_annual",  "all",  "mean",  "none",  2  # MEKE derived eddy-velocity scale [m s-1]
+"ocean_model",  "MEKE_Le",                            "MEKE_Le",                            "ocean_annual",  "all",  "mean",  "none",  2  # Eddy mixing length used in the MEKE derived eddy diffusivity [m]
+"ocean_model",  "MEKE_KH",                            "MEKE_KH",                            "ocean_annual",  "all",  "mean",  "none",  2  # MEKE derived diffusivity [m2 s-1]
+"ocean_model",  "subML_N2",                           "subML_N2",                           "ocean_annual",  "all",  "mean",  "none",  2  # Squared buoyancy frequency below mixed layer [s-2]
+"ocean_model",  "tos",                                "tos_max",                            "ocean_annual",  "all",  "max",   "none",  2  # Sea Surface Temperature [degC]
+"ocean_model",  "tos",                                "tos_min",                            "ocean_annual",  "all",  "min",   "none",  2  # Sea Surface Temperature [degC]
+"ocean_model",  "opottemptend_2d",                    "opottemptend_2d",                    "ocean_annual",  "all",  "mean",  "none",  2  # Tendency of Sea Water Potential Temperature Expressed as Heat Content Vertical Sum [W m-2]
+"ocean_model",  "osalttend_2d",                       "osalttend_2d",                       "ocean_annual",  "all",  "mean",  "none",  2  # Tendency of Sea Water Salinity Expressed as Salt Content Vertical Sum [kg m-2 s-1]
+"ocean_model",  "T_advection_xy_2d",                  "T_advection_xy_2d",                  "ocean_annual",  "all",  "mean",  "none",  2  # Vertical sum of horizontal convergence of residual mean advective fluxes of heat [W m-2]
+"ocean_model",  "S_advection_xy_2d",                  "S_advection_xy_2d",                  "ocean_annual",  "all",  "mean",  "none",  2  # Vertical sum of horizontal convergence of residual mean advective fluxes of salt [kg m-2 s-1]
+"ocean_model",  "Th_tendency_vert_remap_2d",          "Th_tendency_vert_remap_2d",          "ocean_annual",  "all",  "mean",  "none",  2  # Vertical sum of vertical remapping tracer content tendency for Heat [W m-2]
+"ocean_model",  "Sh_tendency_vert_remap_2d",          "Sh_tendency_vert_remap_2d",          "ocean_annual",  "all",  "mean",  "none",  2  # Vertical sum of vertical remapping tracer content tendency for Salt [kg m-2 s-1]
+# --- native-layer annual heat budget (3D, W m-2 per cell): opottemptend = T_advection_xy + Th_tendency_vert_remap + opottempdiff
+# ---   + boundary_forcing_heat_tendency + frazil_heat_tendency. On native layers the terms should sum to the tendency; map to z offline with
+# ---   thkcello (z-remapped tendencies from ocean_annual_z are not reliable level by level). About 2.8 GB per model year (6 x 75 layers x 1080 x 1440 x 4 bytes).
+"ocean_model",  "opottemptend",                   "opottemptend",                   "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "T_advection_xy",                 "T_advection_xy",                 "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "Th_tendency_vert_remap",         "Th_tendency_vert_remap",         "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "opottempdiff",                   "opottempdiff",                   "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "boundary_forcing_heat_tendency", "boundary_forcing_heat_tendency", "ocean_annual",  "all",  "mean",  "none",  2
+"ocean_model",  "frazil_heat_tendency",           "frazil_heat_tendency",           "ocean_annual",  "all",  "mean",  "none",  2
 # ---------------- ocean: annual 3D on z levels ----------------
-"ocean_model_z",  "volcello",    "volcello",    "ocean_annual_z",  "all",  "mean",  "none",  2
-"ocean_model_z",  "thetao",      "thetao",      "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "volcello",    "volcello",    "ocean_annual_z",  "all",  "mean",  "none",  2  # cell volume (for weighting)
+"ocean_model_z",  "thetao",      "thetao",      "ocean_annual_z",  "all",  "mean",  "none",  2  # potential temperature, salinity, potential density (sigma2)
 "ocean_model_z",  "so",          "so",          "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "rhopot2",     "rhopot2",     "ocean_annual_z",  "all",  "mean",  "none",  2
-"ocean_model_z",  "uo",          "uo",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uo",          "uo",          "ocean_annual_z",  "all",  "mean",  "none",  2  # velocities (x, y)
 "ocean_model_z",  "vo",          "vo",          "ocean_annual_z",  "all",  "mean",  "none",  2
-"ocean_model_z",  "umo",         "umo",         "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "umo",         "umo",         "ocean_annual_z",  "all",  "mean",  "none",  2  # mass transports (x, y) -> overturning
 "ocean_model_z",  "vmo",         "vmo",         "ocean_annual_z",  "all",  "mean",  "none",  2
-"ocean_model_z",  "uh",          "uh",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uh",          "uh",          "ocean_annual_z",  "all",  "mean",  "none",  2  # volume transports: total, mixed layer (submesoscale), GM
 "ocean_model_z",  "vh",          "vh",          "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "uhml",        "uhml",        "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "vhml",        "vhml",        "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "uhGM",        "uhGM",        "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "vhGM",        "vhGM",        "ocean_annual_z",  "all",  "mean",  "none",  2
-"ocean_model_z",  "obvfsq",      "obvfsq",      "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "obvfsq",      "obvfsq",      "ocean_annual_z",  "all",  "mean",  "none",  2  # buoyancy frequency squared N^2
+"ocean_model_z",  "T_adx",       "T_adx",       "ocean_annual_z",  "all",  "mean",  "none",  2  # advective heat transport (x, y)
 "ocean_model_z",  "T_ady",       "T_ady",       "ocean_annual_z",  "all",  "mean",  "none",  2
-"ocean_model_z",  "FrictWork",   "FrictWork",   "ocean_annual_z",  "all",  "mean",  "none",  2
-"ocean_model_z",  "KE",          "KE",          "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "FrictWork",   "FrictWork",   "ocean_annual_z",  "all",  "mean",  "none",  2  # work by horizontal friction
+"ocean_model_z",  "KE",          "KE",          "ocean_annual_z",  "all",  "mean",  "none",  2  # kinetic energy; KE tendency by viscosity and by ZB2020
 "ocean_model_z",  "KE_horvisc",  "KE_horvisc",  "ocean_annual_z",  "all",  "mean",  "none",  2
 "ocean_model_z",  "KE_ZB2020",   "KE_ZB2020",   "ocean_annual_z",  "all",  "mean",  "none",  2
-"ocean_model_z",  "ZB2020u",     "ZB2020u",     "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "ZB2020u",     "ZB2020u",     "ocean_annual_z",  "all",  "mean",  "none",  2  # ZB2020 momentum tendency (x, y)
 "ocean_model_z",  "ZB2020v",     "ZB2020v",     "ocean_annual_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "opottemptend",                   "opottemptend",                  "ocean_annual_z",  "all",  "mean",  "none",  2  # heat budget: total tendency
+"ocean_model_z",  "T_advection_xy",                 "T_advection_xy",                "ocean_annual_z",  "all",  "mean",  "none",  2  # heat budget: horizontal advection (resolved + GM)
+"ocean_model_z",  "Th_tendency_vert_remap",         "Th_tendency_vert_remap",        "ocean_annual_z",  "all",  "mean",  "none",  2  # heat budget: vertical remapping (vertical advection in ALE)
+"ocean_model_z",  "opottempdiff",                   "opottempdiff",                  "ocean_annual_z",  "all",  "mean",  "none",  2  # heat budget: dianeutral (vertical) mixing
+"ocean_model_z",  "opottemppmdiff",                 "opottemppmdiff",                "ocean_annual_z",  "all",  "mean",  "none",  2  # heat budget: mesoscale neutral diffusion (Redi)
+"ocean_model_z",  "boundary_forcing_heat_tendency", "boundary_forcing_heat_tendency", "ocean_annual_z",  "all",  "mean",  "none",  2  # heat budget: surface boundary forcing
+"ocean_model_z",  "rsdoabsorb",                     "rsdoabsorb",                    "ocean_annual_z",  "all",  "mean",  "none",  2  # heat budget: shortwave absorbed in layer
+"ocean_model_z",  "frazil_heat_tendency",           "frazil_heat_tendency",          "ocean_annual_z",  "all",  "mean",  "none",  2  # heat budget: frazil formation
+"ocean_model_z",  "thetao_xyave",                    "thetao_xyave",                    "ocean_annual_z",  "all",  "mean",  "none",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so_xyave",                        "so_xyave",                        "ocean_annual_z",  "all",  "mean",  "none",  2  # Sea Water Salinity [psu]
 # ---------------- ocean: annual 3D in density (sigma2) ----------------
-"ocean_model_rho2",  "volcello",  "volcello",  "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "volcello",  "volcello",  "ocean_annual_rho2",  "all",  "mean",  "none",  2  # cell volume and layer thickness in density space
 "ocean_model_rho2",  "thkcello",  "thkcello",  "ocean_annual_rho2",  "all",  "mean",  "none",  2
-"ocean_model_rho2",  "umo",       "umo",       "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "umo",       "umo",       "ocean_annual_rho2",  "all",  "mean",  "none",  2  # mass transports in density space -> overturning
 "ocean_model_rho2",  "vmo",       "vmo",       "ocean_annual_rho2",  "all",  "mean",  "none",  2
-"ocean_model_rho2",  "uhml",      "uhml",      "ocean_annual_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "uhml",      "uhml",      "ocean_annual_rho2",  "all",  "mean",  "none",  2  # volume transports: mixed layer and GM
 "ocean_model_rho2",  "vhml",      "vhml",      "ocean_annual_rho2",  "all",  "mean",  "none",  2
 "ocean_model_rho2",  "uhGM",      "uhGM",      "ocean_annual_rho2",  "all",  "mean",  "none",  2
 "ocean_model_rho2",  "vhGM",      "vhGM",      "ocean_annual_rho2",  "all",  "mean",  "none",  2
+# ---------------- ocean 3D monthly: overturning in density space, state and transports on z levels ----------------
+"ocean_model_rho2",  "volcello",  "volcello",  "ocean_month_rho2",  "all",  "mean",  "none",  2  # cell volume in density space
+"ocean_model_rho2",  "vmo",       "vmo",       "ocean_month_rho2",  "all",  "mean",  "none",  2  # meridional mass transport: total, GM, mixed layer (submesoscale)
+"ocean_model_rho2",  "vhGM",      "vhGM",      "ocean_month_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "vhml",      "vhml",      "ocean_month_rho2",  "all",  "mean",  "none",  2
+"ocean_model_rho2",  "thkcello",  "thkcello",  "ocean_month_rho2",  "all",  "mean",  "none",  2  # layer thickness in density space
+"ocean_model_z",  "volcello",  "volcello",  "ocean_month_z",  "all",  "mean",  "none",  2  # cell volume (required by thetao, so)
+"ocean_model_z",  "thetao",  "thetao",  "ocean_month_z",  "all",  "mean",  "none",  2  # potential temperature, salinity
+"ocean_model_z",  "so",      "so",      "ocean_month_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uo",      "uo",      "ocean_month_z",  "all",  "mean",  "none",  2  # velocities, mass transports, GM transports
+"ocean_model_z",  "vo",      "vo",      "ocean_month_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "umo",     "umo",     "ocean_month_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "vmo",     "vmo",     "ocean_month_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uhGM",    "uhGM",    "ocean_month_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "vhGM",    "vhGM",    "ocean_month_z",  "all",  "mean",  "none",  2
+"ocean_model_z",  "uhml",    "uhml",    "ocean_month_z",  "all",  "mean",  "none",  2  # mixed-layer (submesoscale) transports
+"ocean_model_z",  "vhml",    "vhml",    "ocean_month_z",  "all",  "mean",  "none",  2
 # ---------------- ocean: Drake Passage section ----------------
-"ocean_model_z",  "volcello",  "volcello",  "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2  # Drake Passage: volume, T, S, mass transport, velocity
 "ocean_model_z",  "thetao",    "thetao",    "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
 "ocean_model_z",  "so",        "so",        "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
 "ocean_model_z",  "umo",       "umo",       "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
 "ocean_model_z",  "uo",        "uo",        "ocean_Drake_Passage",  "all",  "mean",  "-70. -70. -71. -54.5 -1 -1",  2
+# ---------------- ocean section: ocean_Barents_opening ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Barents_opening",  "all",  "mean",  "6. 6. 62. 80.2 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Barents_opening",  "all",  "mean",  "6. 6. 62. 80.2 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Barents_opening",  "all",  "mean",  "6. 6. 62. 80.2 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "umo",       "umo",       "ocean_Barents_opening",  "all",  "mean",  "6. 6. 62. 80.2 -1 -1",  2  # Ocean Mass X Transport [kg s-1]
+"ocean_model_z",  "uo",        "uo",        "ocean_Barents_opening",  "all",  "mean",  "6. 6. 62. 80.2 -1 -1",  2  # Sea Water X Velocity [m s-1]
+# ---------------- ocean section: ocean_Bering_Strait ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Bering_Strait",  "all",  "mean",  "-171.4 -168.7  66.1 66.1 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Bering_Strait",  "all",  "mean",  "-171.4 -168.7  66.1 66.1 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Bering_Strait",  "all",  "mean",  "-171.4 -168.7  66.1 66.1 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Bering_Strait",  "all",  "mean",  "-171.4 -168.7  66.1 66.1 -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Bering_Strait",  "all",  "mean",  "-171.4 -168.7  66.1 66.1 -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_Windward_Passage ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Windward_Passage",  "all",  "mean",  "-75.0 -72.5 19.96 19.96 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Windward_Passage",  "all",  "mean",  "-75.0 -72.5 19.96 19.96 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Windward_Passage",  "all",  "mean",  "-75.0 -72.5 19.96 19.96 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Windward_Passage",  "all",  "mean",  "-75.0 -72.5 19.96 19.96 -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Windward_Passage",  "all",  "mean",  "-75.0 -72.5 19.96 19.96 -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_Davis_Strait ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Davis_Strait",  "all",  "mean",  "-65.0 -48.0  66.0 66.0 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Davis_Strait",  "all",  "mean",  "-65.0 -48.0  66.0 66.0 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Davis_Strait",  "all",  "mean",  "-65.0 -48.0  66.0 66.0 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Davis_Strait",  "all",  "mean",  "-65.0 -48.0  66.0 66.0 -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Davis_Strait",  "all",  "mean",  "-65.0 -48.0  66.0 66.0 -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_Denmark_Strait ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Denmark_Strait",  "all",  "mean",  "-42.5 -20. 65. 65. -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Denmark_Strait",  "all",  "mean",  "-42.5 -20. 65. 65. -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Denmark_Strait",  "all",  "mean",  "-42.5 -20. 65. 65. -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Denmark_Strait",  "all",  "mean",  "-42.5 -20. 65. 65. -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Denmark_Strait",  "all",  "mean",  "-42.5 -20. 65. 65. -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_English_Channel ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_English_Channel",  "all",  "mean",  "2.16 2.16  50.8  51.2 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_English_Channel",  "all",  "mean",  "2.16 2.16  50.8  51.2 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_English_Channel",  "all",  "mean",  "2.16 2.16  50.8  51.2 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "umo",       "umo",       "ocean_English_Channel",  "all",  "mean",  "2.16 2.16  50.8  51.2 -1 -1",  2  # Ocean Mass X Transport [kg s-1]
+"ocean_model_z",  "uo",        "uo",        "ocean_English_Channel",  "all",  "mean",  "2.16 2.16  50.8  51.2 -1 -1",  2  # Sea Water X Velocity [m s-1]
+# ---------------- ocean section: ocean_Faroe_Scotland ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Faroe_Scotland",  "all",  "mean",  "-6.3 -6.3  58. 61.5 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Faroe_Scotland",  "all",  "mean",  "-6.3 -6.3  58. 61.5 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Faroe_Scotland",  "all",  "mean",  "-6.3 -6.3  58. 61.5 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "umo",       "umo",       "ocean_Faroe_Scotland",  "all",  "mean",  "-6.3 -6.3  58. 61.5 -1 -1",  2  # Ocean Mass X Transport [kg s-1]
+"ocean_model_z",  "uo",        "uo",        "ocean_Faroe_Scotland",  "all",  "mean",  "-6.3 -6.3  58. 61.5 -1 -1",  2  # Sea Water X Velocity [m s-1]
+# ---------------- ocean section: ocean_Florida_Bahamas ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Florida_Bahamas",  "all",  "mean",  "-80.5 -77.8  25. 25. -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Florida_Bahamas",  "all",  "mean",  "-80.5 -77.8  25. 25. -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Florida_Bahamas",  "all",  "mean",  "-80.5 -77.8  25. 25. -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Florida_Bahamas",  "all",  "mean",  "-80.5 -77.8  25. 25. -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Florida_Bahamas",  "all",  "mean",  "-80.5 -77.8  25. 25. -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_Fram_Strait ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Fram_Strait",  "all",  "mean",  "-22. 0.0  81.2 81.2 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Fram_Strait",  "all",  "mean",  "-22. 0.0  81.2 81.2 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Fram_Strait",  "all",  "mean",  "-22. 0.0  81.2 81.2 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Fram_Strait",  "all",  "mean",  "-22. 0.0  81.2 81.2 -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Fram_Strait",  "all",  "mean",  "-22. 0.0  81.2 81.2 -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_Gibraltar_Strait ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Gibraltar_Strait",  "all",  "mean",  "-5. -5. 35.8 36.2 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Gibraltar_Strait",  "all",  "mean",  "-5. -5. 35.8 36.2 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Gibraltar_Strait",  "all",  "mean",  "-5. -5. 35.8 36.2 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "umo",       "umo",       "ocean_Gibraltar_Strait",  "all",  "mean",  "-5. -5. 35.8 36.2 -1 -1",  2  # Ocean Mass X Transport [kg s-1]
+"ocean_model_z",  "uo",        "uo",        "ocean_Gibraltar_Strait",  "all",  "mean",  "-5. -5. 35.8 36.2 -1 -1",  2  # Sea Water X Velocity [m s-1]
+# ---------------- ocean section: ocean_Iceland_Faroe_V ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Iceland_Faroe_V",  "all",  "mean",  "-17.89 -6. 62.25 62.25 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Iceland_Faroe_V",  "all",  "mean",  "-17.89 -6. 62.25 62.25 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Iceland_Faroe_V",  "all",  "mean",  "-17.89 -6. 62.25 62.25 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Iceland_Faroe_V",  "all",  "mean",  "-17.89 -6. 62.25 62.25 -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Iceland_Faroe_V",  "all",  "mean",  "-17.89 -6. 62.25 62.25 -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_Iceland_Faroe_U ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Iceland_Faroe_U",  "all",  "mean",  "-17.74 -17.74  62.31 63.6 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Iceland_Faroe_U",  "all",  "mean",  "-17.74 -17.74  62.31 63.6 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Iceland_Faroe_U",  "all",  "mean",  "-17.74 -17.74  62.31 63.6 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "umo",       "umo",       "ocean_Iceland_Faroe_U",  "all",  "mean",  "-17.74 -17.74  62.31 63.6 -1 -1",  2  # Ocean Mass X Transport [kg s-1]
+"ocean_model_z",  "uo",        "uo",        "ocean_Iceland_Faroe_U",  "all",  "mean",  "-17.74 -17.74  62.31 63.6 -1 -1",  2  # Sea Water X Velocity [m s-1]
+# ---------------- ocean section: ocean_Indonesian_Throughflow ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Indonesian_Throughflow",  "all",  "mean",  "-246.0 -220.0  -8.1 -8.1 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Indonesian_Throughflow",  "all",  "mean",  "-246.0 -220.0  -8.1 -8.1 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Indonesian_Throughflow",  "all",  "mean",  "-246.0 -220.0  -8.1 -8.1 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Indonesian_Throughflow",  "all",  "mean",  "-246.0 -220.0  -8.1 -8.1 -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Indonesian_Throughflow",  "all",  "mean",  "-246.0 -220.0  -8.1 -8.1 -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_Mozambique_Channel ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Mozambique_Channel",  "all",  "mean",  "39. 46. -16. -16. -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Mozambique_Channel",  "all",  "mean",  "39. 46. -16. -16. -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Mozambique_Channel",  "all",  "mean",  "39. 46. -16. -16. -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Mozambique_Channel",  "all",  "mean",  "39. 46. -16. -16. -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Mozambique_Channel",  "all",  "mean",  "39. 46. -16. -16. -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean section: ocean_Pacific_undercurrent ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Pacific_undercurrent",  "all",  "mean",  "-155. -155. -2. 2. -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Pacific_undercurrent",  "all",  "mean",  "-155. -155. -2. 2. -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Pacific_undercurrent",  "all",  "mean",  "-155. -155. -2. 2. -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "umo",       "umo",       "ocean_Pacific_undercurrent",  "all",  "mean",  "-155. -155. -2. 2. -1 -1",  2  # Ocean Mass X Transport [kg s-1]
+"ocean_model_z",  "uo",        "uo",        "ocean_Pacific_undercurrent",  "all",  "mean",  "-155. -155. -2. 2. -1 -1",  2  # Sea Water X Velocity [m s-1]
+# ---------------- ocean section: ocean_Taiwan_Luzon ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Taiwan_Luzon",  "all",  "mean",  "-239.5 -239.5  17. 23. -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Taiwan_Luzon",  "all",  "mean",  "-239.5 -239.5  17. 23. -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Taiwan_Luzon",  "all",  "mean",  "-239.5 -239.5  17. 23. -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "umo",       "umo",       "ocean_Taiwan_Luzon",  "all",  "mean",  "-239.5 -239.5  17. 23. -1 -1",  2  # Ocean Mass X Transport [kg s-1]
+"ocean_model_z",  "uo",        "uo",        "ocean_Taiwan_Luzon",  "all",  "mean",  "-239.5 -239.5  17. 23. -1 -1",  2  # Sea Water X Velocity [m s-1]
+# ---------------- ocean section: ocean_Agulhas_section ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Agulhas_section",  "all",  "mean",  "20. 20. -71.0 -34 -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Agulhas_section",  "all",  "mean",  "20. 20. -71.0 -34 -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Agulhas_section",  "all",  "mean",  "20. 20. -71.0 -34 -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "umo",       "umo",       "ocean_Agulhas_section",  "all",  "mean",  "20. 20. -71.0 -34 -1 -1",  2  # Ocean Mass X Transport [kg s-1]
+"ocean_model_z",  "uo",        "uo",        "ocean_Agulhas_section",  "all",  "mean",  "20. 20. -71.0 -34 -1 -1",  2  # Sea Water X Velocity [m s-1]
+# ---------------- ocean section: ocean_Iceland_Norway ----------------
+"ocean_model_z",  "volcello",  "volcello",  "ocean_Iceland_Norway",  "all",  "mean",  "-20. 15. 65. 65. -1 -1",  2  # Ocean grid-cell volume [m3]
+"ocean_model_z",  "thetao",    "thetao",    "ocean_Iceland_Norway",  "all",  "mean",  "-20. 15. 65. 65. -1 -1",  2  # Sea Water Potential Temperature [degC]
+"ocean_model_z",  "so",        "so",        "ocean_Iceland_Norway",  "all",  "mean",  "-20. 15. 65. 65. -1 -1",  2  # Sea Water Salinity [psu]
+"ocean_model_z",  "vmo",       "vmo",       "ocean_Iceland_Norway",  "all",  "mean",  "-20. 15. 65. 65. -1 -1",  2  # Ocean Mass Y Transport [kg s-1]
+"ocean_model_z",  "vo",        "vo",        "ocean_Iceland_Norway",  "all",  "mean",  "-20. 15. 65. 65. -1 -1",  2  # Sea Water Y Velocity [m s-1]
+# ---------------- ocean: ocean_month_snap ----------------
+"ocean_model",  "mass_wt",       "mass_wt",       "ocean_month_snap",  "all",  "none",  "none",  2  # The column mass for calculating mass-weighted average properties [kg m-2]
+"ocean_model",  "opottempmint",  "opottempmint",  "ocean_month_snap",  "all",  "none",  "none",  2  # integral_wrt_depth_of_product_of_sea_water_density_and_potential_temperature [degC kg m-2]
+"ocean_model",  "somint",        "somint",        "ocean_month_snap",  "all",  "none",  "none",  2  # integral_wrt_depth_of_product_of_sea_water_density_and_salinity [psu kg m-2]
 #
 # ---------------- sea ice ----------------
-"ice_model",  "CELL_AREA",  "CELL_AREA",  "ice_static",  "all",  "none",  "none",  2
+"ice_model",  "CELL_AREA",  "CELL_AREA",  "ice_static",  "all",  "none",  "none",  2  # sea-ice grid: cell area, rotation angle, lat/lon
 "ice_model",  "COSROT",     "COSROT",     "ice_static",  "all",  "none",  "none",  2
 "ice_model",  "SINROT",     "SINROT",     "ice_static",  "all",  "none",  "none",  2
 "ice_model",  "GEOLAT",     "GEOLAT",     "ice_static",  "all",  "none",  "none",  2
 "ice_model",  "GEOLON",     "GEOLON",     "ice_static",  "all",  "none",  "none",  2
-"ice_model",  "siconc",     "siconc",     "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "siconc",     "siconc",     "ice_month",   "all",  "mean",  "none",  2  # ice concentration, thickness, volume, mass, snow thickness
 "ice_model",  "sithick",    "sithick",    "ice_month",   "all",  "mean",  "none",  2
 "ice_model",  "sivol",      "sivol",      "ice_month",   "all",  "mean",  "none",  2
 "ice_model",  "simass",     "simass",     "ice_month",   "all",  "mean",  "none",  2
 "ice_model",  "sisnthick",  "sisnthick",  "ice_month",   "all",  "mean",  "none",  2
-"ice_model",  "siu",        "siu",        "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "siu",        "siu",        "ice_month",   "all",  "mean",  "none",  2  # ice velocity (x, y)
 "ice_model",  "siv",        "siv",        "ice_month",   "all",  "mean",  "none",  2
-"ice_model",  "EXT",        "EXT",        "ice_month",   "all",  "mean",  "none",  2
+"ice_model",  "EXT",        "EXT",        "ice_month",   "all",  "mean",  "none",  2  # ice extent mask
+"ice_model",  "ALB",           "ALB",           "ice_month",  "all",  "mean",  "none",  2  # Shortwave flux weighted surface albedo, or 1 if no SW [0,1] [nondim]
+"ice_model",  "BMELT",         "BMELT",         "ice_month",  "all",  "mean",  "none",  2  # bottom surface melting energy flux [W m-2]
+"ice_model",  "EVAP",          "EVAP",          "ice_month",  "all",  "mean",  "none",  2  # evaporation [kg m-2 s-1]
+"ice_model",  "FRAZIL",        "FRAZIL",        "ice_month",  "all",  "mean",  "none",  2  # energy flux of frazil formation [W m-2]
+"ice_model",  "IX_TRANS",      "IX_TRANS",      "ice_month",  "all",  "mean",  "none",  2  # x-direction ice transport [kg s-1]
+"ice_model",  "IY_TRANS",      "IY_TRANS",      "ice_month",  "all",  "mean",  "none",  2  # y-direction ice transport [kg s-1]
+"ice_model",  "LH",            "LH",            "ice_month",  "all",  "mean",  "none",  2  # latent heat flux [W m-2]
+"ice_model",  "LW",            "LW",            "ice_month",  "all",  "mean",  "none",  2  # longwave heat flux over ice [W m-2]
+"ice_model",  "RAIN",          "RAIN",          "ice_month",  "all",  "mean",  "none",  2  # rate of rain fall [kg m-2 s-1]
+"ice_model",  "SALTF",         "SALTF",         "ice_month",  "all",  "mean",  "none",  2  # ice to ocean salt flux [kg m-2 s-1]
+"ice_model",  "SH",            "SH",            "ice_month",  "all",  "mean",  "none",  2  # sensible heat flux [W m-2]
+"ice_model",  "SNOWFL",        "SNOWFL",        "ice_month",  "all",  "mean",  "none",  2  # rate of snow fall [kg m-2 s-1]
+"ice_model",  "SW",            "SW",            "ice_month",  "all",  "mean",  "none",  2  # shortwave heat flux [W m-2]
+"ice_model",  "TMELT",         "TMELT",         "ice_month",  "all",  "mean",  "none",  2  # upper surface melting energy flux [W m-2]
+"ice_model",  "sispeed",       "sispeed",       "ice_month",  "all",  "mean",  "none",  2  # ice speed [m s-1]
+"ice_model",  "STRENGTH_hf",   "STRENGTH_hf",   "ice_month",  "all",  "mean",  "none",  2  # ice strength [Pa m]
+"ice_model",  "sitimefrac",    "sitimefrac",    "ice_month",  "all",  "mean",  "none",  2  # time fraction of ice cover [0,1] [nondim]
+"ice_model",  "sisnmass",      "sisnmass",      "ice_month",  "all",  "mean",  "none",  2  # snow mass [kg m-2]
+#
+# ---------------- land: land_static ----------------
+"land",  "geolon_t",    "geolon_t",    "land_static",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",  "geolat_t",    "geolat_t",    "land_static",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"lake",  "lake_depth",  "lake_depth",  "land_static",  "all",  .false.,  "none",  2  # lake depth below sill [m]
+"lake",  "lake_width",  "lake_width",  "land_static",  "all",  .false.,  "none",  2  # lake width at outflow [m]
+"land",  "area_land",   "land_area",   "land_static",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"land",  "area_lake",   "lake_area",   "land_static",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"land",  "area_soil",   "soil_area",   "land_static",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"land",  "land_frac",   "land_frac",   "land_static",  "all",  .false.,  "none",  2  # fraction of land in grid cell [unitless]
+"land",  "area_glac",   "glac_area",   "land_static",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"land",  "frac_soil",   "frac_soil",   "land_static",  "all",  .false.,  "none",  2  # fraction of land area [unitless]
+"soil",  "soil_Ksat",   "soil_Ksat",   "land_static",  "all",  .false.,  "none",  2  # soil sat. hydraulic conductivity [kg /(m2 s)]
+"soil",  "soil_rlief",  "soil_rlief",  "land_static",  "all",  .false.,  "none",  2  # hillslope relief [m]
+"soil",  "soil_sat",    "soil_sat",    "land_static",  "all",  .false.,  "none",  2  # soil porosity [-]
+"soil",  "soil_type",   "soil_type",   "land_static",  "all",  .false.,  "none",  2  # soil type
+"soil",  "soil_wilt",   "soil_wilt",   "land_static",  "all",  .false.,  "none",  2  # wilting water content [-]
+# ---------------- land: land_month ----------------
+"land",       "geolon_t",             "geolon_t",             "land_month",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",       "geolat_t",             "geolat_t",             "land_month",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"land",       "frac_glac",            "frac_glac",            "land_month",  "all",  .true.,   "none",  2  # fraction of land area [unitless]
+"land",       "frac_lake",            "frac_lake",            "land_month",  "all",  .true.,   "none",  2  # fraction of land area [unitless]
+"land",       "area_ntrl",            "area_ntrl",            "land_month",  "all",  .true.,   "none",  2  # area in the grid cell [m2]
+"glacier",    "glac_T",               "glac_T",               "land_month",  "all",  .true.,   "none",  2  # temperature [degK]
+"lake",       "lake_dz",              "lake_dz",              "land_month",  "all",  .true.,   "none",  2  # nominal layer thickness [m]
+"lake",       "lake_K_z",             "lake_K_z",             "land_month",  "all",  .true.,   "none",  2  # vertical diffusivity [m2/s]
+"lake",       "lake_T",               "lake_T",               "land_month",  "all",  .true.,   "none",  2  # temperature [degK]
+"lake",       "lake_wl",              "lake_wl",              "land_month",  "all",  .true.,   "none",  2  # liquid water mass [kg/m2]
+"lake",       "lake_ws",              "lake_ws",              "land_month",  "all",  .true.,   "none",  2  # solid water mass [kg/m2]
+"soil",       "soil_ice",             "soil_ice",             "land_month",  "all",  .true.,   "none",  2  # bulk density of solid water [kg/m3]
+"soil",       "soil_liq",             "soil_liq",             "land_month",  "all",  .true.,   "none",  2  # bulk density of liquid water [kg/m3]
+"soil",       "soil_psi",             "soil_psi",             "land_month",  "all",  .true.,   "none",  2  # soil-water matric head [m]
+"soil",       "soil_T",               "soil_T",               "land_month",  "all",  .true.,   "none",  2  # temperature [degK]
+"soil",       "soil_uptk",            "soil_uptk",            "land_month",  "all",  .true.,   "none",  2  # uptake of water by roots [kg/(m2 s)]
+"soil",       "soil_uptk_ntrl",       "soil_uptk_ntrl",       "land_month",  "all",  .true.,   "none",  2  # uptake of water by roots [kg/(m2 s)]
+"land",       "albedo_dif",           "albedo_dif",           "land_month",  "all",  .true.,   "none",  2  # land surface albedo for diffuse light
+"land",       "albedo_dir",           "albedo_dir",           "land_month",  "all",  .true.,   "none",  2  # land surface albedo for direct light
+"land",       "swdn_dif",             "swdn_dif",             "land_month",  "all",  .true.,   "none",  2  # downward diffuse short-wave radiation flux to the land surface [W/m2]
+"land",       "swdn_dir",             "swdn_dir",             "land_month",  "all",  .true.,   "none",  2  # downward direct short-wave radiation flux to the land surface [W/m2]
+"land",       "swup_dif",             "swup_dif",             "land_month",  "all",  .true.,   "none",  2  # diffuse short-wave radiation flux reflected by the land surface [W/m2]
+"land",       "swup_dir",             "swup_dir",             "land_month",  "all",  .true.,   "none",  2  # direct short-wave radiation flux reflected by the land surface [W/m2]
+"land",       "area_glac",            "glac_area",            "land_month",  "all",  .true.,   "none",  2  # area in the grid cell [m2]
+"land",       "evap",                 "evap_land",            "land_month",  "all",  .true.,   "none",  2  # vapor flux up from land [kg/(m2 s)]
+"land",       "evap_glac",            "evap_glac",            "land_month",  "all",  .true.,   "none",  2  # vapor flux up from land [kg/(m2 s)]
+"land",       "evap_lake",            "evap_lake",            "land_month",  "all",  .true.,   "none",  2  # vapor flux up from land [kg/(m2 s)]
+"land",       "evap_soil",            "evap_soil",            "land_month",  "all",  .true.,   "none",  2  # vapor flux up from land [kg/(m2 s)]
+"land",       "fevapg",               "fevapg",               "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving ground ice [kg/(m2 s)]
+"land",       "fevaps",               "fevaps",               "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving snow ice [kg/(m2 s)]
+"land",       "fevapv",               "fevapv",               "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving vegn ice [kg/(m2 s)]
+"land",       "flw",                  "flw",                  "land_month",  "all",  .true.,   "none",  2  # net lw rad to land [W/m2]
+"land",       "fprec_l",              "fprec_l",              "land_month",  "all",  .true.,   "none",  2  # snowfall to land [kg/(m2 s)]
+"land",       "frunf",                "frunf",                "land_month",  "all",  .true.,   "none",  2  # total rate of solid runoff [kg/(m2 s)]
+"land",       "fsw",                  "fsw",                  "land_month",  "all",  .true.,   "none",  2  # net sw rad to land [W/m2]
+"land",       "FWS",                  "FWS",                  "land_month",  "all",  .true.,   "none",  2  # frozen storage on land [kg/m2]
+"land",       "FWSv",                 "FWSv",                 "land_month",  "all",  .true.,   "none",  2  # frozen interception storage [kg/m2]
+"land",       "grnd_flux",            "grnd_flux",            "land_month",  "all",  .true.,   "none",  2  # sensible heat into ground from surface [W/m2]
+"land",       "hevap",                "hevap",                "land_month",  "all",  .true.,   "none",  2  # sensible heat of evap [W/m2]
+"land",       "hprec",                "hprec",                "land_month",  "all",  .true.,   "none",  2  # sensible heat of precipitation [W/m2]
+"land",       "hrunf",                "hrunf",                "land_month",  "all",  .true.,   "none",  2  # sensible heat of total runoff [W/m2]
+"land",       "levapg",               "levapg",               "land_month",  "all",  .true.,   "none",  2  # vapor flux from ground liquid [kg/(m2 s)]
+"land",       "levaps",               "levaps",               "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving snow liquid [kg/(m2 s)]
+"land",       "levapv",               "levapv",               "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving intercepted liquid [kg/(m2 s)]
+"land",       "levapv_soil",          "levapv_soil",          "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving intercepted liquid [kg/(m2 s)]
+"land",       "fevapv_soil",          "fevapv_soil",          "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving vegn ice [kg/(m2 s)]
+"land",       "levapg_soil",          "levapg_soil",          "land_month",  "all",  .true.,   "none",  2  # vapor flux from ground liquid [kg/(m2 s)]
+"land",       "fevapg_soil",          "fevapg_soil",          "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving ground ice [kg/(m2 s)]
+"land",       "levaps_soil",          "levaps_soil",          "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving snow liquid [kg/(m2 s)]
+"land",       "fevaps_soil",          "fevaps_soil",          "land_month",  "all",  .true.,   "none",  2  # vapor flux leaving snow ice [kg/(m2 s)]
+"land",       "lwdn",                 "lwdn",                 "land_month",  "all",  .true.,   "none",  2  # downward long-wave radiation flux to the land surface [W/m2]
+"land",       "LWS",                  "LWS",                  "land_month",  "all",  .true.,   "none",  2  # liquid storage on land [kg/m2]
+"land",       "LWSv",                 "LWSv",                 "land_month",  "all",  .true.,   "none",  2  # liquid interception storage [kg/m2]
+"land",       "melt",                 "melt",                 "land_month",  "all",  .true.,   "none",  2  # total rate of melt [kg/(m2 s)]
+"land",       "melts",                "melts",                "land_month",  "all",  .true.,   "none",  2  # rate of snow melt [kg/(m2 s)]
+"land",       "meltg_glac",           "meltg_glac",           "land_month",  "all",  .true.,   "none",  2  # rate of substrate thaw [kg/(m2 s)]
+"land",       "precip",               "precip",               "land_month",  "all",  .true.,   "none",  2  # precipitation rate [kg/(m2 s)]
+"land",       "qca",                  "qca",                  "land_month",  "all",  .true.,   "none",  2  # canopy-air specific humidity [kg/kg]
+"land",       "runf",                 "runf",                 "land_month",  "all",  .true.,   "none",  2  # total runoff [kg/(m2 s)]
+"land",       "sens",                 "sens",                 "land_month",  "all",  .true.,   "none",  2  # sens heat flux from land [W/m2]
+"land",       "snow",                 "snow",                 "land_month",  "all",  .true.,   "none",  2  # column-integrated snow water [kg/m2]
+"land",       "snow_glac",            "snow_glac",            "land_month",  "all",  .true.,   "none",  2  # column-integrated snow water [kg/m2]
+"land",       "snow_lake",            "snow_lake",            "land_month",  "all",  .true.,   "none",  2  # column-integrated snow water [kg/m2]
+"land",       "snow_soil",            "snow_soil",            "land_month",  "all",  .true.,   "none",  2  # column-integrated snow water [kg/m2]
+"land",       "Tca",                  "Tca",                  "land_month",  "all",  .true.,   "none",  2  # canopy-air temperature [degK]
+"land",       "Tgrnd",                "Tgrnd",                "land_month",  "all",  .true.,   "none",  2  # ground surface temperature [degK]
+"land",       "Trad",                 "Trad",                 "land_month",  "all",  .true.,   "none",  2  # radiative sfc temperature [degK]
+"land",       "transp",               "transp",               "land_month",  "all",  .true.,   "none",  2  # Transpiration [kg/(m2 s)]
+"land",       "water_lake",           "water_lake",           "land_month",  "all",  .true.,   "none",  2  # column-integrated soil water [kg/m2]
+"land",       "water_soil",           "water_soil",           "land_month",  "all",  .true.,   "none",  2  # column-integrated soil water [kg/m2]
+"soil",       "soil_fgw",             "soil_fgw",             "land_month",  "all",  .true.,   "none",  2  # groundwater storage frac above base elev [-]
+"soil",       "soil_fsat",            "soil_fsat",            "land_month",  "all",  .true.,   "none",  2  # fraction of soil area saturated at surface [-]
+"soil",       "soil_psi_n",           "soil_psi_n",           "land_month",  "all",  .true.,   "none",  2  # psi at bottom of soil column [m]
+"soil",       "soil_rbf",             "soil_rbf",             "land_month",  "all",  .true.,   "none",  2  # baseflow [kg/(m2 s)]
+"soil",       "soil_rie",             "soil_rie",             "land_month",  "all",  .true.,   "none",  2  # inf exc runf [kg/(m2 s)]
+"soil",       "soil_rnu",             "soil_rnu",             "land_month",  "all",  .true.,   "none",  2  # numerical runoff [kg/(m2 s)]
+"soil",       "soil_rsn",             "soil_rsn",             "land_month",  "all",  .true.,   "none",  2  # satn runf [kg/(m2 s)]
+"soil",       "soil_wtdep",           "soil_wtdep",           "land_month",  "all",  .true.,   "none",  2  # depth below sfc to saturated soil [m]
+"soil",       "soil_wt_4",            "soil_wt_4",            "land_month",  "all",  .true.,   "none",  2  # Interpolated psi = 0 from Bottom Up [m]
+"vegn",       "an_cl",                "an_cl",                "land_month",  "all",  .true.,   "none",  2  # net photosynthesis with closed stomata [(mol CO2)(m2 of leaf)^-1 year^-1]
+"vegn",       "an_op",                "an_op",                "land_month",  "all",  .true.,   "none",  2  # net photosynthesis with open stomata [(mol CO2)(m2 of leaf)^-1 year^-1]
+"soil",       "asoil",                "asoil",                "land_month",  "all",  .true.,   "none",  2  # aerobic activity modifier
+"vegn",       "bl",                   "bl",                   "land_month",  "all",  .true.,   "none",  2  # biomass of leaves [kg C/m2]
+"vegn",       "blv",                  "blv",                  "land_month",  "all",  .true.,   "none",  2  # biomass in labile store [kg C/m2]
+"vegn",       "br",                   "br",                   "land_month",  "all",  .true.,   "none",  2  # biomass of fine roots [kg C/m2]
+"vegn",       "bsw",                  "bsw",                  "land_month",  "all",  .true.,   "none",  2  # biomass of sapwood [kg C/m2]
+"vegn",       "bwood",                "bwood",                "land_month",  "all",  .true.,   "none",  2  # biomass of heartwood [kg C/m2]
+"soil",       "fsc",                  "fsc",                  "land_month",  "all",  .true.,   "none",  2  # total fast soil carbon [kg C/m2]
+"vegn",       "gpp",                  "gpp",                  "land_month",  "all",  .true.,   "none",  2  # gross primary productivity [kg C/(m2 year)]
+"vegn",       "height",               "vegn_height",          "land_month",  "all",  .true.,   "none",  2  # vegetation height [m]
+"vegn",       "LAI",                  "LAI",                  "land_month",  "all",  .true.,   "none",  2  # leaf area index [m2/m2]
+"vegn",       "nep",                  "nep",                  "land_month",  "all",  .true.,   "none",  2  # net ecosystem productivity [kg C/(m2 year)]
+"vegn",       "npp",                  "npp",                  "land_month",  "all",  .true.,   "none",  2  # net primary productivity [kg C/(m2 year)]
+"vegn",       "root_density",         "vegn_rden",            "land_month",  "all",  .true.,   "none",  2  # total biomass below ground [kg/m2]
+"vegn",       "resp",                 "resp",                 "land_month",  "all",  .true.,   "none",  2  # respiration [kg C/(m2 year)]
+"vegn",       "resg",                 "resg",                 "land_month",  "all",  .true.,   "none",  2  # growth respiration [kg C/(m2 year)]
+"vegn",       "root_zeta",            "vegn_rzeta",           "land_month",  "all",  .true.,   "none",  2  # e-folding depth of root biomass [m]
+"soil",       "rsoil",                "rsoil",                "land_month",  "all",  .true.,   "none",  2  # soil respiration [kg C/(m2 year)]
+"soil",       "rsoil_fast",           "rsoil_fast",           "land_month",  "all",  .true.,   "none",  2  # fast soil carbon respiration [kg C/(m3 year)]
+"vegn",       "snow_crit",            "vegn_sncrit",          "land_month",  "all",  .true.,   "none",  2  # snow_crit
+"vegn",       "species",              "species",              "land_month",  "all",  .true.,   "none",  2  # vegetation species number
+"soil",       "ssc",                  "ssc",                  "land_month",  "all",  .true.,   "none",  2  # total slow soil carbon [kg C/m2]
+"vegn",       "temp",                 "vegn_T",               "land_month",  "all",  .true.,   "none",  2  # canopy temperature [degK]
+"vegn",       "theta",                "theta",                "land_month",  "all",  .true.,   "none",  2  # average soil wetness for carbon decomposition [m3/m3]
+"vegn",       "tsoil_av",             "tsoil_av",             "land_month",  "all",  .true.,   "none",  2  # average soil temperature for carbon decomposition [degK]
+"vegn",       "past_harv_pool",       "past_harv_pool",       "land_month",  "all",  .true.,   "none",  2  # harvested carbon [kg C/m2]
+"vegn",       "crop_harv_pool",       "crop_harv_pool",       "land_month",  "all",  .true.,   "none",  2  # harvested carbon [kg C/m2]
+"vegn",       "cleared_harv_pool",    "cleared_harv_pool",    "land_month",  "all",  .true.,   "none",  2  # harvested carbon [kg C/m2]
+"vegn",       "wood_fast_harv_pool",  "wood_fast_harv_pool",  "land_month",  "all",  .true.,   "none",  2  # harvested carbon [kg C/m2]
+"vegn",       "wood_med_harv_pool",   "wood_med_harv_pool",   "land_month",  "all",  .true.,   "none",  2  # harvested carbon [kg C/m2]
+"vegn",       "wood_slow_harv_pool",  "wood_slow_harv_pool",  "land_month",  "all",  .true.,   "none",  2  # harvested carbon [kg C/m2]
+"vegn",       "past_harv_rate",       "past_harv_rate",       "land_month",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",       "crop_harv_rate",       "crop_harv_rate",       "land_month",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",       "wood_fast_harv_rate",  "wood_fast_harv_rate",  "land_month",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",       "wood_med_harv_rate",   "wood_med_harv_rate",   "land_month",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",       "wood_slow_harv_rate",  "wood_slow_harv_rate",  "land_month",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",       "cleared_harv_rate",    "cleared_harv_rate",    "land_month",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",       "csmoke_rate",          "csmoke_rate",          "land_month",  "all",  .true.,   "none",  2  # rate of release of carbon lost through fire to the atmosphere [kg C/(m2 yr)]
+"flux_land",  "t_ref",                "t_ref",                "land_month",  "all",  .true.,   "none",  2  # temperature at 2 m over land [deg_k]
+"vegn",       "SAI",                  "SAI",                  "land_month",  "all",  .true.,   "none",  2  # stem area index [m2/m2]
+"vegn",       "qco2_phot",            "qco2_phot",            "land_month",  "all",  .true.,   "none",  2  # CO2 mixing ratio for photosynthesis calculations [mol CO2/mol dry air]
+# ---------------- land: land_month_inst ----------------
+"land",  "geolon_t",   "geolon_t",   "land_month_inst",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",  "geolat_t",   "geolat_t",   "land_month_inst",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"land",  "LWS",        "LWS",        "land_month_inst",  "all",  .false.,  "none",  2  # liquid storage on land [kg/m2]
+"land",  "FWS",        "FWS",        "land_month_inst",  "all",  .false.,  "none",  2  # frozen storage on land [kg/m2]
+"land",  "HS",         "HS",         "land_month_inst",  "all",  .false.,  "none",  2  # land heat storage [J/m2]
+# ---------------- land: land_static_sg ----------------
+"land_sg",  "cell_area",  "cell_area",  "land_static_sg",  "all",  .false.,  "none",  2  # total area in grid cell [m2]
+# ---------------- river: river_static ----------------
+"river",  "area_land",  "land_area",  "river_static",  "all",  .false.,  "none",  2  # land area [m2]
+"river",  "rv_basin",   "rv_basin",   "river_static",  "all",  .false.,  "none",  2  # river basin id
+"river",  "rv_dir",     "rv_dir",     "river_static",  "all",  .false.,  "none",  2  # outflow direction code
+"river",  "rv_length",  "rv_length",  "river_static",  "all",  .false.,  "none",  2  # river reach length [m]
+"river",  "rv_trav",    "rv_trav",    "river_static",  "all",  .false.,  "none",  2  # cells left to travel before reaching ocean
+"river",  "no_riv",     "no_riv",     "river_static",  "all",  .false.,  "none",  2  # indicator of land without rivers [unitless]
+# ---------------- river: river_month ----------------
+"river",  "rv_depth",  "rv_depth",  "river_month",  "all",  .true.,  "none",  2  # river flow depth [m]
+"river",  "rv_d_hEt",  "rv_d_hEt",  "river_month",  "all",  .true.,  "none",  2  # ocean_discharge, sensible heat content [W/m2]
+"river",  "rv_d_h2o",  "rv_d_h2o",  "river_month",  "all",  .true.,  "none",  2  # ocean_discharge, h2o mass [kg/m2/s]
+"river",  "rv_d_ice",  "rv_d_ice",  "river_month",  "all",  .true.,  "none",  2  # ocean_discharge, ice mass [kg/m2/s]
+"river",  "rv_ice",    "rv_ice",    "river_month",  "all",  .true.,  "none",  2  # river ice mass fraction [-]
+"river",  "rv_i_het",  "rv_i_het",  "river_month",  "all",  .true.,  "none",  2  # river inflow, sensible heat content [W/m2]
+"river",  "rv_i_h2o",  "rv_i_h2o",  "river_month",  "all",  .true.,  "none",  2  # river inflow, h2o mass [kg/m2/s]
+"river",  "rv_i_ice",  "rv_i_ice",  "river_month",  "all",  .true.,  "none",  2  # river inflow, ice mass [kg/m2/s]
+"river",  "rv_o_het",  "rv_o_het",  "river_month",  "all",  .true.,  "none",  2  # river outflow, sensible heat content [W/m2]
+"river",  "rv_o_h2o",  "rv_o_h2o",  "river_month",  "all",  .true.,  "none",  2  # river outflow, h2o mass [kg/m2/s]
+"river",  "rv_o_ice",  "rv_o_ice",  "river_month",  "all",  .true.,  "none",  2  # river outflow, ice mass [kg/m2/s]
+"river",  "rv_Qavg",   "rv_Qavg",   "river_month",  "all",  .true.,  "none",  2  # long-time average vol. flow [m3/s]
+"river",  "rv_T",      "rv_T",      "river_month",  "all",  .true.,  "none",  2  # river temperature [K]
+"river",  "rv_veloc",  "rv_veloc",  "river_month",  "all",  .true.,  "none",  2  # river flow velocity [m/s]
+"river",  "rv_width",  "rv_width",  "river_month",  "all",  .true.,  "none",  2  # river flow width [m]
+"river",  "LWSr",      "LWSr",      "river_month",  "all",  .true.,  "none",  2  # river liquid mass storage [kg/m2]
+"river",  "FWSr",      "FWSr",      "river_month",  "all",  .true.,  "none",  2  # river ice mass storage [kg/m2]
+"river",  "dis_heat",  "dis_heat",  "river_month",  "all",  .true.,  "none",  2  # heat of mass discharge to ocean [W/m2]
+"river",  "dis_ice",   "dis_ice",   "river_month",  "all",  .true.,  "none",  2  # ice discharge to ocean [kg/(m2 s)]
+"river",  "dis_liq",   "dis_liq",   "river_month",  "all",  .true.,  "none",  2  # liquid discharge to ocean [kg/(m2 s)]
+# ---------------- river: river_month_inst ----------------
+"river",  "LWSr",  "LWSr",  "river_month_inst",  "all",  .false.,  "none",  2  # river liquid mass storage [kg/m2]
+"river",  "FWSr",  "FWSr",  "river_month_inst",  "all",  .false.,  "none",  2  # river ice mass storage [kg/m2]
+"river",  "HSr",   "HSr",   "river_month_inst",  "all",  .false.,  "none",  2  # river heat storage [J/m2]
+# ---------------- land: land_month_cmip ----------------
+"cmor_land",  "cSoil",                "cSoil",                "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon in Soil Pool [kg m-2]
+"cmor_land",  "nep",                  "nep",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Net Carbon Mass Flux out of Atmophere due to Net Ecosystem Productivity on Land. [kg m-2 s-1]
+"cmor_land",  "fLuc",                 "fLuc",                 "land_month_cmip",  "all",  .true.,   "none",  2  # Net Carbon Mass Flux into Atmosphere due to Land Use Change [kg m-2 s-1]
+"cmor_land",  "cLand",                "cLand",                "land_month_cmip",  "all",  .true.,   "none",  2  # Total Carbon in All Terrestrial Carbon Pools [kg m-2]
+"cmor_land",  "fAnthDisturb",         "fAnthDisturb",         "land_month_cmip",  "all",  .true.,   "none",  2  # carbon mass flux into atmosphere due to any human activity [kg m-2 s-1]
+"cmor_land",  "fFireNat",             "fFireNat",             "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass Flux into Atmosphere due to CO2 Emission from natural Fire [kg m-2 s-1]
+"cmor_land",  "fProductDecomp",       "fProductDecomp",       "land_month_cmip",  "all",  .true.,   "none",  2  # decomposition out of product pools to CO2 in atmos [kg m-2 s-1]
+"cmor_land",  "netAtmosLandCO2Flux",  "netAtmosLandCO2Flux",  "land_month_cmip",  "all",  .true.,   "none",  2  # Net flux of CO2 between atmosphere and land (positive into land) as a result of all processes. [kg m-2 s-1]
+"cmor_land",  "treeFracBdlDcd",       "treeFracBdlDcd",       "land_month_cmip",  "all",  .true.,   "none",  2  # Broadleaf deciduous tree fraction [%]
+"cmor_land",  "treeFracBdlEvg",       "treeFracBdlEvg",       "land_month_cmip",  "all",  .true.,   "none",  2  # Broadleaf evergreen tree fraction [%]
+"cmor_land",  "treeFracNdlDcd",       "treeFracNdlDcd",       "land_month_cmip",  "all",  .true.,   "none",  2  # Needleleaf deciduous tree fraction [%]
+"cmor_land",  "treeFracNdlEvg",       "treeFracNdlEvg",       "land_month_cmip",  "all",  .true.,   "none",  2  # Needleleaf evergreen tree fraction [%]
+"cmor_land",  "vegFrac",              "vegFrac",              "land_month_cmip",  "all",  .true.,   "none",  2  # Total vegetated fraction [%]
+"cmor_land",  "vegHeight",            "vegHeight",            "land_month_cmip",  "all",  .true.,   "none",  2  # Vegetation height averaged over all vegetation types and over the vegetated fraction of a grid cell. [m]
+"cmor_land",  "snc",                  "snc",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Snow Area Fraction [%]
+"cmor_land",  "snd",                  "snd",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Snow Depth [m]
+"cmor_land",  "snw",                  "snw",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Surface Snow Amount [kg m-2]
+"cmor_land",  "snm",                  "snm",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Surface Snow Melt [kg m-2 s-1]
+"cmor_land",  "hfdsn",                "hfdsn",                "land_month_cmip",  "all",  .true.,   "none",  2  # Downward Heat Flux into Snow Where Land over Land [W m-2]
+"cmor_land",  "sbl",                  "sbl",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Surface Snow and Ice Sublimation Flux [kg m-2 s-1]
+"land",       "geolon_t",             "geolon_t",             "land_month_cmip",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",       "geolat_t",             "geolat_t",             "land_month_cmip",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"cmor_land",  "mrsos",                "mrsos",                "land_month_cmip",  "all",  .true.,   "none",  2  # Moisture in Upper Portion of Soil Column [kg m-2]
+"cmor_land",  "mrso",                 "mrso",                 "land_month_cmip",  "all",  .true.,   "none",  2  # Total Soil Moisture Content [kg m-2]
+"cmor_land",  "mrfso",                "mrfso",                "land_month_cmip",  "all",  .true.,   "none",  2  # Soil Frozen Water Content [kg m-2]
+"cmor_land",  "mrros",                "mrros",                "land_month_cmip",  "all",  .true.,   "none",  2  # Surface Runoff [kg m-2 s-1]
+"cmor_land",  "mrro",                 "mrro",                 "land_month_cmip",  "all",  .true.,   "none",  2  # Total Runoff [kg m-2 s-1]
+"cmor_land",  "prveg",                "prveg",                "land_month_cmip",  "all",  .true.,   "none",  2  # Precipitation onto Canopy [kg m-2 s-1]
+"cmor_land",  "evspsblveg",           "evspsblveg",           "land_month_cmip",  "all",  .true.,   "none",  2  # Evaporation from Canopy [kg m-2 s-1]
+"cmor_land",  "evspsblsoi",           "evspsblsoi",           "land_month_cmip",  "all",  .true.,   "none",  2  # Water Evaporation from Soil [kg m-2 s-1]
+"cmor_land",  "tran",                 "tran",                 "land_month_cmip",  "all",  .true.,   "none",  2  # Transpiration [kg m-2 s-1]
+"cmor_land",  "mrlsl",                "mrlsl",                "land_month_cmip",  "all",  .true.,   "none",  2  # Water Content of Soil Layer [kg m-2]
+"cmor_land",  "tsl",                  "tsl",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Temperature of Soil [K]
+"cmor_land",  "treeFrac",             "treeFrac",             "land_month_cmip",  "all",  .true.,   "none",  2  # Tree Cover Fraction [%]
+"cmor_land",  "grassFrac",            "grassFrac",            "land_month_cmip",  "all",  .true.,   "none",  2  # Natural Grass Fraction [%]
+"cmor_land",  "cropFrac",             "cropFrac",             "land_month_cmip",  "all",  .true.,   "none",  2  # Crop Fraction [%]
+"cmor_land",  "pastureFrac",          "pastureFrac",          "land_month_cmip",  "all",  .true.,   "none",  2  # Anthropogenic Pasture Fraction [%]
+"cmor_land",  "residualFrac",         "residualFrac",         "land_month_cmip",  "all",  .true.,   "none",  2  # Fraction of Grid Cell that is Land but Neither Vegetation-Covered nor Bare Soil [%]
+"cmor_land",  "cVeg",                 "cVeg",                 "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass in Vegetation [kg m-2]
+"cmor_land",  "cProduct",             "cProduct",             "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass in Products of Landuse Change [kg m-2]
+"cmor_land",  "lai",                  "lai",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Leaf Area Index [1.0]
+"cmor_land",  "gpp",                  "gpp",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass Flux out of Atmosphere due to Gross Primary Production on Land [kg m-2 s-1]
+"cmor_land",  "ra",                   "ra",                   "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass Flux into Atmosphere due to Autotrophic (Plant) Respiration on Land [kg m-2 s-1]
+"cmor_land",  "npp",                  "npp",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass Flux out of Atmosphere due to Net Primary Production on Land [kg m-2 s-1]
+"cmor_land",  "rh",                   "rh",                   "land_month_cmip",  "all",  .true.,   "none",  2  # Heterotrophic Respiration [kg m-2 s-1]
+"cmor_land",  "fFire",                "fFire",                "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass Flux into Atmosphere due to CO2 Emission from Fire [kg m-2 s-1]
+"cmor_land",  "fGrazing",             "fGrazing",             "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass Flux into Atmosphere due to Grazing on Land [kg m-2 s-1]
+"cmor_land",  "fHarvest",             "fHarvest",             "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass Flux into Atmosphere due to Crop Harvesting [kg m-2 s-1]
+"cmor_land",  "nbp",                  "nbp",                  "land_month_cmip",  "all",  .true.,   "none",  2  # Carbon Mass Flux out of Atmosphere due to Net Biospheric Production on Land [kg m-2 s-1]
+# ---------------- atmos: atmos_static_cmip ----------------
+"atmos",  "orog",  "orog",  "atmos_static_cmip",  "all",  .true.,  "none",  2  # Surface Altitude [m]
+# ---------------- land: land_static_cmip ----------------
+"cmor_land",  "sftlf",   "sftlf",   "land_static_cmip",  "all",  .true.,  "none",  2  # Land Area Fraction [%]
+"cmor_land",  "sftgif",  "sftgif",  "land_static_cmip",  "all",  .true.,  "none",  2  # Fraction of Grid Cell Covered with Glacier [%]
+"cmor_land",  "mrsofc",  "mrsofc",  "land_static_cmip",  "all",  .true.,  "none",  2  # Capacity of Soil to Store Water [kg m-2]
+# ---------------- river: river_static_cmip ----------------
+"river",  "cell_area",  "areacellr",  "river_static_cmip",  "all",  .false.,  "none",  2  # River Model Grid-Cell Area [m2]
+# ---------------- land: land_month_past ----------------
+"land",  "geolon_t",                  "geolon_t",             "land_month_past",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",  "geolat_t",                  "geolat_t",             "land_month_past",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"land",  "area_past",                 "area",                 "land_month_past",  "all",  .true.,   "none",  2  # area in the grid cell [m2]
+"land",  "evap_past",                 "evap",                 "land_month_past",  "all",  .true.,   "none",  2  # vapor flux up from land [kg/(m2 s)]
+"land",  "fevapv_past",               "fevapv",               "land_month_past",  "all",  .true.,   "none",  2  # vapor flux leaving vegn ice [kg/(m2 s)]
+"land",  "flw_past",                  "flw",                  "land_month_past",  "all",  .true.,   "none",  2  # net lw rad to land [W/m2]
+"land",  "fsw_past",                  "fsw",                  "land_month_past",  "all",  .true.,   "none",  2  # net sw rad to land [W/m2]
+"land",  "FWSv_past",                 "FWSv",                 "land_month_past",  "all",  .true.,   "none",  2  # frozen interception storage [kg/m2]
+"land",  "grnd_flux_past",            "grnd_flux",            "land_month_past",  "all",  .true.,   "none",  2  # sensible heat into ground from surface [W/m2]
+"land",  "levapv_past",               "levapv",               "land_month_past",  "all",  .true.,   "none",  2  # vapor flux leaving intercepted liquid [kg/(m2 s)]
+"land",  "LWSv_past",                 "LWSv",                 "land_month_past",  "all",  .true.,   "none",  2  # liquid interception storage [kg/m2]
+"land",  "runf_past",                 "runf",                 "land_month_past",  "all",  .true.,   "none",  2  # total runoff [kg/(m2 s)]
+"land",  "sens_past",                 "sens",                 "land_month_past",  "all",  .true.,   "none",  2  # sens heat flux from land [W/m2]
+"land",  "snow_past",                 "snow",                 "land_month_past",  "all",  .true.,   "none",  2  # column-integrated snow water [kg/m2]
+"land",  "Tca_past",                  "Tca",                  "land_month_past",  "all",  .true.,   "none",  2  # canopy-air temperature [degK]
+"land",  "Tgrnd_past",                "Tgrnd",                "land_month_past",  "all",  .true.,   "none",  2  # ground surface temperature [degK]
+"vegn",  "temp_past",                 "vegn_T",               "land_month_past",  "all",  .true.,   "none",  2  # canopy temperature [degK]
+"land",  "transp_past",               "transp",               "land_month_past",  "all",  .true.,   "none",  2  # Transpiration [kg/(m2 s)]
+"land",  "water_past",                "water",                "land_month_past",  "all",  .true.,   "none",  2  # column-integrated soil water [kg/m2]
+"soil",  "asoil_past",                "asoil",                "land_month_past",  "all",  .true.,   "none",  2  # aerobic activity modifier
+"vegn",  "bl_past",                   "bl",                   "land_month_past",  "all",  .true.,   "none",  2  # biomass of leaves [kg C/m2]
+"vegn",  "blv_past",                  "blv",                  "land_month_past",  "all",  .true.,   "none",  2  # biomass in labile store [kg C/m2]
+"vegn",  "br_past",                   "br",                   "land_month_past",  "all",  .true.,   "none",  2  # biomass of fine roots [kg C/m2]
+"vegn",  "bsw_past",                  "bsw",                  "land_month_past",  "all",  .true.,   "none",  2  # biomass of sapwood [kg C/m2]
+"vegn",  "bwood_past",                "bwood",                "land_month_past",  "all",  .true.,   "none",  2  # biomass of heartwood [kg C/m2]
+"soil",  "fsc_past",                  "fsc",                  "land_month_past",  "all",  .true.,   "none",  2  # total fast soil carbon [kg C/m2]
+"soil",  "ssc_past",                  "ssc",                  "land_month_past",  "all",  .true.,   "none",  2  # total slow soil carbon [kg C/m2]
+"vegn",  "csmoke_past",               "csmoke",               "land_month_past",  "all",  .true.,   "none",  2  # carbon lost through fire [kg C/m2]
+"vegn",  "csmoke_rate_past",          "csmoke_rate",          "land_month_past",  "all",  .true.,   "none",  2  # rate of release of carbon lost through fire to the atmosphere [kg C/(m2 yr)]
+"vegn",  "LAI_past",                  "LAI",                  "land_month_past",  "all",  .true.,   "none",  2  # leaf area index [m2/m2]
+"vegn",  "npp_past",                  "npp",                  "land_month_past",  "all",  .true.,   "none",  2  # net primary productivity [kg C/(m2 year)]
+"vegn",  "an_op_past",                "an_op",                "land_month_past",  "all",  .true.,   "none",  2  # net photosynthesis with open stomata [(mol CO2)(m2 of leaf)^-1 year^-1]
+"vegn",  "an_cl_past",                "an_cl",                "land_month_past",  "all",  .true.,   "none",  2  # net photosynthesis with closed stomata [(mol CO2)(m2 of leaf)^-1 year^-1]
+"vegn",  "resp_past",                 "resp",                 "land_month_past",  "all",  .true.,   "none",  2  # respiration [kg C/(m2 year)]
+"soil",  "rsoil_past",                "rsoil",                "land_month_past",  "all",  .true.,   "none",  2  # soil respiration [kg C/(m2 year)]
+"soil",  "rsoil_fast_past",           "rsoil_fast",           "land_month_past",  "all",  .true.,   "none",  2  # fast soil carbon respiration [kg C/(m3 year)]
+"vegn",  "theta_past",                "theta",                "land_month_past",  "all",  .true.,   "none",  2  # average soil wetness for carbon decomposition [m3/m3]
+"vegn",  "tsoil_av_past",             "tsoil_av",             "land_month_past",  "all",  .true.,   "none",  2  # average soil temperature for carbon decomposition [degK]
+"vegn",  "past_harv_rate_past",       "past_harv_rate",       "land_month_past",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "crop_harv_rate_past",       "crop_harv_rate",       "land_month_past",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_fast_harv_rate_past",  "wood_fast_harv_rate",  "land_month_past",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_med_harv_rate_past",   "wood_med_harv_rate",   "land_month_past",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_slow_harv_rate_past",  "wood_slow_harv_rate",  "land_month_past",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "cleared_harv_rate_past",    "cleared_harv_rate",    "land_month_past",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+# ---------------- land: land_month_inst_past ----------------
+"land",  "geolon_t",                  "geolon_t",             "land_month_inst_past",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",  "geolat_t",                  "geolat_t",             "land_month_inst_past",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"land",  "area_past",                 "area",                 "land_month_inst_past",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"land",  "frac_past",                 "frac",                 "land_month_inst_past",  "all",  .false.,  "none",  2  # fraction of land area [unitless]
+"vegn",  "species_past",              "species",              "land_month_inst_past",  "all",  .false.,  "none",  2  # vegetation species number
+"vegn",  "bl_past",                   "bl",                   "land_month_inst_past",  "all",  .false.,  "none",  2  # biomass of leaves [kg C/m2]
+"vegn",  "blv_past",                  "blv",                  "land_month_inst_past",  "all",  .false.,  "none",  2  # biomass in labile store [kg C/m2]
+"vegn",  "br_past",                   "br",                   "land_month_inst_past",  "all",  .false.,  "none",  2  # biomass of fine roots [kg C/m2]
+"vegn",  "bsw_past",                  "bsw",                  "land_month_inst_past",  "all",  .false.,  "none",  2  # biomass of sapwood [kg C/m2]
+"vegn",  "bwood_past",                "bwood",                "land_month_inst_past",  "all",  .false.,  "none",  2  # biomass of heartwood [kg C/m2]
+"soil",  "fsc_past",                  "fsc",                  "land_month_inst_past",  "all",  .false.,  "none",  2  # total fast soil carbon [kg C/m2]
+"soil",  "ssc_past",                  "ssc",                  "land_month_inst_past",  "all",  .false.,  "none",  2  # total slow soil carbon [kg C/m2]
+"vegn",  "csmoke_past",               "csmoke",               "land_month_inst_past",  "all",  .false.,  "none",  2  # carbon lost through fire [kg C/m2]
+"vegn",  "afire_past",                "afire",                "land_month_inst_past",  "all",  .false.,  "none",  2  # area been fired
+"vegn",  "past_harv_pool_past",       "past_harv_pool",       "land_month_inst_past",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "crop_harv_pool_past",       "crop_harv_pool",       "land_month_inst_past",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "cleared_harv_pool_past",    "cleared_harv_pool",    "land_month_inst_past",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_fast_harv_pool_past",  "wood_fast_harv_pool",  "land_month_inst_past",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_med_harv_pool_past",   "wood_med_harv_pool",   "land_month_inst_past",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_slow_harv_pool_past",  "wood_slow_harv_pool",  "land_month_inst_past",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "ncm_past",                  "ncm",                  "land_month_inst_past",  "all",  .false.,  "none",  2  # number of cold months [dimensionless]
+# ---------------- land: land_month_crop ----------------
+"land",  "geolon_t",                  "geolon_t",             "land_month_crop",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",  "geolat_t",                  "geolat_t",             "land_month_crop",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"land",  "area_crop",                 "area",                 "land_month_crop",  "all",  .true.,   "none",  2  # area in the grid cell [m2]
+"land",  "evap_crop",                 "evap",                 "land_month_crop",  "all",  .true.,   "none",  2  # vapor flux up from land [kg/(m2 s)]
+"land",  "fevapv_crop",               "fevapv",               "land_month_crop",  "all",  .true.,   "none",  2  # vapor flux leaving vegn ice [kg/(m2 s)]
+"land",  "flw_crop",                  "flw",                  "land_month_crop",  "all",  .true.,   "none",  2  # net lw rad to land [W/m2]
+"land",  "fsw_crop",                  "fsw",                  "land_month_crop",  "all",  .true.,   "none",  2  # net sw rad to land [W/m2]
+"land",  "FWSv_crop",                 "FWSv",                 "land_month_crop",  "all",  .true.,   "none",  2  # frozen interception storage [kg/m2]
+"land",  "grnd_flux_crop",            "grnd_flux",            "land_month_crop",  "all",  .true.,   "none",  2  # sensible heat into ground from surface [W/m2]
+"land",  "levapv_crop",               "levapv",               "land_month_crop",  "all",  .true.,   "none",  2  # vapor flux leaving intercepted liquid [kg/(m2 s)]
+"land",  "LWSv_crop",                 "LWSv",                 "land_month_crop",  "all",  .true.,   "none",  2  # liquid interception storage [kg/m2]
+"land",  "runf_crop",                 "runf",                 "land_month_crop",  "all",  .true.,   "none",  2  # total runoff [kg/(m2 s)]
+"land",  "sens_crop",                 "sens",                 "land_month_crop",  "all",  .true.,   "none",  2  # sens heat flux from land [W/m2]
+"land",  "snow_crop",                 "snow",                 "land_month_crop",  "all",  .true.,   "none",  2  # column-integrated snow water [kg/m2]
+"land",  "Tca_crop",                  "Tca",                  "land_month_crop",  "all",  .true.,   "none",  2  # canopy-air temperature [degK]
+"land",  "Tgrnd_crop",                "Tgrnd",                "land_month_crop",  "all",  .true.,   "none",  2  # ground surface temperature [degK]
+"vegn",  "temp_crop",                 "vegn_T",               "land_month_crop",  "all",  .true.,   "none",  2  # canopy temperature [degK]
+"land",  "transp_crop",               "transp",               "land_month_crop",  "all",  .true.,   "none",  2  # Transpiration [kg/(m2 s)]
+"land",  "water_crop",                "water",                "land_month_crop",  "all",  .true.,   "none",  2  # column-integrated soil water [kg/m2]
+"soil",  "asoil_crop",                "asoil",                "land_month_crop",  "all",  .true.,   "none",  2  # aerobic activity modifier
+"vegn",  "bl_crop",                   "bl",                   "land_month_crop",  "all",  .true.,   "none",  2  # biomass of leaves [kg C/m2]
+"vegn",  "blv_crop",                  "blv",                  "land_month_crop",  "all",  .true.,   "none",  2  # biomass in labile store [kg C/m2]
+"vegn",  "br_crop",                   "br",                   "land_month_crop",  "all",  .true.,   "none",  2  # biomass of fine roots [kg C/m2]
+"vegn",  "bsw_crop",                  "bsw",                  "land_month_crop",  "all",  .true.,   "none",  2  # biomass of sapwood [kg C/m2]
+"vegn",  "bwood_crop",                "bwood",                "land_month_crop",  "all",  .true.,   "none",  2  # biomass of heartwood [kg C/m2]
+"soil",  "fsc_crop",                  "fsc",                  "land_month_crop",  "all",  .true.,   "none",  2  # total fast soil carbon [kg C/m2]
+"soil",  "ssc_crop",                  "ssc",                  "land_month_crop",  "all",  .true.,   "none",  2  # total slow soil carbon [kg C/m2]
+"vegn",  "csmoke_crop",               "csmoke",               "land_month_crop",  "all",  .true.,   "none",  2  # carbon lost through fire [kg C/m2]
+"vegn",  "csmoke_rate_crop",          "csmoke_rate",          "land_month_crop",  "all",  .true.,   "none",  2  # rate of release of carbon lost through fire to the atmosphere [kg C/(m2 yr)]
+"vegn",  "LAI_crop",                  "LAI",                  "land_month_crop",  "all",  .true.,   "none",  2  # leaf area index [m2/m2]
+"vegn",  "npp_crop",                  "npp",                  "land_month_crop",  "all",  .true.,   "none",  2  # net primary productivity [kg C/(m2 year)]
+"vegn",  "an_op_crop",                "an_op",                "land_month_crop",  "all",  .true.,   "none",  2  # net photosynthesis with open stomata [(mol CO2)(m2 of leaf)^-1 year^-1]
+"vegn",  "an_cl_crop",                "an_cl",                "land_month_crop",  "all",  .true.,   "none",  2  # net photosynthesis with closed stomata [(mol CO2)(m2 of leaf)^-1 year^-1]
+"vegn",  "resp_crop",                 "resp",                 "land_month_crop",  "all",  .true.,   "none",  2  # respiration [kg C/(m2 year)]
+"soil",  "rsoil_crop",                "rsoil",                "land_month_crop",  "all",  .true.,   "none",  2  # soil respiration [kg C/(m2 year)]
+"soil",  "rsoil_fast_crop",           "rsoil_fast",           "land_month_crop",  "all",  .true.,   "none",  2  # fast soil carbon respiration [kg C/(m3 year)]
+"vegn",  "theta_crop",                "theta",                "land_month_crop",  "all",  .true.,   "none",  2  # average soil wetness for carbon decomposition [m3/m3]
+"vegn",  "tsoil_av_crop",             "tsoil_av",             "land_month_crop",  "all",  .true.,   "none",  2  # average soil temperature for carbon decomposition [degK]
+"vegn",  "past_harv_rate_crop",       "past_harv_rate",       "land_month_crop",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "crop_harv_rate_crop",       "crop_harv_rate",       "land_month_crop",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_fast_harv_rate_crop",  "wood_fast_harv_rate",  "land_month_crop",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_med_harv_rate_crop",   "wood_med_harv_rate",   "land_month_crop",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_slow_harv_rate_crop",  "wood_slow_harv_rate",  "land_month_crop",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "cleared_harv_rate_crop",    "cleared_harv_rate",    "land_month_crop",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+# ---------------- land: land_month_inst_crop ----------------
+"land",  "geolon_t",                  "geolon_t",             "land_month_inst_crop",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",  "geolat_t",                  "geolat_t",             "land_month_inst_crop",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"land",  "area_crop",                 "area",                 "land_month_inst_crop",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"land",  "frac_crop",                 "frac",                 "land_month_inst_crop",  "all",  .false.,  "none",  2  # fraction of land area [unitless]
+"vegn",  "species_crop",              "species",              "land_month_inst_crop",  "all",  .false.,  "none",  2  # vegetation species number
+"vegn",  "bl_crop",                   "bl",                   "land_month_inst_crop",  "all",  .false.,  "none",  2  # biomass of leaves [kg C/m2]
+"vegn",  "blv_crop",                  "blv",                  "land_month_inst_crop",  "all",  .false.,  "none",  2  # biomass in labile store [kg C/m2]
+"vegn",  "br_crop",                   "br",                   "land_month_inst_crop",  "all",  .false.,  "none",  2  # biomass of fine roots [kg C/m2]
+"vegn",  "bsw_crop",                  "bsw",                  "land_month_inst_crop",  "all",  .false.,  "none",  2  # biomass of sapwood [kg C/m2]
+"vegn",  "bwood_crop",                "bwood",                "land_month_inst_crop",  "all",  .false.,  "none",  2  # biomass of heartwood [kg C/m2]
+"soil",  "fsc_crop",                  "fsc",                  "land_month_inst_crop",  "all",  .false.,  "none",  2  # total fast soil carbon [kg C/m2]
+"soil",  "ssc_crop",                  "ssc",                  "land_month_inst_crop",  "all",  .false.,  "none",  2  # total slow soil carbon [kg C/m2]
+"vegn",  "csmoke_crop",               "csmoke",               "land_month_inst_crop",  "all",  .false.,  "none",  2  # carbon lost through fire [kg C/m2]
+"vegn",  "afire_crop",                "afire",                "land_month_inst_crop",  "all",  .false.,  "none",  2  # area been fired
+"vegn",  "past_harv_pool_crop",       "past_harv_pool",       "land_month_inst_crop",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "crop_harv_pool_crop",       "crop_harv_pool",       "land_month_inst_crop",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "cleared_harv_pool_crop",    "cleared_harv_pool",    "land_month_inst_crop",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_fast_harv_pool_crop",  "wood_fast_harv_pool",  "land_month_inst_crop",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_med_harv_pool_crop",   "wood_med_harv_pool",   "land_month_inst_crop",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_slow_harv_pool_crop",  "wood_slow_harv_pool",  "land_month_inst_crop",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "ncm_crop",                  "ncm",                  "land_month_inst_crop",  "all",  .false.,  "none",  2  # number of cold months [dimensionless]
+# ---------------- land: land_month_ntrl ----------------
+"land",  "geolon_t",                  "geolon_t",             "land_month_ntrl",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",  "geolat_t",                  "geolat_t",             "land_month_ntrl",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"land",  "area_ntrl",                 "area",                 "land_month_ntrl",  "all",  .true.,   "none",  2  # area in the grid cell [m2]
+"land",  "evap_ntrl",                 "evap",                 "land_month_ntrl",  "all",  .true.,   "none",  2  # vapor flux up from land [kg/(m2 s)]
+"land",  "fevapv_ntrl",               "fevapv",               "land_month_ntrl",  "all",  .true.,   "none",  2  # vapor flux leaving vegn ice [kg/(m2 s)]
+"land",  "flw_ntrl",                  "flw",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # net lw rad to land [W/m2]
+"land",  "fsw_ntrl",                  "fsw",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # net sw rad to land [W/m2]
+"land",  "FWSv_ntrl",                 "FWSv",                 "land_month_ntrl",  "all",  .true.,   "none",  2  # frozen interception storage [kg/m2]
+"land",  "grnd_flux_ntrl",            "grnd_flux",            "land_month_ntrl",  "all",  .true.,   "none",  2  # sensible heat into ground from surface [W/m2]
+"land",  "levapv_ntrl",               "levapv",               "land_month_ntrl",  "all",  .true.,   "none",  2  # vapor flux leaving intercepted liquid [kg/(m2 s)]
+"land",  "LWSv_ntrl",                 "LWSv",                 "land_month_ntrl",  "all",  .true.,   "none",  2  # liquid interception storage [kg/m2]
+"land",  "runf_ntrl",                 "runf",                 "land_month_ntrl",  "all",  .true.,   "none",  2  # total runoff [kg/(m2 s)]
+"land",  "sens_ntrl",                 "sens",                 "land_month_ntrl",  "all",  .true.,   "none",  2  # sens heat flux from land [W/m2]
+"land",  "snow_ntrl",                 "snow",                 "land_month_ntrl",  "all",  .true.,   "none",  2  # column-integrated snow water [kg/m2]
+"land",  "Tca_ntrl",                  "Tca",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # canopy-air temperature [degK]
+"land",  "Tgrnd_ntrl",                "Tgrnd",                "land_month_ntrl",  "all",  .true.,   "none",  2  # ground surface temperature [degK]
+"vegn",  "temp_ntrl",                 "vegn_T",               "land_month_ntrl",  "all",  .true.,   "none",  2  # canopy temperature [degK]
+"land",  "transp_ntrl",               "transp",               "land_month_ntrl",  "all",  .true.,   "none",  2  # Transpiration [kg/(m2 s)]
+"land",  "water_ntrl",                "water",                "land_month_ntrl",  "all",  .true.,   "none",  2  # column-integrated soil water [kg/m2]
+"soil",  "asoil_ntrl",                "asoil",                "land_month_ntrl",  "all",  .true.,   "none",  2  # aerobic activity modifier
+"vegn",  "bl_ntrl",                   "bl",                   "land_month_ntrl",  "all",  .true.,   "none",  2  # biomass of leaves [kg C/m2]
+"vegn",  "blv_ntrl",                  "blv",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # biomass in labile store [kg C/m2]
+"vegn",  "br_ntrl",                   "br",                   "land_month_ntrl",  "all",  .true.,   "none",  2  # biomass of fine roots [kg C/m2]
+"vegn",  "bsw_ntrl",                  "bsw",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # biomass of sapwood [kg C/m2]
+"vegn",  "bwood_ntrl",                "bwood",                "land_month_ntrl",  "all",  .true.,   "none",  2  # biomass of heartwood [kg C/m2]
+"soil",  "fsc_ntrl",                  "fsc",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # total fast soil carbon [kg C/m2]
+"soil",  "ssc_ntrl",                  "ssc",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # total slow soil carbon [kg C/m2]
+"vegn",  "csmoke_ntrl",               "csmoke",               "land_month_ntrl",  "all",  .true.,   "none",  2  # carbon lost through fire [kg C/m2]
+"vegn",  "csmoke_rate_ntrl",          "csmoke_rate",          "land_month_ntrl",  "all",  .true.,   "none",  2  # rate of release of carbon lost through fire to the atmosphere [kg C/(m2 yr)]
+"vegn",  "LAI_ntrl",                  "LAI",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # leaf area index [m2/m2]
+"vegn",  "npp_ntrl",                  "npp",                  "land_month_ntrl",  "all",  .true.,   "none",  2  # net primary productivity [kg C/(m2 year)]
+"vegn",  "an_op_ntrl",                "an_op",                "land_month_ntrl",  "all",  .true.,   "none",  2  # net photosynthesis with open stomata [(mol CO2)(m2 of leaf)^-1 year^-1]
+"vegn",  "an_cl_ntrl",                "an_cl",                "land_month_ntrl",  "all",  .true.,   "none",  2  # net photosynthesis with closed stomata [(mol CO2)(m2 of leaf)^-1 year^-1]
+"vegn",  "resp_ntrl",                 "resp",                 "land_month_ntrl",  "all",  .true.,   "none",  2  # respiration [kg C/(m2 year)]
+"soil",  "rsoil_ntrl",                "rsoil",                "land_month_ntrl",  "all",  .true.,   "none",  2  # soil respiration [kg C/(m2 year)]
+"soil",  "rsoil_fast_ntrl",           "rsoil_fast",           "land_month_ntrl",  "all",  .true.,   "none",  2  # fast soil carbon respiration [kg C/(m3 year)]
+"vegn",  "theta_ntrl",                "theta",                "land_month_ntrl",  "all",  .true.,   "none",  2  # average soil wetness for carbon decomposition [m3/m3]
+"vegn",  "tsoil_av_ntrl",             "tsoil_av",             "land_month_ntrl",  "all",  .true.,   "none",  2  # average soil temperature for carbon decomposition [degK]
+"vegn",  "past_harv_rate_ntrl",       "past_harv_rate",       "land_month_ntrl",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "crop_harv_rate_ntrl",       "crop_harv_rate",       "land_month_ntrl",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_fast_harv_rate_ntrl",  "wood_fast_harv_rate",  "land_month_ntrl",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_med_harv_rate_ntrl",   "wood_med_harv_rate",   "land_month_ntrl",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "wood_slow_harv_rate_ntrl",  "wood_slow_harv_rate",  "land_month_ntrl",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+"vegn",  "cleared_harv_rate_ntrl",    "cleared_harv_rate",    "land_month_ntrl",  "all",  .true.,   "none",  2  # rate of release of harvested carbon to the atmosphere [kg C/(m2 year)]
+# ---------------- land: land_month_inst_ntrl ----------------
+"land",  "geolon_t",                  "geolon_t",             "land_month_inst_ntrl",  "all",  .false.,  "none",  1  # longitude of grid cell centers [degrees_E]
+"land",  "geolat_t",                  "geolat_t",             "land_month_inst_ntrl",  "all",  .false.,  "none",  1  # latitude of grid cell centers [degrees_N]
+"land",  "area_ntrl",                 "area",                 "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"land",  "frac_ntrl",                 "frac",                 "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # fraction of land area [unitless]
+"vegn",  "species_ntrl",              "species",              "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # vegetation species number
+"vegn",  "bl_ntrl",                   "bl",                   "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # biomass of leaves [kg C/m2]
+"vegn",  "blv_ntrl",                  "blv",                  "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # biomass in labile store [kg C/m2]
+"vegn",  "br_ntrl",                   "br",                   "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # biomass of fine roots [kg C/m2]
+"vegn",  "bsw_ntrl",                  "bsw",                  "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # biomass of sapwood [kg C/m2]
+"vegn",  "bwood_ntrl",                "bwood",                "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # biomass of heartwood [kg C/m2]
+"soil",  "fsc_ntrl",                  "fsc",                  "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # total fast soil carbon [kg C/m2]
+"soil",  "ssc_ntrl",                  "ssc",                  "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # total slow soil carbon [kg C/m2]
+"vegn",  "csmoke_ntrl",               "csmoke",               "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # carbon lost through fire [kg C/m2]
+"vegn",  "afire_ntrl",                "afire",                "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # area been fired
+"vegn",  "past_harv_pool_ntrl",       "past_harv_pool",       "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "crop_harv_pool_ntrl",       "crop_harv_pool",       "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "cleared_harv_pool_ntrl",    "cleared_harv_pool",    "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_fast_harv_pool_ntrl",  "wood_fast_harv_pool",  "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_med_harv_pool_ntrl",   "wood_med_harv_pool",   "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "wood_slow_harv_pool_ntrl",  "wood_slow_harv_pool",  "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # harvested carbon [kg C/m2]
+"vegn",  "ncm_ntrl",                  "ncm",                  "land_month_inst_ntrl",  "all",  .false.,  "none",  2  # number of cold months [dimensionless]
+# ---------------- lumip: lumip_Lmon_psl ----------------
+"land",       "area_psl",        "area",        "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # area in the grid cell [m2]
+"cmor_land",  "gppLut_psl",      "gppLut",      "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Gross Primary Productivity on Land Use Tile [kg m-2 s-1]
+"cmor_land",  "raLut_psl",       "raLut",       "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Carbon Mass Flux into Atmosphere due to Autotrophic (Plant) Respiration on Land [kg m-2 s-1]
+"cmor_land",  "nppLut_psl",      "nppLut",      "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Carbon Mass Flux out of Atmosphere due to Net Primary Production on Land [kg m-2 s-1]
+"cmor_land",  "rhLut_psl",       "rhLut",       "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Soil Heterotrophic Respiration On Land Use Tile [kg m-2 s-1]
+"cmor_land",  "nwdFracLut_psl",  "nwdFracLut",  "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Fraction of Land Use Tile Tile That is Non-Woody Vegetation
+"cmor_land",  "tasLut_psl",      "tasLut",      "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Near-Surface Air Temperature (2 m Above Displacement Height) on Land Use Tile [K]
+"cmor_land",  "tslsiLut_psl",    "tslsiLut",    "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Surface Skin Temperature on Land Use Tile [K]
+"cmor_land",  "hussLut_psl",     "hussLut",     "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Near-Surface Specific Humidity on Land Use Tile [1.0]
+"cmor_land",  "hflsLut_psl",     "hflsLut",     "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Latent Heat Flux on Land Use Tile [W m-2]
+"cmor_land",  "hfssLut_psl",     "hfssLut",     "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Sensible Heat Flux on Land Use Tile [W m-2]
+"cmor_land",  "rsusLut_psl",     "rsusLut",     "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Surface Upwelling Shortwave on Land Use Tile [W m-2]
+"cmor_land",  "rlusLut_psl",     "rlusLut",     "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Surface Upwelling Longwave on Land Use Tile [W m-2]
+"cmor_land",  "laiLut_psl",      "laiLut",      "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # leaf area index on land use tile [1.0]
+"cmor_land",  "mrsosLut_psl",    "mrsosLut",    "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Moisture in Upper Portion of Soil Column of Land Use Tile [kg m-2]
+"cmor_land",  "mrroLut_psl",     "mrroLut",     "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Total Runoff From Land Use Tile [kg m-2 s-1]
+"cmor_land",  "mrsoLut_psl",     "mrsoLut",     "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Total Soil Moisture Content [kg m-2]
+"cmor_land",  "mrs1mLut_psl",    "mrs1mLut",    "lumip_Lmon_psl",  "all",  .true.,  "none",  2  # Moisture in Top 1 Meter of Land Use Tile Soil Column [kg m-2]
+# ---------------- lumip: lumip_Lyr_psl ----------------
+"land",       "area_psl",        "area",        "lumip_Lyr_psl",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"cmor_land",  "cSoilLut_psl",    "cSoilLut",    "lumip_Lyr_psl",  "all",  .false.,  "none",  2  # Carbon  In Soil Pool On Land Use Tiles [kg m-2]
+"cmor_land",  "cVegLut_psl",     "cVegLut",     "lumip_Lyr_psl",  "all",  .false.,  "none",  2  # Carbon Mass in Vegetation [kg m-2]
+"cmor_land",  "fracLut_psl",     "fracLut",     "lumip_Lyr_psl",  "all",  .false.,  "none",  2  # Fraction of Grid Cell for Each Land Use Tile [fraction]
+"cmor_land",  "fracOutLut_psl",  "fracOutLut",  "lumip_Lyr_psl",  "all",  .false.,  "none",  2  # Gross Fraction of Land Use Tile That Was Transferred into Other Land Use Tiles [fraction]
+"cmor_land",  "fracInLut_psl",   "fracInLut",   "lumip_Lyr_psl",  "all",  .false.,  "none",  2  # Gross Fraction That Was Transferred into This Tile From Other Land Use Tiles [fraction]
+# ---------------- lumip: lumip_Lmon_crp ----------------
+"land",       "area_crop",        "area",        "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # area in the grid cell [m2]
+"cmor_land",  "gppLut_crop",      "gppLut",      "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Gross Primary Productivity on Land Use Tile [kg m-2 s-1]
+"cmor_land",  "raLut_crop",       "raLut",       "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Carbon Mass Flux into Atmosphere due to Autotrophic (Plant) Respiration on Land [kg m-2 s-1]
+"cmor_land",  "nppLut_crop",      "nppLut",      "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Carbon Mass Flux out of Atmosphere due to Net Primary Production on Land [kg m-2 s-1]
+"cmor_land",  "rhLut_crop",       "rhLut",       "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Soil Heterotrophic Respiration On Land Use Tile [kg m-2 s-1]
+"cmor_land",  "nwdFracLut_crop",  "nwdFracLut",  "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Fraction of Land Use Tile Tile That is Non-Woody Vegetation
+"cmor_land",  "tasLut_crop",      "tasLut",      "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Near-Surface Air Temperature (2 m Above Displacement Height) on Land Use Tile [K]
+"cmor_land",  "tslsiLut_crop",    "tslsiLut",    "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Surface Skin Temperature on Land Use Tile [K]
+"cmor_land",  "hussLut_crop",     "hussLut",     "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Near-Surface Specific Humidity on Land Use Tile [1.0]
+"cmor_land",  "hflsLut_crop",     "hflsLut",     "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Latent Heat Flux on Land Use Tile [W m-2]
+"cmor_land",  "hfssLut_crop",     "hfssLut",     "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Sensible Heat Flux on Land Use Tile [W m-2]
+"cmor_land",  "rsusLut_crop",     "rsusLut",     "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Surface Upwelling Shortwave on Land Use Tile [W m-2]
+"cmor_land",  "rlusLut_crop",     "rlusLut",     "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Surface Upwelling Longwave on Land Use Tile [W m-2]
+"cmor_land",  "laiLut_crop",      "laiLut",      "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # leaf area index on land use tile [1.0]
+"cmor_land",  "mrsosLut_crop",    "mrsosLut",    "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Moisture in Upper Portion of Soil Column of Land Use Tile [kg m-2]
+"cmor_land",  "mrroLut_crop",     "mrroLut",     "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Total Runoff From Land Use Tile [kg m-2 s-1]
+"cmor_land",  "mrsoLut_crop",     "mrsoLut",     "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Total Soil Moisture Content [kg m-2]
+"cmor_land",  "mrs1mLut_crop",    "mrs1mLut",    "lumip_Lmon_crp",  "all",  .true.,  "none",  2  # Moisture in Top 1 Meter of Land Use Tile Soil Column [kg m-2]
+# ---------------- lumip: lumip_Lyr_crp ----------------
+"land",       "area_crop",        "area",        "lumip_Lyr_crp",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"cmor_land",  "cSoilLut_crop",    "cSoilLut",    "lumip_Lyr_crp",  "all",  .false.,  "none",  2  # Carbon  In Soil Pool On Land Use Tiles [kg m-2]
+"cmor_land",  "cVegLut_crop",     "cVegLut",     "lumip_Lyr_crp",  "all",  .false.,  "none",  2  # Carbon Mass in Vegetation [kg m-2]
+"cmor_land",  "fracLut_crop",     "fracLut",     "lumip_Lyr_crp",  "all",  .false.,  "none",  2  # Fraction of Grid Cell for Each Land Use Tile [fraction]
+"cmor_land",  "fracOutLut_crop",  "fracOutLut",  "lumip_Lyr_crp",  "all",  .false.,  "none",  2  # Gross Fraction of Land Use Tile That Was Transferred into Other Land Use Tiles [fraction]
+"cmor_land",  "fracInLut_crop",   "fracInLut",   "lumip_Lyr_crp",  "all",  .false.,  "none",  2  # Gross Fraction That Was Transferred into This Tile From Other Land Use Tiles [fraction]
+# ---------------- lumip: lumip_Lmon_pst ----------------
+"land",       "area_past",        "area",        "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # area in the grid cell [m2]
+"cmor_land",  "gppLut_past",      "gppLut",      "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Gross Primary Productivity on Land Use Tile [kg m-2 s-1]
+"cmor_land",  "raLut_past",       "raLut",       "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Carbon Mass Flux into Atmosphere due to Autotrophic (Plant) Respiration on Land [kg m-2 s-1]
+"cmor_land",  "nppLut_past",      "nppLut",      "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Carbon Mass Flux out of Atmosphere due to Net Primary Production on Land [kg m-2 s-1]
+"cmor_land",  "rhLut_past",       "rhLut",       "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Soil Heterotrophic Respiration On Land Use Tile [kg m-2 s-1]
+"cmor_land",  "nwdFracLut_past",  "nwdFracLut",  "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Fraction of Land Use Tile Tile That is Non-Woody Vegetation
+"cmor_land",  "tasLut_past",      "tasLut",      "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Near-Surface Air Temperature (2 m Above Displacement Height) on Land Use Tile [K]
+"cmor_land",  "tslsiLut_past",    "tslsiLut",    "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Surface Skin Temperature on Land Use Tile [K]
+"cmor_land",  "hussLut_past",     "hussLut",     "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Near-Surface Specific Humidity on Land Use Tile [1.0]
+"cmor_land",  "hflsLut_past",     "hflsLut",     "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Latent Heat Flux on Land Use Tile [W m-2]
+"cmor_land",  "hfssLut_past",     "hfssLut",     "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Sensible Heat Flux on Land Use Tile [W m-2]
+"cmor_land",  "rsusLut_past",     "rsusLut",     "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Surface Upwelling Shortwave on Land Use Tile [W m-2]
+"cmor_land",  "rlusLut_past",     "rlusLut",     "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Surface Upwelling Longwave on Land Use Tile [W m-2]
+"cmor_land",  "laiLut_past",      "laiLut",      "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # leaf area index on land use tile [1.0]
+"cmor_land",  "mrsosLut_past",    "mrsosLut",    "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Moisture in Upper Portion of Soil Column of Land Use Tile [kg m-2]
+"cmor_land",  "mrroLut_past",     "mrroLut",     "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Total Runoff From Land Use Tile [kg m-2 s-1]
+"cmor_land",  "mrsoLut_past",     "mrsoLut",     "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Total Soil Moisture Content [kg m-2]
+"cmor_land",  "mrs1mLut_past",    "mrs1mLut",    "lumip_Lmon_pst",  "all",  .true.,  "none",  2  # Moisture in Top 1 Meter of Land Use Tile Soil Column [kg m-2]
+# ---------------- lumip: lumip_Lyr_pst ----------------
+"land",       "area_past",        "area",        "lumip_Lyr_pst",  "all",  .false.,  "none",  2  # area in the grid cell [m2]
+"cmor_land",  "cSoilLut_past",    "cSoilLut",    "lumip_Lyr_pst",  "all",  .false.,  "none",  2  # Carbon  In Soil Pool On Land Use Tiles [kg m-2]
+"cmor_land",  "cVegLut_past",     "cVegLut",     "lumip_Lyr_pst",  "all",  .false.,  "none",  2  # Carbon Mass in Vegetation [kg m-2]
+"cmor_land",  "fracLut_past",     "fracLut",     "lumip_Lyr_pst",  "all",  .false.,  "none",  2  # Fraction of Grid Cell for Each Land Use Tile [fraction]
+"cmor_land",  "fracOutLut_past",  "fracOutLut",  "lumip_Lyr_pst",  "all",  .false.,  "none",  2  # Gross Fraction of Land Use Tile That Was Transferred into Other Land Use Tiles [fraction]
+"cmor_land",  "fracInLut_past",   "fracInLut",   "lumip_Lyr_pst",  "all",  .false.,  "none",  2  # Gross Fraction That Was Transferred into This Tile From Other Land Use Tiles [fraction]
+# ---------------- lumip: lumip_Lyr ----------------
+"cmor_land",  "cSoil",  "cSoil",  "lumip_Lyr",  "all",  .false.,  "none",  2  # Carbon in Soil Pool [kg m-2]
+"cmor_land",  "cVeg",   "cVeg",   "lumip_Lyr",  "all",  .false.,  "none",  2  # Carbon Mass in Vegetation [kg m-2]
