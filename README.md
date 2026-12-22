@@ -106,31 +106,17 @@ As explained above, AI agent can help with (see [scripts](scripts)):
 4. Set simulation length, restart file saving frequency, and create a schedule of long simulations that are performed in multiple successive batch jobs
 
 ### Our workflow for long runs (Derecho, PBS)
-A template folder (`piControl-template`) holds the full configuration: `input.nml`, `diag_table`, the executable `cm4.x`, `INPUT/` (with links to the input data and the restart at `01540101`), and the [scripts](scripts). Every new run is created from it with one line:
+A template folder (`piControl-template`) holds the full configuration build from instructions above: `input.nml`, `diag_table`, the executable `cm4.x`, `INPUT/` (with links to the input data and the restart at `01540101`), and the [scripts](scripts). Every new run is created from it with one command line
 ```
-piControl-template/scripts/new_run.sh /path/to/MyRun ACCOUNT    # optional arguments: NYEARS (20) YEARS_PER_JOB (2) KEEP_EVERY (5)
+new_run.sh /path/to/MyRun ACCOUNT
 ```
-(`new_run.sh` must be inside the template's `scripts/` folder: it copies the folder one level above it.)
-Edit `MyRun/INPUT/MOM_override` (e.g. switch on a parameterization) if needed, and start the whole simulation with one line:
+and simulation is submitted as 
 ```
 cd /path/to/MyRun && qsub run.pbs
 ```
-What happens then, without supervision:
-1. [run.pbs](scripts/run.pbs) runs one model year per segment (4.3-5.1 h on 16 nodes, see the table above), two segments per 12-hour job, and resubmits itself until `NYEARS` are done. Settings are read from `MyRun/run.config` at the start of every job, so they can be changed while the run is going (e.g. `SEG_MONTHS=0 SEG_DAYS=2` for a short test). Before each segment it checks the free space on scratch and stops cleanly below `MIN_FREE_TIB` (continue with `qsub run.pbs`).
-2. After each segment, `run.pbs` sorts the output by file name into streams (patterns in `run.config`). The streams below match our diag tables; which ones you need, and where they go, depends on the application (adapt `run.config`; an empty destination keeps a stream on Derecho):
-
-   | folder | content | where it ends up |
-   |---|---|---|
-   | `history/<year>` | monthly and annual output, `ocean.stats.<year>.nc` | stays on Derecho |
-   | `history_high_freq/<year>` | 6-hourly and 5-daily emulator output | Skipjack `DST_HIGH_FREQ` |
-   | `history_monthly3d/<year>` | monthly 3D ocean (`ocean_month_z`, `ocean_month_rho2`) | Skipjack `DST_MONTHLY3D` |
-   | `history_daily/<year>` | daily 3D ocean on z (`ocean_daily_z`) | Skipjack `DST_DAILY3D` |
-
-   Logs go to `logs/<year>`; restarts are kept every `KEEP_EVERY` years in `restarts/`. The text `ocean.stats` stays continuous in the run directory; `ocean.stats.nc` is restarted every year, because MOM6 cannot append to it after a restart (later records would hold only the time, all values 0).
-3. It then submits a 1-node job [combine.pbs](scripts/combine.pbs) for that year, which runs while the model computes the next year. It combines the distributed output of all stream folders into single files ([combine_history.sh](scripts/combine_history.sh), `mppnccombine` and `combine-ncc` from [FRE-NCtools](https://github.com/NOAA-GFDL/FRE-NCtools)); pieces are deleted only after a check (bit for bit for every new file layout; see [Do not lose output when combining](#do-not-lose-output-when-combining)). Only one combine job can work on a year at a time.
-4. [transfer.sh](scripts/transfer.sh) copies `history_high_freq/<year>`, `history_monthly3d/<year>` and `history_daily/<year>` to Skipjack with Globus (checksum-verified) and deletes the local copy only when Globus reports success and the file names and sizes on Skipjack match. Any failure (Skipjack unreachable, submit error, failed task, file list differs) is retried every 10 min until 10 min before the combine job's walltime ends; anything still not done is reported as `NOT FINISHED` in its log and kept on Derecho. Use `NO_GLOBUS=1 new_run.sh ...` to keep all data on Derecho.
-
-Typical cost per model year: ~15 min combine (~90 min the first time a file layout appears) and ~10 min transfer, on a separate node.
+Short description of the run script:
+1. [run.pbs](scripts/derecho/run.pbs) runs one model year per segment (~5h on 16 nodes), two segments per 12-hour job, and resubmits itself until `NYEARS` are done. Settings are read from `MyRun/run.config` at the start of every job.
+2. After each segment, it then submits a 1-node job [combine.pbs](scripts/derecho/combine.pbs) for that year. It combines the distributed output of all stream folders into single files ([combine_history.sh](scripts/combine_history.sh), `mppnccombine` and `combine-ncc` from [FRE-NCtools](https://github.com/NOAA-GFDL/FRE-NCtools)).
 
 # Validation
 In order to test whether your setup is similar to GFDL (2018 year) or to those compiled by me on Derecho (2022 and 2026 years), please see logs in [validation](https://github.com/m2lines/porting-CM4/tree/main/validation). These are the logs of a simulation starting at `01540101` for 1 year. It is best to ask AI agents to compare logs of different simulations (as there is way too much information). 
