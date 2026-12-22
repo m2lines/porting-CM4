@@ -29,7 +29,7 @@ The resulting executable will be here (in case of `derecho`):
 ```
 CM4/exec.derecho-intel2023_craympich_nofma.prod-openmp/cm4.x
 ```
-For the ocean-ice model OM4, replace `-f cm4` by `-f om4` (executable `om4.x`).
+For the ocean-ice model OM4, replace `-f cm4` by `-f om4` (executable `om4.x`). Ask Alistair for CORE AIF/NYF forcing.
 
 # Creating run directory for CM4
 (The run directory for OM4 is created directly from [MOM6-examples](https://github.com/NOAA-GFDL/MOM6-examples/tree/d91e000d467dfa8d475836dd9a88382f0ddd159b/ice_ocean_SIS2/OM4_025).)
