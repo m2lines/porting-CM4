@@ -1,0 +1,62 @@
+#!/bin/bash
+#PBS -N ctrl20yr
+#PBS -A UOSC0036
+#PBS -q main
+#PBS -l select=16:ncpus=128:mpiprocs=128:ompthreads=1
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o /glade/derecho/scratch/pavelp/CM4_work/ctrl20yr_2026_nofma_nobling/logs/
+# CM4 2026 control (no-FMA exe + iceberg patch, BLING off), 16 nodes: atm/lnd 8,12 io 1,4; SIS 32,18 io 4,1;
+# MOM 50,38 mask 428 io 5,1. diag_table = essentials + emulators. 1-year segments, YEARS_PER_JOB per job,
+# resubmits itself until NYEARS done. Restarts kept every KEEP_EVERY years (others deleted once the next year
+# succeeded). Output: history/<year>/ (regular), history_high_freq/<year>/ (6-hourly, 5-daily);
+# ocean.stats(.nc) and seaice.stats stay here and are appended. After each job (2 years), combine.pbs recombines
+# those years' history into single files (separate 1-node develop-queue job, scripts/combine_history.sh).
+NYEARS=20; YEARS_PER_JOB=2; KEEP_EVERY=5; MIN_FREE_TIB=1.5
+source $MODULESHOME/init/bash
+source /glade/work/pavelp/CM4/exec/templates/derecho/intel2023_craympich.env
+ulimit -s unlimited
+export OMP_NUM_THREADS=1
+set -u
+RUN=/glade/derecho/scratch/pavelp/CM4_work/ctrl20yr_2026_nofma_nobling
+cd $RUN
+[ -f SEGMENT ] || echo 1 > SEGMENT
+HF='ocean_6hourly|ocean_5daily|ice_6hourly|ice_5daily|full_state|fluxes_2d|tendencies_3d|aerosol_budget|[0-9]{8}\.scalar_'
+free_tib() { gladequota 2>/dev/null | awk '$1=="/glade/derecho/scratch/pavelp"{print $4-$2}'; }
+DONE_YEARS=""
+for k in $(seq $YEARS_PER_JOB); do
+  N=$(cat SEGMENT); [ $N -gt $NYEARS ] && break
+  F=$(free_tib); if [ -n "$F" ] && awk "BEGIN{exit !($F < $MIN_FREE_TIB)}"; then
+    echo "STOP: only $F TiB free on scratch (< $MIN_FREE_TIB). Free space and qsub run.pbs to continue."
+    [ -n "$DONE_YEARS" ] && qsub -v YEARS="$DONE_YEARS" combine.pbs; exit 2; fi
+  YEAR=$(awk 'NR==3{printf "%04d", $1}' INPUT/coupler.res)
+  echo "=== year $N of $NYEARS (model year $YEAR) start $(date); scratch free ${F:-?} TiB"
+  rm -f RESTART/*
+  mpiexec -n 2048 -ppn 128 --cpu-bind core ./cm4.x
+  rc=$?
+  L=logs/$YEAR; mkdir -p $L; cp input.nml diag_table $L/
+  mv logfile.*.out stocks.out time_stamp.out diag_integral.out $L/ 2>/dev/null
+  if [ $rc -ne 0 ] || [ ! -s RESTART/coupler.res ]; then echo "year $N FAILED (rc=$rc)"
+    [ -n "$DONE_YEARS" ] && qsub -v YEARS="$DONE_YEARS" combine.pbs; exit 1; fi
+  # output -> history folders (ocean.stats.nc stays and is appended)
+  mkdir -p history/$YEAR history_high_freq/$YEAR
+  for f in *.nc*; do
+    [ -e "$f" ] || continue; case $f in ocean.stats.nc) continue;; esac
+    if echo "$f" | grep -Eq "$HF"; then mv "$f" history_high_freq/$YEAR/; else mv "$f" history/$YEAR/; fi
+  done
+  DONE_YEARS="$DONE_YEARS $YEAR"
+  # restarts: archive, relink INPUT, drop the previous one unless it is a KEEP_EVERY-year restart
+  DATE=$(awk 'NR==3{printf "%04d%02d%02d", $1,$2,$3}' RESTART/coupler.res)
+  mkdir -p restarts/$DATE; mv RESTART/* restarts/$DATE/
+  find INPUT -maxdepth 1 -type l -lname '*restart*' -delete
+  for f in restarts/$DATE/*; do ln -s ../$f INPUT/$(basename $f); done
+  if [ -f PREV_RESTART ]; then P=$(cat PREV_RESTART); PN=$(cat PREV_N)
+    [ $((PN % KEEP_EVERY)) -ne 0 ] && rm -rf restarts/$P && echo "deleted intermediate restart $P"; fi
+  echo $DATE > PREV_RESTART; echo $N > PREV_N
+  echo "=== year $N done $(date); restart $DATE"
+  echo $((N+1)) > SEGMENT
+done
+# recombine the I/O-layout pieces of this job's years in a follow-up 1-node job
+[ -n "$DONE_YEARS" ] && qsub -v YEARS="$DONE_YEARS" combine.pbs
+[ $(cat SEGMENT) -le $NYEARS ] && qsub run.pbs
+exit 0
