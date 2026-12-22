@@ -99,13 +99,6 @@ Restarting a simulation midway gives bitwise different answers from an uninterru
 Set `do_generic_tracer=.false.` and `do_generic_BLING=.false.` in `input.nml`, and `#override USE_generic_tracer = False` in `MOM_override`. BLING is passive here: all physical fields stay bitwise identical, SYPD increases by ~10%, and restarts shrink from 26 to 15 GB.
 
 # Automatization with AI
-As explained above, AI agent can help with (see [scripts](scripts)):
-1. A script which builds a run directory from runDir: links, overrides, layout files, mask table (`make_mask_table.py`), restart, batch script
-2. Submit Slurm jobs
-3. Perform a sweep of various CPU configurations and identify the fastest and the most efficient one
-4. Set simulation length, restart file saving frequency, and create a schedule of long simulations that are performed in multiple successive batch jobs
-
-### Our workflow for long runs (Derecho, PBS)
 A template folder (`piControl-template`) holds the full configuration build from instructions above: `input.nml`, `diag_table`, the executable `cm4.x`, `INPUT/` (with links to the input data and the restart at `01540101`), and the [scripts](scripts). Every new run is created from it with one command line
 ```
 new_run.sh /path/to/MyRun ACCOUNT
