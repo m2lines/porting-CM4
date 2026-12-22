@@ -1,0 +1,29 @@
+#!/bin/bash
+#PBS -N @NAME@
+#PBS -A @ACCOUNT@
+#PBS -q develop
+#PBS -l select=1:ncpus=16:mem=120GB
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o @LOGS@
+# For each year in YEARS (submitted by run.pbs after every segment: qsub -v YEARS=0160 combine.pbs; by hand also
+# several years, YEARS="0160 0161"):
+#   1. combine the I/O-layout pieces of history/, history_high_freq/ and history_monthly3d/ (combine_history.sh:
+#      bit-for-bit check for new file layouts, minimal check for known ones; pieces deleted only after the check);
+#   2. copy history_high_freq/<year> and history_monthly3d/<year> to Skipjack (transfer.sh, both in parallel) and
+#      wait; the local copy is deleted only after Globus SUCCEEDED and identical file names and sizes on Skipjack.
+#      Failed transfers are retried every 10 min until 10 min before walltime; anything still not done is "NOT FINISHED" in this log and kept.
+# Typical time per year: ~15 min combine (~90 min when a file layout is new) + ~10 min transfer.
+cd $PBS_O_WORKDIR
+export DEADLINE=$(( $(date +%s) + 6*3600 - 600 ))   # transfer.sh retries failed transfers every 10 min until 10 min before walltime ends
+source ./run.config
+for YEAR in $YEARS; do
+  echo "combine year $YEAR start $(date)"
+  NPAR=16 ./combine_history.sh history/$YEAR history_high_freq/$YEAR history_monthly3d/$YEAR history_daily/$YEAR
+  echo "combine year $YEAR done $(date); pieces left: $(ls history*/$YEAR 2>/dev/null | grep -c '\.nc\.[0-9]\{4\}$') (transport sections are kept as pieces)"
+  ./transfer.sh $YEAR history_high_freq "$DST_HIGH_FREQ" &
+  ./transfer.sh $YEAR history_monthly3d "$DST_MONTHLY3D" &
+  ./transfer.sh $YEAR history_daily "${DST_DAILY3D:-}" &
+  wait
+done
+echo "combine job done $(date)"

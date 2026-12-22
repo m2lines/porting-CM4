@@ -1,0 +1,80 @@
+#!/bin/bash
+#PBS -N @NAME@
+#PBS -A @ACCOUNT@
+#PBS -q main
+#PBS -l select=16:ncpus=128:mpiprocs=128:ompthreads=1
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o @LOGS@
+# CM4 piControl from piControl-template: 2026 code, no-FMA, patched icebergs, BLING off; atm/lnd 8,12 (io 1,4),
+# sea ice 32,18 (io 4,1), ocean 50,38 + mask_table.428.50x38 (io 5,1) = 2048 ranks on 16 nodes.
+#
+# Each job runs up to YEARS_PER_JOB one-year segments (settings in run.config), then resubmits itself. After every
+# segment it
+#   1. sorts the model output into streams (file-name patterns in run.config):
+#        history/<year>/            monthly and annual output, stays on Derecho
+#        history_high_freq/<year>/  6-hourly and 5-daily emulator output   -> Skipjack DST_HIGH_FREQ
+#        history_monthly3d/<year>/  monthly 3D ocean (ocean_month_z, _rho2) -> Skipjack DST_MONTHLY3D
+#        history_daily/<year>/      daily 3D ocean on z (ocean_daily_z)     -> Skipjack DST_DAILY3D
+#      Which streams exist and where they go depends on the application (diag_table); see run.config. Unmatched files
+#      stay in history/; an empty destination keeps a stream on Derecho.
+#      plus logs/<year>/ and history/<year>/ocean.stats.<year>.nc (MOM6 cannot append to ocean.stats.nc after a
+#      restart, so it is started fresh every segment; the text file ocean.stats stays continuous);
+#   2. submits combine.pbs for that year (combine pieces, verify, copy to Skipjack, delete local copies);
+#   3. archives the restart (keeps every KEEP_EVERY-th one).
+# A run stops cleanly when less than MIN_FREE_TIB is free on scratch; continue with: qsub run.pbs
+source $MODULESHOME/init/bash
+source /glade/work/pavelp/CM4/exec/templates/derecho/intel2023_craympich.env
+ulimit -s unlimited
+export OMP_NUM_THREADS=1
+set -u
+cd $PBS_O_WORKDIR
+source ./run.config
+[ -f SEGMENT ] || echo 1 > SEGMENT
+sed -i "s/^\( *months *= *\).*/\1$SEG_MONTHS,/; s/^\( *days *= *\)[0-9].*/\1$SEG_DAYS,/" input.nml
+free_tib() { gladequota 2>/dev/null | awk -v d="$PWD" 'index(d, $1"/")==1 && $3=="TiB" {print $4-$2}' | head -1; }
+stream() {   # output stream of a file name
+  if   [ -n "${DAILY3D_PATTERN:-}" ] && echo "$1" | grep -Eq "$DAILY3D_PATTERN"; then echo history_daily
+  elif echo "$1" | grep -Eq "$MONTHLY3D_PATTERN"; then echo history_monthly3d
+  elif echo "$1" | grep -Eq "$HIGH_FREQ_PATTERN"; then echo history_high_freq
+  else echo history; fi; }
+
+for k in $(seq $YEARS_PER_JOB); do
+  N=$(cat SEGMENT); [ $N -gt $NYEARS ] && break
+  F=$(free_tib)
+  if [ -n "$F" ] && awk "BEGIN{exit !($F < $MIN_FREE_TIB)}"; then
+    echo "STOP: only $F TiB free (< $MIN_FREE_TIB). Free space, then qsub run.pbs to continue."; exit 2; fi
+  YEAR=$(awk 'NR==3{printf "%04d", $1}' INPUT/coupler.res)
+  echo "=== segment $N of $NYEARS (model year $YEAR) start $(date); free ${F:-?} TiB"
+
+  # --- run one segment
+  rm -f RESTART/*
+  mpiexec -n 2048 -ppn 128 --cpu-bind core ./cm4.x
+  rc=$?
+  mkdir -p logs/$YEAR; cp input.nml diag_table logs/$YEAR/
+  mv logfile.*.out stocks.out time_stamp.out diag_integral.out logs/$YEAR/ 2>/dev/null
+  if [ $rc -ne 0 ] || [ ! -s RESTART/coupler.res ]; then echo "segment $N FAILED (rc=$rc)"; exit 1; fi
+
+  # --- 1. sort output into streams
+  [ -f ocean.stats.nc ] && { mkdir -p history/$YEAR; mv ocean.stats.nc history/$YEAR/ocean.stats.$YEAR.nc; }
+  for f in *.nc*; do
+    [ -e "$f" ] || continue
+    s=$(stream "$f"); mkdir -p $s/$YEAR; mv "$f" $s/$YEAR/
+  done
+
+  # --- 2. combine + transfer this year (separate 1-node job)
+  qsub -v YEARS="$YEAR" combine.pbs
+
+  # --- 3. restart: archive, point INPUT at it, delete the previous one unless it is a KEEP_EVERY-th one
+  DATE=$(awk 'NR==3{printf "%04d%02d%02d", $1,$2,$3}' RESTART/coupler.res)
+  mkdir -p restarts/$DATE; mv RESTART/* restarts/$DATE/
+  find INPUT -maxdepth 1 -type l \( -lname '*restart*' -o -lname '*01540101_combined*' \) -delete
+  for f in restarts/$DATE/*; do ln -s ../$f INPUT/$(basename $f); done
+  if [ -f PREV_RESTART ]; then P=$(cat PREV_RESTART); PN=$(cat PREV_N)
+    [ $((PN % KEEP_EVERY)) -ne 0 ] && rm -rf restarts/$P && echo "deleted intermediate restart $P"; fi
+  echo $DATE > PREV_RESTART; echo $N > PREV_N
+  echo "=== segment $N done $(date); restart $DATE"
+  echo $((N+1)) > SEGMENT
+done
+[ $(cat SEGMENT) -le $NYEARS ] && qsub run.pbs
+exit 0
